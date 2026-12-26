@@ -621,7 +621,7 @@
               <div class="flex items-center justify-between shrink-0 pb-1" style="border-bottom:2px dashed rgba(30,27,75,0.16);">
                 <div>
                   <h2 class="text-lg font-black leading-none">11 Sport Stages</h2>
-                  <div class="text-xs font-bold mt-0.5" style="color:var(--muted-ink);">One custom arena &amp; song for every ball</div>
+                  <div class="text-xs font-bold mt-0.5" style="color:var(--muted-ink);">One custom arena for every ball</div>
                 </div>
                 <button id="closeStagesBtn" type="button" aria-label="Close stages"
                   class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black shrink-0"
@@ -651,11 +651,11 @@
                 </div>
 
                 <!-- SFX Controls -->
-                <div class="p-2 rounded-xl flex flex-col gap-1" style="background:var(--paper-2); border:2px solid var(--ink);">
+                <div class="p-2.5 rounded-xl flex flex-col gap-1.5" style="background:var(--paper-2); border:2px solid var(--ink);">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-black">Sound Effects</span>
+                    <span class="text-xs font-black">Sport Sound Effects</span>
                     <div class="flex items-center gap-2">
-                      <button id="testSoundBtn" type="button" class="comic-btn py-0.5 px-2 text-xs font-black" style="background:#ffe76e;">🔊 Test</button>
+                      <button id="testSoundBtn" type="button" class="comic-btn py-0.5 px-2.5 text-xs font-black" style="background:#ffe76e;">🔊 Test</button>
                       <button id="sfxToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle sound effects" class="toggle-btn"><span class="knob"></span></button>
                     </div>
                   </div>
@@ -663,20 +663,8 @@
                     <input id="sfxVolSlider" type="range" min="0" max="100" value="90" aria-label="Sound effects volume" class="comic-slider flex-1" />
                     <span id="sfxVolLabel" class="text-xs font-black tabular-nums w-9 text-right">90%</span>
                   </div>
-                </div>
-
-                <!-- Music Controls -->
-                <div class="p-2 rounded-xl flex flex-col gap-1" style="background:var(--paper-2); border:2px solid var(--ink);">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-black">Stage Music</span>
-                    <div class="flex items-center gap-2">
-                      <button id="testMusicBtn" type="button" class="comic-btn py-0.5 px-2 text-xs font-black" style="background:#a5d8ff;">🎵 Play</button>
-                      <button id="musicToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle stage music" class="toggle-btn"><span class="knob"></span></button>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <input id="musicVolSlider" type="range" min="0" max="100" value="70" aria-label="Music volume" class="comic-slider flex-1" />
-                    <span id="musicVolLabel" class="text-xs font-black tabular-nums w-9 text-right">70%</span>
+                  <div class="text-[11px] font-bold leading-snug" style="color:var(--muted-ink);">
+                    Tests bounce + merge foley for your active sport stage.
                   </div>
                 </div>
 
@@ -837,84 +825,73 @@
       ];
       const SPAWN_WEIGHTS = [29, 27, 22, 14, 8];
 
-      // 11 Custom Stages — one dedicated arena & melody for every ball!
+      // 11 Custom Stages — one dedicated arena for every ball!
       const STAGES = [
         {
           id: 'pingpong', tier: 0, name: 'Ping Pong Hall', short: 'Pong', emoji: '🏓',
           desc: 'Table-tennis net, paddles & gym lights',
           bgA: '#3b82f6', bgB: '#ff9666', wall: '#1d4ed8', wallTrim: '#fff8eb',
-          tankBg: '#2563eb', swatch: 'linear-gradient(180deg,#ffedd5 0%,#fed7aa 48%,#2563eb 48%,#1d4ed8 100%)',
-          tempo: 146, notes: [659,784,988,784,659,523,587,659, 698,880,1046,880,784,659,587,523], bass: [165,0,196,0,131,0,196,0, 175,0,220,0,196,0,131,0], wave: 'triangle'
+          tankBg: '#2563eb', swatch: 'linear-gradient(180deg,#ffedd5 0%,#fed7aa 48%,#2563eb 48%,#1d4ed8 100%)'
         },
         {
           id: 'golf', tier: 1, name: 'Golf Green', short: 'Golf', emoji: '⛳',
           desc: 'Fairway hills, waving flag & bunker',
           bgA: '#46c7ff', bgB: '#7ee081', wall: '#d9b37c', wallTrim: '#34d399',
-          tankBg: '#46c7ff', swatch: 'linear-gradient(180deg,#46c7ff 0%,#b8f2ff 50%,#4ade80 50%,#16a34a 100%)',
-          tempo: 102, notes: [523,0,659,784,659,0,587,523, 440,0,523,659,587,0,494,392], bass: [131,0,0,196,131,0,0,147, 110,0,0,165,147,0,196,0], wave: 'sine'
+          tankBg: '#46c7ff', swatch: 'linear-gradient(180deg,#46c7ff 0%,#b8f2ff 50%,#4ade80 50%,#16a34a 100%)'
         },
         {
           id: 'tennis', tier: 2, name: 'Center Court', short: 'Tennis', emoji: '🎾',
           desc: 'Grand slam blue court, clay & net',
           bgA: '#38bdf8', bgB: '#d9f99d', wall: '#ea580c', wallTrim: '#bef264',
-          tankBg: '#2563eb', swatch: 'linear-gradient(180deg,#38bdf8 0%,#93c5fd 46%,#c2410c 46%,#2563eb 64%)',
-          tempo: 126, notes: [587,740,880,740,659,740,880,1175, 988,880,740,659,740,659,587,0], bass: [147,0,220,0,165,0,247,0, 196,0,220,0,147,0,220,0], wave: 'triangle'
+          tankBg: '#2563eb', swatch: 'linear-gradient(180deg,#38bdf8 0%,#93c5fd 46%,#c2410c 46%,#2563eb 64%)'
         },
         {
           id: 'baseball', tier: 3, name: 'Ballpark Diamond', short: 'Park', emoji: '⚾',
           desc: 'Outfield fence, scoreboard & bases',
           bgA: '#4bc9ff', bgB: '#f6d08e', wall: '#9f4a2e', wallTrim: '#fef3c7',
-          tankBg: '#3ec5ff', swatch: 'linear-gradient(180deg,#4bc9ff 0%,#a7f3d0 50%,#15803d 50%,#d97706 72%)',
-          tempo: 132, notes: [523,659,784,1046,880,784,659,784, 587,740,880,784,659,587,523,0], bass: [131,0,196,0,175,0,196,0, 147,0,220,0,196,0,131,0], wave: 'triangle'
+          tankBg: '#3ec5ff', swatch: 'linear-gradient(180deg,#4bc9ff 0%,#a7f3d0 50%,#15803d 50%,#d97706 72%)'
         },
         {
           id: 'eightball', tier: 4, name: 'Billiard Lounge', short: 'Pool', emoji: '🎱',
           desc: 'Emerald baize, mahogany & lamp glow',
           bgA: '#1d7a5e', bgB: '#7c4d2b', wall: '#6b3a1f', wallTrim: '#eab308',
-          tankBg: '#107352', swatch: 'linear-gradient(180deg,#2b1c14 0%,#158059 42%,#0b5e40 100%)',
-          tempo: 94, notes: [440,523,659,0,587,494,440,0, 392,494,587,659,523,440,392,0], bass: [110,0,0,165,147,0,0,110, 131,0,0,196,123,0,110,0], wave: 'sine'
+          tankBg: '#107352', swatch: 'linear-gradient(180deg,#2b1c14 0%,#158059 42%,#0b5e40 100%)'
         },
         {
           id: 'bowling', tier: 5, name: 'Bowling Alley', short: 'Alley', emoji: '🎳',
           desc: 'Maple planks, neon gutters & 10 pins',
           bgA: '#6c3ce9', bgB: '#f472b6', wall: '#9333ea', wallTrim: '#38e2ff',
-          tankBg: '#5b2ec4', swatch: 'linear-gradient(180deg,#4f2ba8 0%,#ec4899 48%,#fbbf24 48%,#d97706 100%)',
-          tempo: 138, notes: [523,0,587,659,784,0,659,587, 698,0,784,880,1046,880,784,659], bass: [131,131,196,0,165,165,220,0, 175,175,262,0,196,0,262,0], wave: 'square'
+          tankBg: '#5b2ec4', swatch: 'linear-gradient(180deg,#4f2ba8 0%,#ec4899 48%,#fbbf24 48%,#d97706 100%)'
         },
         {
           id: 'volleyball', tier: 6, name: 'Beach Volley', short: 'Volley', emoji: '🏐',
           desc: 'Sandy court, net mesh & ocean waves',
           bgA: '#1eb7ff', bgB: '#ffe296', wall: '#e09f5a', wallTrim: '#fde047',
-          tankBg: '#27c2ff', swatch: 'linear-gradient(180deg,#24bfff 0%,#14b8d4 46%,#fde047 46%,#fcd34d 100%)',
-          tempo: 120, notes: [698,0,880,784,698,523,0,587, 698,0,1046,880,784,698,659,0], bass: [175,0,0,131,175,0,147,0, 131,0,0,196,175,0,131,0], wave: 'sine'
+          tankBg: '#27c2ff', swatch: 'linear-gradient(180deg,#24bfff 0%,#14b8d4 46%,#fde047 46%,#fcd34d 100%)'
         },
         {
           id: 'soccer', tier: 7, name: 'Soccer Pitch', short: 'Pitch', emoji: '⚽',
           desc: 'Goal net, cheering fans & turf stripes',
           bgA: '#3ec5ff', bgB: '#6fe37c', wall: '#ff8552', wallTrim: '#ffffff',
-          tankBg: '#3ec5ff', swatch: 'linear-gradient(180deg,#3ec5ff 0%,#9be8ff 50%,#22c55e 50%,#16a34a 100%)',
-          tempo: 130, notes: [523,659,784,659,587,784,880,784, 659,784,1046,880,784,659,587,0], bass: [131,0,196,0,147,0,196,0, 165,0,220,0,175,0,196,0], wave: 'triangle'
+          tankBg: '#3ec5ff', swatch: 'linear-gradient(180deg,#3ec5ff 0%,#9be8ff 50%,#22c55e 50%,#16a34a 100%)'
         },
         {
           id: 'basketball', tier: 8, name: 'Hardwood Court', short: 'Hoops', emoji: '🏀',
           desc: 'Backboard, hoop & polished maple floor',
           bgA: '#ff8a4c', bgB: '#fbbf24', wall: '#c2410c', wallTrim: '#fde047',
-          tankBg: '#ff904d', swatch: 'linear-gradient(180deg,#5b3a66 0%,#ea580c 46%,#f59e0b 46%,#d97706 100%)',
-          tempo: 112, notes: [440,523,659,523,784,659,523,0, 494,587,740,587,659,523,440,0], bass: [110,0,165,0,131,0,196,0, 147,0,220,0,165,0,110,0], wave: 'triangle'
+          tankBg: '#ff904d', swatch: 'linear-gradient(180deg,#5b3a66 0%,#ea580c 46%,#f59e0b 46%,#d97706 100%)'
         },
         {
           id: 'beachball', tier: 9, name: 'Summer Boardwalk', short: 'Beach', emoji: '🏖️',
           desc: 'Tropical lagoon, umbrella & palm fronds',
           bgA: '#06b6d4', bgB: '#ff7eb6', wall: '#ff5ca8', wallTrim: '#38e2ff',
-          tankBg: '#22d3ee', swatch: 'linear-gradient(180deg,#06b6d4 0%,#67e8f9 45%,#fbbf24 45%,#f472b6 100%)',
-          tempo: 128, notes: [587,784,988,880,784,659,784,0, 698,880,1175,988,880,784,698,0], bass: [196,0,147,0,165,0,131,0, 175,0,220,0,196,0,131,0], wave: 'sine'
+          tankBg: '#22d3ee', swatch: 'linear-gradient(180deg,#06b6d4 0%,#67e8f9 45%,#fbbf24 45%,#f472b6 100%)'
         },
         {
           id: 'goldcup', tier: 10, name: 'Champion Arena', short: 'Finals', emoji: '🏆',
           desc: 'Spotlights, pillars & golden confetti',
           bgA: '#4338ca', bgB: '#facc15', wall: '#d97706', wallTrim: '#fef08a',
-          tankBg: '#3730a3', swatch: 'linear-gradient(180deg,#312e81 0%,#f59e0b 52%,#b91c1c 52%,#facc15 100%)',
-          tempo: 124, notes: [523,659,784,1046,988,1046,784,0, 698,880,1175,1046,988,784,1046,0], bass: [131,0,196,0,165,0,262,0, 175,0,220,0,196,0,262,0], wave: 'triangle'
+          tankBg: '#3730a3', swatch: 'linear-gradient(180deg,#312e81 0%,#f59e0b 52%,#b91c1c 52%,#facc15 100%)'
         },
       ];
 
@@ -927,8 +904,6 @@
         stageId: 'soccer',
         sfxOn: true,
         sfxVol: 90,
-        musicOn: true,
-        musicVol: 70,
         shake: true,
         guide: true,
         mode: 'classic',
@@ -940,6 +915,8 @@
           if (!raw) return { ...defaultSave };
           const parsed = JSON.parse(raw);
           const merged = { ...defaultSave, ...parsed };
+          delete merged.musicOn;
+          delete merged.musicVol;
           if (!STAGES.some((s) => s.id === merged.stageId)) merged.stageId = 'soccer';
           return merged;
         } catch (_) {
@@ -993,9 +970,6 @@
       const sfxToggle = document.getElementById('sfxToggle');
       const sfxVolSlider = document.getElementById('sfxVolSlider');
       const sfxVolLabel = document.getElementById('sfxVolLabel');
-      const musicToggle = document.getElementById('musicToggle');
-      const musicVolSlider = document.getElementById('musicVolSlider');
-      const musicVolLabel = document.getElementById('musicVolLabel');
       const shakeToggle = document.getElementById('shakeToggle');
       const guideToggle = document.getElementById('guideToggle');
       const physicsModeRow = document.getElementById('physicsModeRow');
@@ -1061,21 +1035,19 @@
       }
 
       // -------------------------------------------------------------
-      // DUAL AUDIO ENGINE: Loud Compressed Web Audio + HTML5 PCM-WAV!
-      // Designed specifically to actually play reliably on iPhone/WKWebView!
+      // SPORT FOLEY SFX ENGINE (No background music)
+      // Dual backend: layered Web Audio physical modeling + multi-harmonic
+      // PCM-WAV HTML5 <audio> fallback for iPhone / WKWebView resilience!
       // -------------------------------------------------------------
       let audioCtx = null;
       let masterGain = null;
       let compressor = null;
       let noiseBuffer = null;
       let audioUnlocked = false;
-      let wavMusicEl = null;
-      let wavMusicStageId = null;
-      let musicTimer = null;
-      let musicStep = 0;
-      let activeMusicBackend = 'none'; // 'wav' | 'webaudio' | 'none'
+      let lastBounceByTier = new Array(TIERS.length).fill(0);
+      let lastWallBounceAt = 0;
 
-      // Pure-JS 8-bit/16-bit PCM WAV data URI builder (zero external files!)
+      // Pure-JS 16-bit PCM WAV data URI builder (zero external files!)
       function buildWavDataUri(samples, sampleRate) {
         const len = samples.length;
         const buf = new ArrayBuffer(44 + len * 2);
@@ -1098,7 +1070,6 @@
           const s = Math.max(-1, Math.min(1, samples[i]));
           view.setInt16(44 + i * 2, s < 0 ? s * 32768 : s * 32767, true);
         }
-        // Fast base64 encode in chunks
         const bytes = new Uint8Array(buf);
         let binary = '';
         const chunk = 0x8000;
@@ -1108,65 +1079,122 @@
         return 'data:audio/wav;base64,' + btoa(binary);
       }
 
-      // Render a crisp upbeat looping music WAV for the active stage!
-      const wavMusicCache = {};
-      function getStageMusicWav(st) {
-        if (wavMusicCache[st.id]) return wavMusicCache[st.id];
-        const sr = 11025;
-        const stepSec = 60 / st.tempo / 2;
-        const steps = st.notes.length;
-        const totalSamples = Math.floor(sr * stepSec * steps);
-        const out = new Float32Array(totalSamples);
-        let mPhase = 0, bPhase = 0;
-        for (let s = 0; s < steps; s++) {
-          const mFreq = st.notes[s];
-          const bFreq = st.bass[s];
-          const start = Math.floor(s * stepSec * sr);
-          const count = Math.floor(stepSec * sr);
-          for (let i = 0; i < count && start + i < totalSamples; i++) {
-            const p = i / count;
-            const env = p < 0.06 ? (p / 0.06) : Math.pow(1 - p, 1.35);
-            let sample = 0;
-            if (mFreq > 0) {
-              mPhase += (Math.PI * 2 * mFreq) / sr;
-              const val = st.wave === 'square'
-                ? (Math.sin(mPhase) >= 0 ? 0.55 : -0.55)
-                : st.wave === 'triangle'
-                  ? (2 / Math.PI) * Math.asin(Math.sin(mPhase))
-                  : Math.sin(mPhase);
-              sample += val * 0.42 * env;
-            }
-            if (bFreq > 0) {
-              bPhase += (Math.PI * 2 * bFreq) / sr;
-              const bVal = (2 / Math.PI) * Math.asin(Math.sin(bPhase));
-              sample += bVal * 0.34 * (p < 0.05 ? p / 0.05 : Math.pow(1 - p, 0.9));
-            }
-            out[start + i] = sample;
-          }
-        }
-        const uri = buildWavDataUri(out, sr);
-        wavMusicCache[st.id] = uri;
-        return uri;
-      }
-
-      // Tiny real SFX chime WAV cache for HTML5 fallback (bypasses silent switch!)
+      // Sport-specific multi-layer PCM WAV fallback (when Web Audio is suspended)
       const wavSfxCache = {};
-      function getWavSfx(kind, freq = 520, dur = 0.14) {
-        const key = `${kind}_${Math.round(freq)}_${Math.round(dur * 100)}`;
+      function getWavSportSfx(kind, tier = 0) {
+        const key = `${kind}_${tier}`;
         if (wavSfxCache[key]) return wavSfxCache[key];
-        const sr = 11025;
+        const sr = 16000;
+        const dur = kind === 'merge' ? 0.34 : (kind === 'whistle' ? 0.45 : (kind === 'drop' ? 0.11 : (tier === 10 ? 0.28 : 0.12)));
         const len = Math.floor(sr * dur);
         const out = new Float32Array(len);
-        let ph = 0;
+        let seed = 1337 + tier * 97;
+        const rand = () => { seed = (seed * 16807) % 2147483647; return (seed / 1073741823.5) - 1; };
+        let ph1 = 0, ph2 = 0, ph3 = 0;
+
         for (let i = 0; i < len; i++) {
+          const sec = i / sr;
           const t = i / len;
-          const env = t < 0.08 ? t / 0.08 : Math.pow(1 - t, 1.6);
-          const f = kind === 'drop' ? freq * (1 - 0.55 * t)
-            : kind === 'merge' ? freq * (1 + 0.5 * Math.min(1, t * 2))
-            : kind === 'bounce' ? freq * (1 - 0.4 * t)
-            : freq;
-          ph += (Math.PI * 2 * Math.max(40, f)) / sr;
-          out[i] = Math.sin(ph) * 0.7 * env;
+          let s = 0;
+
+          if (kind === 'click') {
+            const f = 540 + (tier % 5) * 45;
+            ph1 += (Math.PI * 2 * f) / sr;
+            s = Math.sin(ph1) * Math.exp(-sec * 38) * 0.65;
+          } else if (kind === 'whistle') {
+            const vib = 2380 + Math.sin(sec * Math.PI * 2 * 30) * 145;
+            ph1 += (Math.PI * 2 * vib) / sr;
+            const env = sec < 0.02 ? sec / 0.02 : (sec < 0.32 ? 1 : Math.max(0, 1 - (sec - 0.32) / 0.13));
+            s = (Math.sin(ph1) * 0.55 + rand() * 0.12) * env;
+          } else if (kind === 'drop') {
+            const f = Math.max(120, 680 - tier * 42) * (1 - 0.45 * t);
+            ph1 += (Math.PI * 2 * f) / sr;
+            s = (Math.sin(ph1) * 0.35 + rand() * 0.28 * Math.exp(-sec * 42)) * Math.exp(-sec * 22);
+          } else if (kind === 'merge') {
+            if (tier === 0) {
+              // Double table tennis tock-tick
+              const hit = sec < 0.08 ? sec : (sec - 0.085);
+              if (hit >= 0) {
+                ph1 += (Math.PI * 2 * 1680) / sr; ph2 += (Math.PI * 2 * 2820) / sr;
+                s = (Math.sin(ph1) * 0.5 + Math.sin(ph2) * 0.3 + rand() * 0.25 * Math.exp(-hit * 140)) * Math.exp(-hit * 52);
+              }
+            } else if (tier === 1) {
+              // Golf crisp click + cup rattle
+              ph1 += (Math.PI * 2 * 2900) / sr; ph2 += (Math.PI * 2 * 1240) / sr;
+              s = (Math.sin(ph1) * 0.48 + rand() * 0.32) * Math.exp(-sec * 65);
+              if (sec > 0.12) s += Math.sin(ph2 * 0.7) * Math.exp(-(sec - 0.12) * 30) * 0.35;
+            } else if (tier === 3) {
+              // Baseball wood bat crack
+              ph1 += (Math.PI * 2 * 1650) / sr; ph2 += (Math.PI * 2 * 490) / sr;
+              s = (Math.sin(ph1) * 0.45 + Math.sin(ph2) * 0.35 + rand() * 0.45 * Math.exp(-sec * 80)) * Math.exp(-sec * 28);
+            } else if (tier === 4) {
+              // Billiard break clack cluster
+              for (const off of [0, 0.055, 0.11]) {
+                const h = sec - off;
+                if (h >= 0) {
+                  const f = off === 0 ? 2500 : (off < 0.09 ? 3100 : 2750);
+                  s += (Math.sin(h * Math.PI * 2 * f) * 0.45 + Math.sin(h * Math.PI * 2 * f * 1.48) * 0.25) * Math.exp(-h * 58);
+                }
+              }
+            } else if (tier === 5) {
+              // Bowling strike thud + pin clatter
+              ph1 += (Math.PI * 2 * (95 - 35 * t)) / sr;
+              s = Math.sin(ph1) * Math.exp(-sec * 16) * 0.65;
+              for (const off of [0.06, 0.10, 0.135, 0.18, 0.22]) {
+                const h = sec - off;
+                if (h >= 0) s += (Math.sin(h * Math.PI * 2 * (1200 + off * 3200)) * 0.28 + rand() * 0.2) * Math.exp(-h * 45);
+              }
+            } else if (tier === 10) {
+              // Trophy brass bell triad
+              const f = 523;
+              ph1 += (Math.PI * 2 * f) / sr; ph2 += (Math.PI * 2 * f * 1.5) / sr; ph3 += (Math.PI * 2 * f * 2) / sr;
+              s = (Math.sin(ph1) * 0.4 + Math.sin(ph2) * 0.3 + Math.sin(ph3) * 0.25) * Math.exp(-sec * 5.5);
+            } else {
+              // Sport pop + rising chord
+              const f = 220 + (10 - tier) * 35;
+              ph1 += (Math.PI * 2 * f * (1 - 0.35 * t)) / sr;
+              ph2 += (Math.PI * 2 * (tier >= 7 ? 523 : 659)) / sr;
+              s = Math.sin(ph1) * Math.exp(-sec * 22) * 0.48 + Math.sin(ph2) * Math.exp(-Math.max(0, sec - 0.05) * 14) * (sec > 0.05 ? 0.34 : 0) + rand() * 0.22 * Math.exp(-sec * 50);
+            }
+          } else {
+            // Bounce per sport!
+            if (tier === 0) {
+              ph1 += (Math.PI * 2 * 1640) / sr; ph2 += (Math.PI * 2 * 2820) / sr;
+              s = (Math.sin(ph1) * 0.52 + Math.sin(ph2) * 0.34 + rand() * 0.35 * Math.exp(-sec * 180)) * Math.exp(-sec * 58);
+            } else if (tier === 1) {
+              ph1 += (Math.PI * 2 * 3300) / sr; ph2 += (Math.PI * 2 * 1950) / sr;
+              s = (Math.sin(ph1) * 0.48 + Math.sin(ph2) * 0.32 + rand() * 0.42 * Math.exp(-sec * 220)) * Math.exp(-sec * 78);
+            } else if (tier === 2) {
+              ph1 += (Math.PI * 2 * (235 - 110 * t)) / sr;
+              s = (Math.sin(ph1) * 0.58 + rand() * 0.28 * Math.exp(-sec * 55)) * Math.exp(-sec * 28);
+            } else if (tier === 3) {
+              ph1 += (Math.PI * 2 * (300 - 190 * t)) / sr;
+              s = (Math.sin(ph1) * 0.62 + rand() * 0.32 * Math.exp(-sec * 75)) * Math.exp(-sec * 36);
+            } else if (tier === 4) {
+              ph1 += (Math.PI * 2 * 2440) / sr; ph2 += (Math.PI * 2 * 3630) / sr; ph3 += (Math.PI * 2 * 4890) / sr;
+              s = (Math.sin(ph1) * 0.42 + Math.sin(ph2) * 0.30 + Math.sin(ph3) * 0.18 + rand() * 0.3 * Math.exp(-sec * 240)) * Math.exp(-sec * 42);
+            } else if (tier === 5) {
+              ph1 += (Math.PI * 2 * (96 - 48 * t)) / sr; ph2 += (Math.PI * 2 * 220) / sr;
+              s = (Math.sin(ph1) * 0.72 + Math.sin(ph2) * 0.22 + rand() * 0.18 * Math.exp(-sec * 45)) * Math.exp(-sec * 14);
+            } else if (tier === 6) {
+              ph1 += (Math.PI * 2 * (340 - 165 * t)) / sr; ph2 += (Math.PI * 2 * 560) / sr;
+              s = (Math.sin(ph1) * 0.5 + Math.sin(ph2) * 0.22 + rand() * 0.32 * Math.exp(-sec * 70)) * Math.exp(-sec * 24);
+            } else if (tier === 7) {
+              ph1 += (Math.PI * 2 * (195 - 115 * t)) / sr;
+              s = (Math.sin(ph1) * 0.72 + rand() * 0.22 * Math.exp(-sec * 50)) * Math.exp(-sec * 19);
+            } else if (tier === 8) {
+              ph1 += (Math.PI * 2 * (245 - 125 * t)) / sr; ph2 += (Math.PI * 2 * (520 - 160 * t)) / sr;
+              s = (Math.sin(ph1) * 0.65 + Math.sin(ph2) * 0.24 + rand() * 0.18 * Math.exp(-sec * 110)) * Math.exp(-sec * 15);
+            } else if (tier === 9) {
+              const wobble = 140 + Math.sin(sec * Math.PI * 2 * 10) * 80;
+              ph1 += (Math.PI * 2 * wobble) / sr;
+              s = (Math.sin(ph1) * 0.62 + rand() * 0.14 * Math.exp(-sec * 65)) * Math.exp(-sec * 16);
+            } else {
+              ph1 += (Math.PI * 2 * 880) / sr; ph2 += (Math.PI * 2 * 1760) / sr; ph3 += (Math.PI * 2 * 2655) / sr;
+              s = (Math.sin(ph1) * 0.42 + Math.sin(ph2) * 0.3 + Math.sin(ph3) * 0.18) * Math.exp(-sec * 9);
+            }
+          }
+          out[i] = Math.max(-1, Math.min(1, s));
         }
         const uri = buildWavDataUri(out, sr);
         wavSfxCache[key] = uri;
@@ -1187,12 +1215,8 @@
         if (!audioStatusEl) return;
         const waState = audioCtx ? audioCtx.state : 'uninit';
         if (waState === 'running') {
-          audioStatusEl.textContent = activeMusicBackend === 'wav' ? 'Audio: Active (WAV + WebAudio)' : 'Audio: Active (WebAudio)';
+          audioStatusEl.textContent = 'Audio: Active (WebAudio Foley)';
           audioModeEl.textContent = 'ON';
-          audioModeEl.style.background = '#38e2a3';
-        } else if (activeMusicBackend === 'wav') {
-          audioStatusEl.textContent = 'Audio: Active (WAV Media)';
-          audioModeEl.textContent = 'WAV';
           audioModeEl.style.background = '#38e2a3';
         } else {
           audioStatusEl.textContent = `Audio: ${waState} (tap Test SFX)`;
@@ -1218,14 +1242,15 @@
               masterGain.gain.setValueAtTime(0.95, audioCtx.currentTime);
               if (audioCtx.createDynamicsCompressor) {
                 compressor = audioCtx.createDynamicsCompressor();
-                compressor.threshold.setValueAtTime(-12, audioCtx.currentTime);
-                compressor.ratio.setValueAtTime(4, audioCtx.currentTime);
+                compressor.threshold.setValueAtTime(-10, audioCtx.currentTime);
+                compressor.ratio.setValueAtTime(4.5, audioCtx.currentTime);
+                compressor.attack.setValueAtTime(0.002, audioCtx.currentTime);
                 masterGain.connect(compressor);
                 compressor.connect(audioCtx.destination);
               } else {
                 masterGain.connect(audioCtx.destination);
               }
-              const len = Math.floor(audioCtx.sampleRate * 0.5);
+              const len = Math.floor(audioCtx.sampleRate * 0.65);
               noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
               const data = noiseBuffer.getChannelData(0);
               for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
@@ -1248,7 +1273,6 @@
       }
 
       function sfxGainValue() { return save.sfxOn ? (save.sfxVol / 100) : 0; }
-      function musicGainValue() { return save.musicOn ? (save.musicVol / 100) : 0; }
 
       function playTone(ac, type, freq, endFreq, dur, vol, delay = 0) {
         if (!ac || !masterGain || vol <= 0.001) return;
@@ -1257,34 +1281,35 @@
           const osc = ac.createOscillator();
           const g = ac.createGain();
           osc.type = type;
-          osc.frequency.setValueAtTime(freq, t);
+          osc.frequency.setValueAtTime(Math.max(25, freq), t);
           if (endFreq && endFreq !== freq) {
-            osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), t + dur);
+            osc.frequency.exponentialRampToValueAtTime(Math.max(25, endFreq), t + dur);
           }
           g.gain.setValueAtTime(0.0001, t);
-          g.gain.linearRampToValueAtTime(vol, t + Math.min(0.01, dur * 0.25));
+          g.gain.linearRampToValueAtTime(vol, t + Math.min(0.004, dur * 0.2));
           g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
           osc.connect(g); g.connect(masterGain);
-          osc.start(t); osc.stop(t + dur + 0.025);
+          osc.start(t); osc.stop(t + dur + 0.02);
         } catch (_) {}
       }
 
-      function playNoise(ac, dur, vol, filterFreq, q = 1, delay = 0) {
+      function playNoise(ac, dur, vol, filterFreq, q = 1, delay = 0, filterType = 'bandpass', endFreq = 0) {
         if (!ac || !masterGain || !noiseBuffer || vol <= 0.001) return;
         try {
           const t = ac.currentTime + delay;
           const src = ac.createBufferSource();
           src.buffer = noiseBuffer;
           const flt = ac.createBiquadFilter();
-          flt.type = 'bandpass';
-          flt.frequency.setValueAtTime(filterFreq, t);
+          flt.type = filterType;
+          flt.frequency.setValueAtTime(Math.max(60, filterFreq), t);
+          if (endFreq > 0) flt.frequency.exponentialRampToValueAtTime(Math.max(60, endFreq), t + dur);
           flt.Q.setValueAtTime(q, t);
           const g = ac.createGain();
-          g.gain.setValueAtTime(0.001, t);
-          g.gain.linearRampToValueAtTime(vol, t + 0.018);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(vol, t + Math.min(0.004, dur * 0.18));
           g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
           src.connect(flt); flt.connect(g); g.connect(masterGain);
-          src.start(t); src.stop(t + dur + 0.025);
+          src.start(t, Math.random() * 0.12); src.stop(t + dur + 0.025);
         } catch (_) {}
       }
 
@@ -1293,51 +1318,141 @@
         if (vol <= 0) return;
         const ac = unlockAudio();
         if (ac && ac.state === 'running') {
-          playTone(ac, 'triangle', pitch, pitch * 1.25, 0.075, 0.30 * vol);
+          playTone(ac, 'triangle', pitch, pitch * 1.18, 0.055, 0.24 * vol);
+          playNoise(ac, 0.018, 0.08 * vol, 2600, 2.2);
         } else {
-          playHtmlWav(getWavSfx('click', pitch, 0.065), 0.38 * vol);
+          playHtmlWav(getWavSportSfx('click', Math.round(pitch) % 10), 0.34 * vol);
         }
       }
 
+      // Layered acoustic release sound tailored to the released ball!
       function playDropSfx(tier) {
         const vol = sfxGainValue();
         if (vol <= 0) return;
         const ac = unlockAudio();
-        const base = 520 - tier * 36;
-        if (ac && ac.state === 'running') {
-          playTone(ac, 'sine', base, base * 0.42, 0.11, 0.38 * vol);
-          playNoise(ac, 0.045, 0.12 * vol, 1200, 1.5);
+        if (!ac || ac.state !== 'running') {
+          playHtmlWav(getWavSportSfx('drop', tier), 0.45 * vol);
+          return;
+        }
+        const j = 0.95 + Math.random() * 0.10;
+        if (tier === 0) {
+          // Ping Pong paddle flick + crisp celluloid tic
+          playNoise(ac, 0.045, 0.22 * vol, 2400 * j, 1.3, 0, 'bandpass', 4200);
+          playTone(ac, 'triangle', 1480 * j, 980 * j, 0.024, 0.18 * vol);
+        } else if (tier === 1) {
+          // Golf tee-flick swoosh + tiny click
+          playNoise(ac, 0.055, 0.24 * vol, 1800 * j, 1.2, 0, 'bandpass', 3600);
+          playTone(ac, 'sine', 2400 * j, 1800 * j, 0.018, 0.14 * vol);
+        } else if (tier === 2) {
+          // Tennis fuzzy toss whoosh
+          playNoise(ac, 0.075, 0.22 * vol, 980 * j, 0.9, 0, 'bandpass', 1650);
+          playTone(ac, 'sine', 340 * j, 220 * j, 0.05, 0.18 * vol);
+        } else if (tier === 3) {
+          // Baseball leather hand release
+          playNoise(ac, 0.08, 0.26 * vol, 720 * j, 0.9, 0, 'bandpass', 1250);
+          playTone(ac, 'triangle', 260 * j, 145 * j, 0.06, 0.22 * vol);
         } else {
-          playHtmlWav(getWavSfx('drop', base, 0.10), 0.48 * vol);
+          // 8-Ball slick baize zip + subtle cue tip click
+          playNoise(ac, 0.065, 0.20 * vol, 1600 * j, 1.6, 0, 'bandpass', 720);
+          playTone(ac, 'sine', 2280 * j, 2100 * j, 0.022, 0.18 * vol);
         }
       }
 
-      let lastBounceAt = 0;
-      function playBallBounceSfx(tier, intensity) {
-        const vol = sfxGainValue();
-        if (vol <= 0 || intensity < 0.13) return;
-        const nowMs = performance.now();
-        if (nowMs - lastBounceAt < 55) return;
-        lastBounceAt = nowMs;
-        const ac = unlockAudio();
-        const v = Math.min(1, intensity) * vol;
+      // Authentic layered sport bounce foley!
+      // surface: 'floor' | 'wall' | 'ball'
+      function synthSportBounce(ac, tier, v, surface, delay = 0) {
+        const isWall = surface === 'wall';
+        const p = (0.94 + Math.random() * 0.12) * (isWall ? 1.09 : 1.0);
+        const bodyScale = isWall ? 0.85 : 1.0;
 
-        if (!ac || ac.state !== 'running') {
-          playHtmlWav(getWavSfx('bounce', 260 + (10 - tier) * 45, 0.07), 0.34 * v);
+        if (tier === 0) {
+          // PING PONG: unmistakable hollow celluloid *tock-tick*!
+          playNoise(ac, 0.009, 0.44 * v, 4300 * p, 2.2, delay, 'highpass');
+          playTone(ac, 'triangle', 1620 * p, 1480 * p, 0.028 * bodyScale, 0.36 * v, delay);
+          playTone(ac, 'sine', 2780 * p, 2560 * p, 0.022 * bodyScale, 0.28 * v, delay);
+          playNoise(ac, 0.022, 0.18 * v, 1950 * p, 4.5, delay);
+        } else if (tier === 1) {
+          // GOLF: ultra-crisp hard urethane *CLACK*!
+          playNoise(ac, 0.007, 0.50 * v, 4800 * p, 2.0, delay, 'highpass');
+          playTone(ac, 'triangle', 3450 * p, 2400 * p, 0.018, 0.30 * v, delay);
+          playTone(ac, 'sine', 1940 * p, 1320 * p, 0.024, 0.28 * v, delay);
+          playNoise(ac, 0.016, 0.24 * v, 2850 * p, 3.2, delay);
+        } else if (tier === 2) {
+          // TENNIS: pressurized fuzzy rubber *THWOP-POP*!
+          playTone(ac, 'sine', 240 * p, 118 * p, 0.072 * bodyScale, 0.46 * v, delay);
+          playTone(ac, 'triangle', 495 * p, 285 * p, 0.036, 0.18 * v, delay);
+          playNoise(ac, 0.042, 0.28 * v, 1150 * p, 1.5, delay);
+          playNoise(ac, 0.014, 0.16 * v, 2500 * p, 1.8, delay);
+        } else if (tier === 3) {
+          // BASEBALL: dense leather/cork dry *THWACK* (zero rubbery ring!)
+          playTone(ac, 'triangle', 310 * p, 90 * p, 0.048, 0.50 * v, delay);
+          playNoise(ac, 0.024, 0.40 * v, 1650 * p, 1.3, delay);
+          playNoise(ac, 0.010, 0.28 * v, 3200 * p, 1.6, delay);
+        } else if (tier === 4) {
+          // 8-BALL: glassy phenolic ivory *CLINK-CLACK*!
+          playNoise(ac, 0.006, 0.48 * v, 5400 * p, 2.2, delay, 'highpass');
+          playTone(ac, 'sine', 2420 * p, 2380 * p, 0.062, 0.34 * v, delay);
+          playTone(ac, 'sine', 3610 * p, 3540 * p, 0.048, 0.24 * v, delay);
+          playTone(ac, 'triangle', 4890 * p, 4760 * p, 0.030, 0.15 * v, delay);
+        } else if (tier === 5) {
+          // BOWLING: heavy lane *THUNK* + maple wood knock!
+          playTone(ac, 'sine', 96 * p, 42 * p, 0.16 * bodyScale, 0.68 * v, delay);
+          playTone(ac, 'triangle', 205 * p, 108 * p, 0.075, 0.30 * v, delay);
+          playNoise(ac, 0.055, 0.26 * v, 320 * p, 1.8, delay);
+          playNoise(ac, 0.012, 0.22 * v, 1750 * p, 2.6, delay);
+        } else if (tier === 6) {
+          // VOLLEYBALL: taut stitched-leather *BAP-BOOP*!
+          playTone(ac, 'sine', 345 * p, 162 * p, 0.088 * bodyScale, 0.48 * v, delay);
+          playTone(ac, 'triangle', 580 * p, 310 * p, 0.044, 0.22 * v, delay);
+          playNoise(ac, 0.022, 0.38 * v, 2300 * p, 1.4, delay);
+        } else if (tier === 7) {
+          // SOCCER: classic inflated panel *BOOF-THUD*!
+          playTone(ac, 'sine', 198 * p, 72 * p, 0.125 * bodyScale, 0.62 * v, delay);
+          playTone(ac, 'triangle', 320 * p, 138 * p, 0.055, 0.22 * v, delay);
+          playNoise(ac, 0.038, 0.28 * v, 820 * p, 1.3, delay);
+        } else if (tier === 8) {
+          // BASKETBALL: iconic hollow rubber dribble *BOING-THUMP*!
+          playTone(ac, 'sine', 248 * p, 118 * p, 0.145 * bodyScale, 0.62 * v, delay);
+          playTone(ac, 'triangle', 540 * p, 350 * p, 0.075, 0.24 * v, delay);
+          playNoise(ac, 0.014, 0.28 * v, 2900 * p, 1.8, delay);
+        } else if (tier === 9) {
+          // BEACH BALL: bouncy hollow vinyl *BWOMP-BOOP*!
+          playTone(ac, 'sine', 142 * p, 255 * p, 0.062, 0.38 * v, delay);
+          playTone(ac, 'sine', 255 * p, 108 * p, 0.115 * bodyScale, 0.42 * v, delay + 0.045);
+          playNoise(ac, 0.024, 0.18 * v, 1100 * p, 1.2, delay);
+        } else {
+          // GOLD CUP: resonant brass trophy *DING*!
+          playNoise(ac, 0.009, 0.28 * v, 4400 * p, 2.5, delay, 'highpass');
+          playTone(ac, 'sine', 880 * p, 876 * p, 0.34, 0.34 * v, delay);
+          playTone(ac, 'sine', 1762 * p, 1754 * p, 0.26, 0.22 * v, delay);
+          playTone(ac, 'triangle', 2650 * p, 2635 * p, 0.18, 0.14 * v, delay);
+        }
+      }
+
+      function playBallBounceSfx(tier, intensity, surface = 'floor', tierB = -1) {
+        const vol = sfxGainValue();
+        if (vol <= 0 || intensity < 0.06) return;
+        const nowMs = performance.now();
+        const cooldownMs = (tier === 0 || tier === 1 || tier === 4) ? 32 : 52;
+        if (surface === 'wall') {
+          if (nowMs - lastWallBounceAt < 34) return;
+          lastWallBounceAt = nowMs;
+        } else if (nowMs - lastBounceByTier[tier] < cooldownMs) {
           return;
         }
-        // Distinct sport foley at clear, punchy phone-speaker levels!
-        if (tier === 0) playTone(ac, 'triangle', 1080, 690, 0.05, 0.28 * v);
-        else if (tier === 1) { playTone(ac, 'square', 920, 420, 0.032, 0.18 * v); playNoise(ac, 0.025, 0.18 * v, 2400, 2.4); }
-        else if (tier === 2) { playTone(ac, 'sine', 360, 195, 0.075, 0.34 * v); playNoise(ac, 0.045, 0.14 * v, 900, 1.2); }
-        else if (tier === 3) playTone(ac, 'triangle', 290, 115, 0.075, 0.38 * v);
-        else if (tier === 4) { playTone(ac, 'sine', 1650, 1520, 0.04, 0.26 * v); playTone(ac, 'triangle', 2100, 1900, 0.032, 0.16 * v); }
-        else if (tier === 5) playTone(ac, 'triangle', 135, 62, 0.11, 0.48 * v);
-        else if (tier === 6) { playTone(ac, 'sine', 300, 145, 0.075, 0.34 * v); playNoise(ac, 0.04, 0.2 * v, 1500, 1.8); }
-        else if (tier === 7) playTone(ac, 'sine', 205, 84, 0.095, 0.44 * v);
-        else if (tier === 8) { playTone(ac, 'sine', 185, 108, 0.13, 0.48 * v); playTone(ac, 'triangle', 370, 215, 0.06, 0.18 * v); }
-        else if (tier === 9) { playTone(ac, 'sine', 220, 300, 0.07, 0.28 * v); playTone(ac, 'sine', 300, 130, 0.09, 0.28 * v, 0.04); }
-        else { playTone(ac, 'sine', 980, 975, 0.19, 0.32 * v); playTone(ac, 'sine', 1470, 1460, 0.14, 0.18 * v); }
+        lastBounceByTier[tier] = nowMs;
+
+        const ac = unlockAudio();
+        const v = Math.min(1, 0.22 + intensity * 0.78) * vol;
+        if (!ac || ac.state !== 'running') {
+          playHtmlWav(getWavSportSfx('bounce', tier), 0.44 * v);
+          return;
+        }
+        synthSportBounce(ac, tier, v, surface, 0);
+        // When two different sport balls collide, blend the second ball's material tap!
+        if (surface === 'ball' && tierB >= 0 && tierB !== tier) {
+          synthSportBounce(ac, tierB, v * 0.62, 'ball', 0.005);
+        }
       }
 
       function playHardBonkSqueak() {
@@ -1345,8 +1460,8 @@
         if (vol <= 0) return;
         const ac = unlockAudio();
         if (ac && ac.state === 'running') {
-          playTone(ac, 'sine', 820, 520, 0.07, 0.22 * vol);
-          playTone(ac, 'sine', 520, 920, 0.065, 0.18 * vol, 0.06);
+          playTone(ac, 'sine', 780, 520, 0.055, 0.16 * vol);
+          playTone(ac, 'sine', 520, 880, 0.055, 0.14 * vol, 0.045);
         }
       }
 
@@ -1355,33 +1470,111 @@
         const vol = sfxGainValue();
         if (vol <= 0) return;
         const nowMs = performance.now();
-        const gap = Math.max(180, 540 - urgency * 300);
+        const gap = Math.max(190, 560 - urgency * 300);
         if (nowMs - lastDangerTickAt < gap) return;
         lastDangerTickAt = nowMs;
-        const freq = 520 + urgency * 380;
+        const freq = 580 + urgency * 340;
         const ac = unlockAudio();
         if (ac && ac.state === 'running') {
-          playTone(ac, 'square', freq, freq * 0.92, 0.045, 0.10 * vol);
+          playTone(ac, 'triangle', freq, freq * 0.96, 0.05, 0.12 * vol);
+          playTone(ac, 'triangle', freq * 1.25, freq * 1.2, 0.04, 0.07 * vol, 0.055);
         } else {
-          playHtmlWav(getWavSfx('click', freq, 0.04), 0.18 * vol);
+          playHtmlWav(getWavSportSfx('click', 4), 0.18 * vol);
         }
       }
 
-      function playMergeSfx(tier, comboCount) {
+      // Signature sport transformation sound when two balls merge INTO `tier`!
+      function playMergeSfx(tier, comboCount, isJackpot = false) {
         const vol = sfxGainValue();
         if (vol <= 0) return;
         const ac = unlockAudio();
-        const root = 262 * Math.pow(1.06, Math.min(tier, 10)) + Math.min(comboCount - 1, 6) * 28;
         if (!ac || ac.state !== 'running') {
-          playHtmlWav(getWavSfx('merge', root * 1.35, 0.24), 0.58 * vol);
+          playHtmlWav(getWavSportSfx('merge', tier), Math.min(0.85, 0.62 * vol));
           return;
         }
-        const notes = tier >= 10
-          ? [root, root * 1.25, root * 1.5, root * 2, root * 2.5]
-          : tier >= 6 ? [root, root * 1.25, root * 1.5, root * 2] : [root, root * 1.25, root * 1.5];
-        notes.forEach((f, i) => playTone(ac, tier >= 9 ? 'triangle' : 'sine', f, f * 1.04, 0.19, 0.36 * vol, i * 0.042));
-        if (tier >= 5 || comboCount >= 2) {
-          playNoise(ac, 0.35, Math.min(0.24, 0.1 + comboCount * 0.03) * vol, 1150, 0.7, 0.04);
+        const pitchBoost = 1 + Math.min(comboCount - 1, 5) * 0.045;
+
+        if (isJackpot) {
+          // GOLD CUP + GOLD CUP SUPERNOVA FANFARE!
+          [523, 659, 784, 1046, 1319].forEach((f, i) => {
+            playTone(ac, 'triangle', f, f * 1.01, 0.55, 0.30 * vol, i * 0.065);
+            playTone(ac, 'sine', f * 2, f * 1.99, 0.42, 0.16 * vol, i * 0.065);
+          });
+          playNoise(ac, 0.9, 0.28 * vol, 1250, 0.65, 0.06);
+          playNoise(ac, 0.65, 0.20 * vol, 2400, 0.85, 0.18);
+          return;
+        }
+
+        if (tier === 0) {
+          // Ping Pong quick rally
+          synthSportBounce(ac, 0, 0.72 * vol, 'floor', 0);
+          synthSportBounce(ac, 0, 0.58 * vol, 'wall', 0.085);
+        } else if (tier === 1) {
+          // Golf crisp driver *PING-CLACK* + happy cup *plop-rattle*!
+          synthSportBounce(ac, 1, 0.85 * vol, 'floor', 0);
+          playTone(ac, 'sine', 1280 * pitchBoost, 1180 * pitchBoost, 0.075, 0.22 * vol, 0.005);
+          playTone(ac, 'triangle', 740 * pitchBoost, 520 * pitchBoost, 0.055, 0.24 * vol, 0.12);
+          playTone(ac, 'triangle', 1050 * pitchBoost, 860 * pitchBoost, 0.045, 0.18 * vol, 0.175);
+        } else if (tier === 2) {
+          // Tennis racket *THWACK!* (string-bed ping + fuzzy pop)
+          synthSportBounce(ac, 2, 0.88 * vol, 'floor', 0);
+          playTone(ac, 'triangle', 420 * pitchBoost, 580 * pitchBoost, 0.11, 0.26 * vol, 0.01);
+          playNoise(ac, 0.065, 0.36 * vol, 1850 * pitchBoost, 1.5, 0);
+          playTone(ac, 'sine', 659 * pitchBoost, 665 * pitchBoost, 0.14, 0.20 * vol, 0.055);
+        } else if (tier === 3) {
+          // Baseball classic wooden bat **CRACK!!** + brief crowd roar
+          playNoise(ac, 0.018, 0.58 * vol, 2600, 1.4, 0);
+          playTone(ac, 'triangle', 1750 * pitchBoost, 820, 0.052, 0.42 * vol, 0);
+          playTone(ac, 'triangle', 495 * pitchBoost, 340, 0.09, 0.38 * vol, 0);
+          playNoise(ac, 0.32, 0.22 * vol, 1100, 0.75, 0.045);
+        } else if (tier === 4) {
+          // 8-Ball billiard **BREAK!** (cue crack + scattering ivory clacks!)
+          playNoise(ac, 0.012, 0.55 * vol, 4800, 1.8, 0, 'highpass');
+          [0, 0.048, 0.092, 0.145].forEach((d, idx) => {
+            synthSportBounce(ac, 4, (0.85 - idx * 0.14) * vol, idx % 2 === 0 ? 'ball' : 'wall', d);
+          });
+        } else if (tier === 5) {
+          // Bowling **STRIKE!!** (heavy roll impact + crashing wooden pins!)
+          synthSportBounce(ac, 5, 0.95 * vol, 'floor', 0);
+          [0.055, 0.088, 0.118, 0.155, 0.195, 0.24].forEach((d, idx) => {
+            const pf = 920 + ((idx * 370) % 1400);
+            playNoise(ac, 0.055, (0.34 - idx * 0.03) * vol, pf, 2.2, d);
+            playTone(ac, 'triangle', pf * 0.9, pf * 0.62, 0.065, 0.22 * vol, d);
+          });
+        } else if (tier === 6) {
+          // Volleyball crisp **SPIKE!** (palm slap + sunny ring!)
+          playNoise(ac, 0.032, 0.48 * vol, 2600, 1.2, 0);
+          synthSportBounce(ac, 6, 0.85 * vol, 'floor', 0);
+          playTone(ac, 'sine', 523 * pitchBoost, 784 * pitchBoost, 0.16, 0.24 * vol, 0.045);
+          playTone(ac, 'sine', 784 * pitchBoost, 1046 * pitchBoost, 0.18, 0.20 * vol, 0.095);
+        } else if (tier === 7) {
+          // Soccer **KICK & NET SWISH** + mini crowd swell!
+          synthSportBounce(ac, 7, 0.95 * vol, 'floor', 0);
+          playNoise(ac, 0.13, 0.24 * vol, 1400, 1.1, 0.05, 'bandpass', 2900);
+          playNoise(ac, 0.34, 0.22 * vol, 950, 0.7, 0.08);
+          playTone(ac, 'triangle', 392 * pitchBoost, 523 * pitchBoost, 0.16, 0.22 * vol, 0.08);
+        } else if (tier === 8) {
+          // Basketball rim clink + crisp nylon **SWISHHH!!**
+          synthSportBounce(ac, 8, 0.82 * vol, 'floor', 0);
+          playTone(ac, 'sine', 1120, 980, 0.05, 0.18 * vol, 0.045);
+          playNoise(ac, 0.22, 0.42 * vol, 2100, 1.4, 0.065, 'bandpass', 5200);
+          playNoise(ac, 0.30, 0.20 * vol, 1100, 0.75, 0.14);
+        } else if (tier === 9) {
+          // Beach Ball bouncy **BOING + TROPICAL SPLASH!**
+          synthSportBounce(ac, 9, 0.90 * vol, 'floor', 0);
+          playNoise(ac, 0.22, 0.30 * vol, 3200, 0.8, 0.05, 'bandpass', 1100);
+          [587, 740, 880].forEach((f, i) => playTone(ac, 'sine', f * pitchBoost, f * pitchBoost, 0.18, 0.20 * vol, 0.06 + i * 0.045));
+        } else {
+          // GOLD CUP: trophy gong + champion fanfare + crowd cheer!
+          synthSportBounce(ac, 10, 0.95 * vol, 'floor', 0);
+          [523, 659, 784, 1046].forEach((f, i) => playTone(ac, 'triangle', f * pitchBoost, f * pitchBoost * 1.01, 0.36, 0.24 * vol, 0.04 + i * 0.055));
+          playNoise(ac, 0.48, 0.24 * vol, 1200, 0.7, 0.08);
+        }
+
+        // Extra celebratory crowd burst on chain combos!
+        if (comboCount >= 2) {
+          playNoise(ac, 0.28, Math.min(0.24, 0.09 + comboCount * 0.03) * vol, 1300, 0.75, 0.05);
+          playTone(ac, 'sine', 440 * pitchBoost * 1.5, 440 * pitchBoost * 1.5, 0.12, 0.14 * vol, 0.04);
         }
       }
 
@@ -1390,105 +1583,24 @@
         if (vol <= 0) return;
         const ac = unlockAudio();
         if (!ac || ac.state !== 'running') {
-          playHtmlWav(getWavSfx('click', 1480, 0.36), 0.45 * vol);
+          playHtmlWav(getWavSportSfx('whistle', 0), 0.50 * vol);
           return;
         }
+        // Crisp pea-whistle (modulated dual sine + airy breath noise) + warm arena buzzer tail!
         const t = ac.currentTime;
         const osc = ac.createOscillator(), lfo = ac.createOscillator(), lfoG = ac.createGain(), g = ac.createGain();
-        osc.type = 'sine'; osc.frequency.setValueAtTime(2400, t); osc.frequency.linearRampToValueAtTime(2260, t + 0.42);
-        lfo.frequency.setValueAtTime(28, t); lfoG.gain.setValueAtTime(95, t);
+        osc.type = 'sine'; osc.frequency.setValueAtTime(2480, t); osc.frequency.linearRampToValueAtTime(2320, t + 0.42);
+        lfo.frequency.setValueAtTime(30, t); lfoG.gain.setValueAtTime(115, t);
         lfo.connect(lfoG); lfoG.connect(osc.frequency);
-        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.26 * vol, t + 0.025);
-        g.gain.setValueAtTime(0.24 * vol, t + 0.32); g.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.26 * vol, t + 0.02);
+        g.gain.setValueAtTime(0.24 * vol, t + 0.34); g.gain.exponentialRampToValueAtTime(0.001, t + 0.50);
         osc.connect(g); g.connect(masterGain);
-        osc.start(t); lfo.start(t); osc.stop(t + 0.5); lfo.stop(t + 0.5);
-        playTone(ac, 'triangle', 349, 329, 0.16, 0.28 * vol, 0.44);
-        playTone(ac, 'triangle', 311, 293, 0.18, 0.28 * vol, 0.60);
-        playTone(ac, 'triangle', 277, 245, 0.30, 0.30 * vol, 0.78);
+        osc.start(t); lfo.start(t); osc.stop(t + 0.52); lfo.stop(t + 0.52);
+        playNoise(ac, 0.46, 0.14 * vol, 2600, 1.5, 0.01);
+        // Short arena horn buzzer tail
+        playTone(ac, 'sawtooth', 165, 152, 0.34, 0.10 * vol, 0.46);
+        playNoise(ac, 0.42, 0.14 * vol, 620, 0.65, 0.42);
       }
-
-      // Music Playback: Prefer HTML5 looping WAV <audio> (bypasses silent switch in iOS WKWebView!),
-      // with automatic fallback to loud Web Audio sequencer!
-      function stopMusic() {
-        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
-        if (wavMusicEl) {
-          try { wavMusicEl.pause(); } catch (_) {}
-        }
-        activeMusicBackend = (audioCtx && audioCtx.state === 'running') ? 'webaudio' : 'none';
-      }
-
-      function startMusicWebAudio(st) {
-        if (musicTimer) clearInterval(musicTimer);
-        const stepMs = Math.round((60 / st.tempo / 2) * 1000);
-        activeMusicBackend = 'webaudio';
-        musicTimer = setInterval(() => {
-          if (document.hidden || !save.musicOn || !audioCtx || audioCtx.state !== 'running') return;
-          const mv = musicGainValue();
-          if (mv <= 0.005) return;
-          const i = musicStep % st.notes.length;
-          const mNote = st.notes[i], bNote = st.bass[i];
-          const isSq = st.wave === 'square';
-          if (mNote > 0) playTone(audioCtx, st.wave, mNote, mNote, stepMs / 1000 * 0.9, (isSq ? 0.10 : 0.17) * mv);
-          if (bNote > 0) playTone(audioCtx, 'triangle', bNote, bNote * 0.99, stepMs / 1000 * 1.1, 0.16 * mv);
-          musicStep++;
-        }, stepMs);
-        updateAudioStatusUI();
-      }
-
-      function startMusic() {
-        stopMusic();
-        if (!save.musicOn) { updateAudioStatusUI(); return; }
-        const st = getCurrentStage();
-        const mv = musicGainValue();
-        if (mv <= 0.005) { updateAudioStatusUI(); return; }
-
-        // Try HTML5 <audio> looping WAV first (best for iPhone speakers & Silent switch!)
-        try {
-          if (typeof Audio !== 'undefined') {
-            const uri = getStageMusicWav(st);
-            if (!wavMusicEl) {
-              wavMusicEl = new Audio();
-              wavMusicEl.loop = true;
-              wavMusicEl.preload = 'auto';
-            }
-            if (wavMusicStageId !== st.id) {
-              wavMusicEl.src = uri;
-              wavMusicStageId = st.id;
-            }
-            wavMusicEl.volume = Math.max(0, Math.min(1, mv * 0.68));
-            const p = wavMusicEl.play();
-            if (p && typeof p.then === 'function') {
-              p.then(() => {
-                activeMusicBackend = 'wav';
-                updateAudioStatusUI();
-              }).catch(() => {
-                // Fallback to Web Audio sequencer
-                unlockAudio();
-                startMusicWebAudio(st);
-              });
-              return;
-            }
-          }
-        } catch (_) {}
-
-        unlockAudio();
-        startMusicWebAudio(st);
-      }
-
-      function syncMusicVolume() {
-        const mv = musicGainValue();
-        if (wavMusicEl) {
-          try { wavMusicEl.volume = Math.max(0, Math.min(1, mv * 0.68)); } catch (_) {}
-        }
-      }
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          if (wavMusicEl) { try { wavMusicEl.pause(); } catch (_) {} }
-        } else if (save.musicOn && (audioUnlocked || activeMusicBackend === 'wav')) {
-          startMusic();
-        }
-      });
 
       // -------------------------------------------------------------
       // Cel-Shaded Sports Ball Art + 11 Unique Personalities!
@@ -2414,8 +2526,9 @@
       function selectStage(id) {
         if (!STAGES.some((s) => s.id === id)) return;
         save.stageId = id; persistSave(); applyStagePalette();
-        unlockAudio(); playUiClick(680);
-        if (save.musicOn) startMusic();
+        unlockAudio();
+        const st = getCurrentStage();
+        playBallBounceSfx(st.tier, 0.72, 'floor');
       }
 
       // -------------------------------------------------------------
@@ -2484,7 +2597,6 @@
       function startNewGame() {
         unlockAudio();
         playUiClick(640);
-        if (save.musicOn) startMusic();
         balls = []; resetRunVisuals();
         score = 0; dropsThisRun = 0;
         cooldown = 0.12; accumulator = 0; newBestThisRun = false; highestThisRun = 0;
@@ -2630,16 +2742,18 @@
         popups.push({ x: cx, y: cy, text, color, life: 0, maxLife, size });
       }
 
-      function enforceBounds(b, subStepIndex, doImpulse, modeCfg) {
+      function enforceBounds(b, subStepIndex, doImpulse, modeCfg, frameImpacts) {
         const left = WALL + b.r, right = WORLD_W - WALL - b.r, bottom = FLOOR - b.r;
         if (b.x < left) {
           const spd = Math.abs(b.vx); b.x = left; b.hasHit = true;
           if (doImpulse && b.vx < 0) {
             b.vx = spd * (spd > 55 ? modeCfg.wallRest : 0);
             b.angVel += (b.vy / b.r - b.angVel) * 0.25;
-            if (spd > 165) {
+            const minSpd = (b.tier === 0 || b.tier === 1 || b.tier === 4) ? 68 : 88;
+            if (spd > minSpd && frameImpacts) frameImpacts.push({ tierA: b.tier, tierB: -1, surface: 'wall', speed: spd });
+            if (spd > 155) {
               b.squash = Math.min(0.24, b.squash + spd * 0.0003);
-              if (subStepIndex === 0) { playBallBounceSfx(b.tier, Math.min(1, spd / 520)); if (spd > 260) setBallMood(b, 'impact', 0.32); }
+              if (spd > 260) setBallMood(b, 'impact', 0.32);
             }
           }
         } else if (b.x > right) {
@@ -2647,9 +2761,11 @@
           if (doImpulse && b.vx > 0) {
             b.vx = -spd * (spd > 55 ? modeCfg.wallRest : 0);
             b.angVel += (-b.vy / b.r - b.angVel) * 0.25;
-            if (spd > 165) {
+            const minSpd = (b.tier === 0 || b.tier === 1 || b.tier === 4) ? 68 : 88;
+            if (spd > minSpd && frameImpacts) frameImpacts.push({ tierA: b.tier, tierB: -1, surface: 'wall', speed: spd });
+            if (spd > 155) {
               b.squash = Math.min(0.24, b.squash + spd * 0.0003);
-              if (subStepIndex === 0) { playBallBounceSfx(b.tier, Math.min(1, spd / 520)); if (spd > 260) setBallMood(b, 'impact', 0.32); }
+              if (spd > 260) setBallMood(b, 'impact', 0.32);
             }
           }
         }
@@ -2658,9 +2774,11 @@
           if (doImpulse && b.vy > 0) {
             b.vy = -spd * (spd > 58 ? modeCfg.restitution : 0);
             b.vx *= 0.968; b.angVel += (b.vx / b.r - b.angVel) * 0.35;
-            if (spd > 140) {
+            const minSpd = (b.tier === 0 || b.tier === 1 || b.tier === 4) ? 65 : 85;
+            if (spd > minSpd && frameImpacts) frameImpacts.push({ tierA: b.tier, tierB: -1, surface: 'floor', speed: spd });
+            if (spd > 135) {
               b.squash = Math.min(0.26, b.squash + spd * 0.00035);
-              if (subStepIndex === 0) { playBallBounceSfx(b.tier, Math.min(1, spd / 520)); if (spd > 340) setBallMood(b, 'impact', 0.36); }
+              if (spd > 340) setBallMood(b, 'impact', 0.36);
             }
           }
         }
@@ -2688,6 +2806,8 @@
         if (moveDir !== 0 && screen === 'playing' && !modalStack) aimX = clampAim(aimX + moveDir * 290 * dt, currentTier);
 
         const isDemo = (screen === 'start'), subDt = dt / SUBSTEPS;
+        const frameImpacts = isDemo ? null : [];
+        let hardBonkTriggered = false;
         for (let step = 0; step < SUBSTEPS; step++) {
           for (const b of balls) {
             b.vy += modeCfg.gravity * subDt;
@@ -2723,17 +2843,20 @@
                 a.vx -= jt * tx * a.invMass; a.vy -= jt * ty * a.invMass;
                 b.vx += jt * tx * b.invMass; b.vy += jt * ty * b.invMass;
                 a.angVel -= jt * a.r * a.invInertia; b.angVel += jt * b.r * b.invInertia;
+                const minImpact = (Math.min(a.tier, b.tier) <= 1 || a.tier === 4 || b.tier === 4) ? 62 : 78;
+                if (impact > minImpact && !isDemo && frameImpacts) {
+                  frameImpacts.push({ tierA: a.tier, tierB: b.tier, surface: 'ball', speed: impact });
+                }
                 if (impact > 110) {
                   const sq = Math.min(0.24, impact * 0.00032);
                   a.squash = Math.max(a.squash, sq); b.squash = Math.max(b.squash, sq);
-                  if (step === 0 && !isDemo) {
-                    playBallBounceSfx(Math.min(a.tier, b.tier), Math.min(1, impact / 500));
+                  if (!isDemo) {
                     const midX = (a.x + b.x) / 2, midY = (a.y + b.y) / 2;
                     if (impact > 340) {
                       setBallMood(a, 'dizzy', 0.72); setBallMood(b, 'dizzy', 0.72);
                       eventFocus = { x: midX, y: midY, timer: 0.7 };
                       alertNeighbors(midX, midY, 165, 'shock', 0.38, a.id, b.id);
-                      playHardBonkSqueak();
+                      if (!hardBonkTriggered) { hardBonkTriggered = true; playHardBonkSqueak(); }
                     } else if (impact > 165) {
                       setBallMood(a, a.tier === 5 ? 'merge_cheer' : 'impact', 0.36);
                       setBallMood(b, b.tier === 5 ? 'merge_cheer' : 'impact', 0.36);
@@ -2745,7 +2868,21 @@
               }
             }
           }
-          for (const b of balls) enforceBounds(b, step, true, modeCfg);
+          for (const b of balls) enforceBounds(b, step, true, modeCfg, frameImpacts);
+        }
+
+        // Fire the loudest distinct sport bounce/collision impacts from ANY substep this frame!
+        if (frameImpacts && frameImpacts.length > 0) {
+          frameImpacts.sort((x, y) => y.speed - x.speed);
+          const seen = new Set();
+          let played = 0;
+          for (const ev of frameImpacts) {
+            const k = `${ev.surface}_${ev.tierA}_${ev.tierB}`;
+            if (seen.has(k)) continue;
+            seen.add(k);
+            playBallBounceSfx(ev.tierA, Math.min(1, ev.speed / 480), ev.surface, ev.tierB);
+            if (++played >= 2) break;
+          }
         }
 
         for (let iter = 0; iter < 2; iter++) {
@@ -2799,7 +2936,7 @@
                 spawnPopup(mx, my, `JACKPOT! +${pts}`, '#ffd83d', 22, 1.35);
                 if (save.shake) { shakeTime = 0.3; shakeMag = 7; }
                 alertNeighbors(mx, my, 360, 'merge_cheer', 0.9, -1, -1);
-                playMergeSfx(a.tier, combo);
+                playMergeSfx(a.tier, combo, true);
               } else {
                 const nt = a.tier + 1, info = TIERS[nt], pts = info.score * mult; score += pts;
                 const nb = spawnBall(nt, mx, my, (a.vx + b.vx) * 0.2, -145, true, true);
@@ -3059,15 +3196,14 @@
         slider.setAttribute('aria-valuetext', `${val}%`);
       }
       function syncSettingsUI() {
-        const allMuted = !save.sfxOn && !save.musicOn;
+        const allMuted = !save.sfxOn;
         soundOnIcon.classList.toggle('hidden', allMuted);
         soundOffIcon.classList.toggle('hidden', !allMuted);
         sfxToggle.setAttribute('aria-checked', String(save.sfxOn));
-        musicToggle.setAttribute('aria-checked', String(save.musicOn));
         shakeToggle.setAttribute('aria-checked', String(save.shake));
         guideToggle.setAttribute('aria-checked', String(save.guide));
-        sfxVolSlider.value = String(save.sfxVol); musicVolSlider.value = String(save.musicVol);
-        syncSliderVisual(sfxVolSlider, sfxVolLabel); syncSliderVisual(musicVolSlider, musicVolLabel);
+        sfxVolSlider.value = String(save.sfxVol);
+        syncSliderVisual(sfxVolSlider, sfxVolLabel);
         Array.from(physicsModeRow.children).forEach((btn) => btn.style.background = btn.dataset.mode === save.mode ? '#38e2a3' : '#fffaf0');
         modeBadge.classList.toggle('hidden', save.mode === 'classic');
         if (save.mode !== 'classic') modeBadge.textContent = PHYSICS_MODES[save.mode].label;
@@ -3128,9 +3264,8 @@
 
       function toggleMuteAll() {
         unlockAudio();
-        const enable = (!save.sfxOn && !save.musicOn);
-        save.sfxOn = enable; save.musicOn = enable; persistSave(); syncSettingsUI();
-        if (enable) { playUiClick(660); startMusic(); } else stopMusic();
+        save.sfxOn = !save.sfxOn; persistSave(); syncSettingsUI();
+        if (save.sfxOn) playUiClick(660);
       }
 
       window.addEventListener('keydown', (e) => {
@@ -3209,23 +3344,17 @@
       document.getElementById('overTitleBtn').addEventListener('click', returnToTitle);
 
       sfxToggle.addEventListener('click', () => { save.sfxOn = !save.sfxOn; persistSave(); syncSettingsUI(); if (save.sfxOn) { unlockAudio(); playUiClick(660); } });
-      musicToggle.addEventListener('click', () => { save.musicOn = !save.musicOn; persistSave(); syncSettingsUI(); if (save.musicOn) { unlockAudio(); startMusic(); } else stopMusic(); });
       shakeToggle.addEventListener('click', () => { save.shake = !save.shake; persistSave(); syncSettingsUI(); playUiClick(560); });
       guideToggle.addEventListener('click', () => { save.guide = !save.guide; persistSave(); syncSettingsUI(); playUiClick(560); });
       sfxVolSlider.addEventListener('input', () => { save.sfxVol = Number(sfxVolSlider.value); syncSliderVisual(sfxVolSlider, sfxVolLabel); persistSave(); });
-      musicVolSlider.addEventListener('input', () => { save.musicVol = Number(musicVolSlider.value); syncSliderVisual(musicVolSlider, musicVolLabel); syncMusicVolume(); persistSave(); });
 
       document.getElementById('testSoundBtn').addEventListener('click', () => {
         unlockAudio();
         if (!save.sfxOn) { save.sfxOn = true; syncSettingsUI(); persistSave(); }
-        playMergeSfx(5, 2);
-        // Also fire a crisp HTML5 WAV chime so even silent-switched iPhones test both channels!
-        playHtmlWav(getWavSfx('merge', 660, 0.22), 0.55 * (save.sfxVol / 100));
+        const st = getCurrentStage();
+        playBallBounceSfx(st.tier, 0.9, 'floor');
+        setTimeout(() => playMergeSfx(st.tier, 1), 190);
         setTimeout(updateAudioStatusUI, 120);
-      });
-      document.getElementById('testMusicBtn').addEventListener('click', () => {
-        unlockAudio();
-        save.musicOn = true; syncSettingsUI(); persistSave(); startMusic();
       });
 
       Array.from(physicsModeRow.children).forEach((btn) => {

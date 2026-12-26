@@ -1,6 +1,6 @@
 # Sports Merge!
 
-A playful, cartoon, cel-shaded Suika/Watermelon-style merge game featuring **11 sports balls with distinct personalities**, **11 sport-themed animated stages**, a **fixed-timestep 2D circle physics engine**, and a **dual Web Audio + HTML5 PCM-WAV sound engine**—all in a single zero-build, zero-dependency `index.html`.
+A playful, cartoon, cel-shaded Suika/Watermelon-style merge game featuring **11 sports balls with distinct personalities**, **11 sport-themed animated stages**, a **fixed-timestep 2D circle physics engine**, and a **sport-specific dual Web Audio + HTML5 PCM-WAV foley SFX engine**—all in a single zero-build, zero-dependency `index.html`.
 
 **Play Online:** https://10l-crypto.github.io/sports-merge/ *(works on iPhone, Android, iPad & desktop; on Safari tap Share → Add to Home Screen)*
 
@@ -66,7 +66,7 @@ Each ball is rendered with crisp cel-shaded two-tone art, chunky dark-navy ink o
 
 ## 11 Bespoke Sport Stages
 
-Every ball has its own illustrated, animated arena, custom bumper rails, ambient page palette, and procedural background melody:
+Every ball has its own illustrated, animated arena, custom bumper rails, and ambient page palette:
 
 | Stage | Sport Theme | Highlights |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ Background elements react dynamically to merges and combos (fans jump higher, wa
 - **Compact Mobile HUD**: Menu/Pause, Score, Best, Stage shortcut, Mute toggle, and Settings button.
 - **Pause Menu & Game Over**: Resume, Restart, 11 Sport Stages, Ball Squad discovery tracker, Settings, Title Screen, and `★ NEW BEST! ★` / `Whistle!` Game Over summary.
 - **Settings** (persisted via `localStorage`):
-  - Separate **Sound Effects** & **Stage Music** toggles and accessible range sliders (`Test SFX` and `Play Song` buttons included)
+  - **Sound Effects** toggle, accessible volume slider, and `Test` button (previews bounce + merge foley for your active sport stage)
   - Live **Audio Status** readout (`WebAudio` / `WAV` / `TAP`)
   - **Physics Feel**: `Classic`, `Bouncy`, or `Floaty`
   - **Screen Shake** and **Aim Guide Line** toggles
@@ -100,11 +100,15 @@ Background elements react dynamically to merges and combos (fans jump higher, wa
 
 ---
 
-## Audio Engine (Dual Web Audio + PCM-WAV)
+## Audio Engine (Sport-Specific Foley SFX)
 
-- **Tier-specific sports foley**: Ping pong *tink*, golf *clack*, tennis *thwop*, baseball *thwack*, 8-ball *clink*, bowling *clunk*, volleyball *bop*, soccer *boof*, basketball *boing*, beach ball *bwoomp*, Gold Cup *ding*, hard-bonk squeaks, crowd cheers on big merges/combos, and a referee whistle + trombone tail on Game Over.
-- **Per-stage background melodies**: Unique looping melody and bassline for each of the 11 stages.
-- **iPhone / WKWebView resilience**: Sets `navigator.audioSession.type = 'playback'` when supported, compresses Web Audio through a `DynamicsCompressorNode`, and includes a pure-JS **PCM-WAV `data:audio/wav` generator** for HTML5 `<audio>` playback fallback so sound and music stay audible on mobile speakers.
+Background music was intentionally removed in favor of crisp, velocity-scaled **sport-specific sound effects** across all 11 balls (with no external audio files):
+
+- **Release foley**: Distinct flick/whoosh per starting ball (paddle flick, tee flick, felt toss, leather release, baize zip).
+- **Floor, wall & ball collisions**: Multi-layered physical synthesis captured across *all* physics substeps with per-tier throttles, subtle pitch variation, crisper wall acoustics, and dual-material blending when two different sports collide:
+  - Ping Pong hollow celluloid *tock-tick*, Golf hard urethane *clack*, Tennis fuzzy rubber *thwop*, Baseball dry leather *thwack*, 8-Ball glassy phenolic *clink*, Bowling deep lane *thunk*, Volleyball taut *bap*, Soccer inflated *boof*, Basketball hollow dribble *boing-thump*, Beach Ball vinyl *bwomp*, and Gold Cup resonant brass *ding*.
+- **Sport-matched merge transformations**: Merging into a ball plays that sport's signature sound—golf drive + cup rattle, tennis racket thwack, baseball bat crack + crowd swell, billiard break cluster, bowling strike + crashing pins, volleyball spike, soccer kick + net swish, basketball rim + nylon swish, beach ball boing + splash, and Gold Cup trophy fanfare (plus supernova jackpot cheer!).
+- **iPhone / WKWebView resilience**: Sets `navigator.audioSession.type = 'playback'` when supported, compresses Web Audio through a `DynamicsCompressorNode`, and includes a pure-JS **16 kHz sport-specific PCM-WAV fallback** (`data:audio/wav`) for HTML5 `<audio>` playback when Web Audio is suspended.
 
 ---
 
@@ -129,6 +133,10 @@ Background elements react dynamically to merges and combos (fans jump higher, wa
    - Added stage-proof double-stroke aim guide, `FOUL LINE` label + filling danger progress meter & countdown, combo decay bar, smooth drop-cooldown preview pop-in, first-time ball discovery banner, gentle early-game spawn ramp, `140ms` drop input buffer, 2-tap `Restart Run` & `Reset Squad` confirms, click-outside modal dismissal, auto-centered stage picker, `Enter`/`Space`/`P`/`M` shortcuts, and touch drag-up-to-cancel.
    - Upgraded mobile (`390×844`) with `44×44px` header buttons and a bottom horizontal `Merge Chain` strip.
    - Inlined all CSS utilities into `index.html` (removing the external Tailwind script), added home-screen meta tags + inline SVG icon, and published on GitHub Pages.
+8. **Music Removed & Sport-Specific Foley Overhaul**:
+   - Removed background music engine, stage melodies, and Stage Music UI controls.
+   - Fixed the substep audio bug (previously skipped 5 of 6 physics substeps) by collecting impacts across all substeps and triggering the loudest distinct floor/wall/ball events with per-tier throttles.
+   - Upgraded release, floor/wall bounce, ball-vs-ball collision, merge transformation, and 16 kHz WAV fallback sounds to layered sport-specific foley across all 11 sports.
 
 ---
 
