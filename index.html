@@ -1,0 +1,2724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Sports Merge!</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    :root {
+      --ink: #1e1b4b;
+      --paper: #fffaf0;
+      --paper-2: #ffefd4;
+      --bg-a: #3ec5ff;
+      --bg-b: #6fe37c;
+      --muted-ink: #514a7d;
+      --shadow-col: rgba(30, 27, 75, 0.88);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: "Trebuchet MS", "Arial Rounded MT Bold", "Segoe UI Rounded", ui-rounded, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+    }
+
+    body {
+      min-height: 100svh;
+      background-color: var(--bg-a);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.30) 2px, transparent 2px),
+        linear-gradient(160deg, var(--bg-a) 0%, var(--bg-b) 100%);
+      background-size: 22px 22px, 100% 100%;
+      transition: background-image 0.3s ease, background-color 0.3s ease;
+    }
+
+    .comic-card {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 0 5px 0 var(--shadow-col);
+    }
+
+    .comic-pill {
+      background: var(--paper-2);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 0 3px 0 var(--shadow-col);
+    }
+
+    .comic-btn {
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 0 3.5px 0 var(--shadow-col);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.1s ease;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .comic-btn:hover { filter: brightness(1.03); }
+    .comic-btn:active { transform: translateY(2.5px); box-shadow: 0 1px 0 var(--shadow-col); }
+
+    .comic-btn-lg {
+      border: 3.5px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 0 5px 0 var(--shadow-col);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      cursor: pointer;
+    }
+    .comic-btn-lg:active { transform: translateY(3.5px); box-shadow: 0 1.5px 0 var(--shadow-col); }
+
+    .title-sticker {
+      color: #fff;
+      text-shadow:
+        -2.5px -2.5px 0 #1e1b4b,
+         2.5px -2.5px 0 #1e1b4b,
+        -2.5px  2.5px 0 #1e1b4b,
+         2.5px  2.5px 0 #1e1b4b,
+         0px    5px   0 #1e1b4b;
+      letter-spacing: 0.015em;
+    }
+
+    canvas#gameCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 420 / 560;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      cursor: crosshair;
+      border-radius: 14px;
+    }
+
+    .tank-frame {
+      position: relative;
+      width: 100%;
+      border: 3.5px solid var(--ink);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #3ec5ff;
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    /* Accessible custom range sliders (WebKit + Firefox separated) */
+    input[type="range"].comic-slider {
+      --slider-track-size: 10px;
+      --slider-thumb-size: 24px;
+      --slider-progress: 80%;
+      --slider-fill-color: #38e2a3;
+      --slider-track-color: #e2d8c5;
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      height: 36px;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].comic-slider:focus-visible {
+      outline: 2.5px solid var(--ink);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+    input[type="range"].comic-slider::-webkit-slider-runnable-track {
+      height: var(--slider-track-size);
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: linear-gradient(to right, var(--slider-fill-color) var(--slider-progress), var(--slider-track-color) var(--slider-progress));
+    }
+    input[type="range"].comic-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: var(--slider-thumb-size);
+      height: var(--slider-thumb-size);
+      margin-top: calc((var(--slider-track-size) - 4px - var(--slider-thumb-size)) / 2);
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      background: #ffd83d;
+      box-shadow: 0 2px 0 rgba(30, 27, 75, 0.85);
+    }
+    input[type="range"].comic-slider::-moz-range-track {
+      height: var(--slider-track-size);
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--slider-track-color);
+    }
+    input[type="range"].comic-slider::-moz-range-progress {
+      height: var(--slider-track-size);
+      border-radius: 999px;
+      background: var(--slider-fill-color);
+    }
+    input[type="range"].comic-slider::-moz-range-thumb {
+      width: var(--slider-thumb-size);
+      height: var(--slider-thumb-size);
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      background: #ffd83d;
+      box-shadow: 0 2px 0 rgba(30, 27, 75, 0.85);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.84) translateY(8px); opacity: 0; }
+      70% { transform: scale(1.03) translateY(0); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    .animate-float { animation: floatSlow 2.8s ease-in-out infinite; }
+
+    @keyframes dangerPulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    .danger-pulse { animation: dangerPulse 0.55s ease-in-out infinite; }
+
+    .stage-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 3px 2px 6px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .stage-strip::-webkit-scrollbar { display: none; }
+
+    .stage-chip {
+      flex: 0 0 44px;
+      height: 44px;
+      border: 2.5px solid var(--ink);
+      border-radius: 13px;
+      box-shadow: 0 2.5px 0 var(--shadow-col);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage-chip.active {
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 4.5px 0 var(--shadow-col);
+      outline: 3px solid #ffd83d;
+    }
+
+    .toggle-btn {
+      width: 50px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2.5px solid var(--ink);
+      position: relative;
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toggle-btn .knob {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--ink);
+      position: absolute;
+      top: 1.5px;
+      left: 2px;
+      transition: transform 0.15s ease;
+    }
+    .toggle-btn[aria-checked="true"] { background: #38e2a3; }
+    .toggle-btn[aria-checked="false"] { background: #cbd5e1; }
+    .toggle-btn[aria-checked="true"] .knob { transform: translateX(21px); }
+
+    .game-shell {
+      max-width: 870px;
+      margin: 0 auto;
+      padding: 8px 10px 14px;
+    }
+    @media (min-width: 640px) {
+      .game-shell { padding: 14px 16px 20px; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="game-shell flex flex-col gap-2.5 sm:gap-3">
+    <!-- Compact HUD Header -->
+    <header class="comic-card px-2.5 py-2 sm:px-3.5 sm:py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+        <button id="menuBtn" type="button" title="Menu / Pause" aria-label="Open menu"
+          class="comic-btn w-9 h-9 flex items-center justify-center shrink-0" style="background:#ffd83d; color:#1e1b4b;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+          </svg>
+        </button>
+        <div class="comic-pill px-2.5 py-0.5 text-center min-w-[62px] sm:min-w-[74px]" style="background:#ffe76e;">
+          <div class="text-xs font-extrabold uppercase leading-none" style="color:#5c4400;">Score</div>
+          <div id="scoreEl" class="text-sm sm:text-base font-black tabular-nums leading-tight" style="color:#1e1b4b;">0</div>
+        </div>
+        <div class="comic-pill px-2.5 py-0.5 text-center min-w-[62px] sm:min-w-[74px]" style="background:#9df5d0;">
+          <div class="text-xs font-extrabold uppercase leading-none" style="color:#0a5239;">Best</div>
+          <div id="bestEl" class="text-sm sm:text-base font-black tabular-nums leading-tight" style="color:#1e1b4b;">0</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="quickStageBtn" type="button" title="Choose sport stage" aria-label="Choose sport stage"
+          class="comic-btn h-9 px-2.5 flex items-center gap-1.5 text-xs font-black" style="background:#a5d8ff; color:#1e1b4b;">
+          <span id="stageEmojiEl" aria-hidden="true">⚽</span>
+          <span id="stageShortEl" class="hidden sm:inline">Pitch</span>
+        </button>
+        <button id="muteBtn" type="button" title="Toggle audio" aria-label="Toggle audio"
+          class="comic-btn w-9 h-9 flex items-center justify-center" style="background:#c4b5fd; color:#1e1b4b;">
+          <svg id="soundOnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="soundOffIcon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+        <button id="settingsBtn" type="button" title="Settings" aria-label="Settings"
+          class="comic-btn w-9 h-9 flex items-center justify-center" style="background:#ffb3d1; color:#1e1b4b;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,446px)_minmax(0,1fr)] gap-3 items-start">
+      <section class="comic-card w-full max-w-[446px] mx-auto p-2 sm:p-2.5">
+        <div class="flex items-center justify-between gap-2 px-1 pb-2">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full"
+            style="background:var(--paper-2); border:2px solid var(--ink);">
+            <span class="text-xs font-extrabold uppercase tracking-wide" style="color:var(--muted-ink);">Next</span>
+            <canvas id="nextPreview" width="32" height="32" class="w-6 h-6 shrink-0"></canvas>
+            <span id="nextNameEl" class="text-xs font-black">Golf</span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <span id="modeBadge" class="hidden px-2 py-0.5 rounded-full text-xs font-black uppercase"
+              style="background:#ffd83d; color:#1e1b4b; border:2px solid #1e1b4b;">Bouncy</span>
+            <div id="comboBadge" class="opacity-0 transition-opacity duration-150 px-2.5 py-0.5 rounded-full text-xs font-black tabular-nums"
+              style="background:#ff5ca8; color:#fff; border:2px solid #1e1b4b; box-shadow:0 2px 0 #1e1b4b;">
+              ×2!
+            </div>
+          </div>
+        </div>
+
+        <div class="tank-frame">
+          <canvas id="gameCanvas"></canvas>
+          <div id="dangerBar" class="hidden pointer-events-none absolute top-0 left-0 right-0 h-2 danger-pulse" style="background:#ff3b5c;"></div>
+
+          <!-- 1. START SCREEN -->
+          <div id="startOverlay" class="absolute inset-0 flex flex-col items-center justify-between p-3.5 text-center"
+            style="background: linear-gradient(180deg, rgba(30,27,75,0.12) 0%, rgba(30,27,75,0.40) 100%);">
+            <div class="pt-3 sm:pt-5 animate-float">
+              <div class="inline-block px-3 py-0.5 rounded-full text-xs font-black uppercase tracking-wider mb-1.5"
+                style="background:#ffd83d; color:#1e1b4b; border:2.5px solid #1e1b4b; box-shadow:0 2.5px 0 #1e1b4b;">
+                11 Sport Worlds!
+              </div>
+              <h1 class="title-sticker text-4xl sm:text-5xl font-black leading-[0.95]">
+                SPORTS<br/>MERGE!
+              </h1>
+            </div>
+
+            <div class="w-full max-w-[340px] flex flex-col gap-2 pb-0.5">
+              <div class="comic-card p-2" style="background:rgba(255,250,240,0.95);">
+                <div class="flex items-center justify-between px-1 mb-1">
+                  <span class="text-xs font-extrabold uppercase tracking-wide" style="color:var(--muted-ink);">Stage (swipe →)</span>
+                  <button id="startAllStagesBtn" type="button" class="text-xs font-black underline" style="color:#3b48f5;">View all 11</button>
+                </div>
+                <div id="startStageRow" class="stage-strip"></div>
+                <div id="startStageLabel" class="text-xs font-black mt-0.5">⚽ Soccer Pitch</div>
+              </div>
+
+              <button id="playBtn" type="button"
+                class="comic-btn-lg w-full py-3 px-6 text-xl font-black tracking-wide"
+                style="background:#38e2a3; color:#1e1b4b;">
+                ▶ PLAY!
+              </button>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button id="startSquadBtn" type="button"
+                  class="comic-btn py-2 px-3 text-xs font-black flex items-center justify-center gap-1"
+                  style="background:#ffe76e; color:#1e1b4b;">
+                  🏆 Ball Squad
+                </button>
+                <button id="startSettingsBtn" type="button"
+                  class="comic-btn py-2 px-3 text-xs font-black flex items-center justify-center gap-1"
+                  style="background:#a5d8ff; color:#1e1b4b;">
+                  🔊 Audio &amp; Settings
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. PAUSE MENU -->
+          <div id="menuOverlay" class="hidden absolute inset-0 flex items-center justify-center p-4"
+            style="background:rgba(30,27,75,0.52); backdrop-filter:blur(4px);">
+            <div class="animate-pop comic-card w-full max-w-[290px] p-4 text-center flex flex-col gap-2">
+              <div class="flex items-center justify-between mb-1">
+                <h2 class="text-xl font-black">Paused</h2>
+                <button id="closeMenuBtn" type="button" aria-label="Resume game"
+                  class="comic-btn w-8 h-8 flex items-center justify-center text-sm font-black"
+                  style="background:#ffb3d1; color:#1e1b4b;">✕</button>
+              </div>
+              <button id="resumeBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black" style="background:#38e2a3;">▶ Resume</button>
+              <button id="menuRestartBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black" style="background:#ffe76e;">↻ Restart Run</button>
+              <button id="menuStagesBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black" style="background:#a5d8ff;">🏟️ 11 Sport Stages</button>
+              <button id="menuSquadBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black" style="background:#ffd3b6;">🏆 Ball Squad</button>
+              <button id="menuSettingsBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black" style="background:#c4b5fd;">⚙️ Settings &amp; Audio</button>
+              <button id="menuTitleBtn" type="button" class="comic-btn w-full py-2 text-xs font-black" style="background:#ffefd4;">🏠 Title Screen</button>
+            </div>
+          </div>
+
+          <!-- 3. 11 SPORT STAGES OVERLAY -->
+          <div id="stagesOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2.5"
+            style="background:rgba(30,27,75,0.55); backdrop-filter:blur(4px);">
+            <div class="animate-pop comic-card w-full max-w-[356px] max-h-[94%] flex flex-col p-3.5 gap-2">
+              <div class="flex items-center justify-between shrink-0">
+                <div>
+                  <h2 class="text-lg font-black leading-none">11 Sport Stages</h2>
+                  <div class="text-xs font-bold mt-0.5" style="color:var(--muted-ink);">One custom arena &amp; song for every ball</div>
+                </div>
+                <button id="closeStagesBtn" type="button" aria-label="Close stages"
+                  class="comic-btn w-8 h-8 flex items-center justify-center text-sm font-black shrink-0"
+                  style="background:#ffb3d1; color:#1e1b4b;">✕</button>
+              </div>
+              <div id="stagesList" class="grid grid-cols-1 gap-1.5 overflow-y-auto pr-0.5"></div>
+            </div>
+          </div>
+
+          <!-- 4. SETTINGS & AUDIO DIAGNOSTICS OVERLAY -->
+          <div id="settingsOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2.5"
+            style="background:rgba(30,27,75,0.55); backdrop-filter:blur(4px);">
+            <div class="animate-pop comic-card w-full max-w-[340px] max-h-[94%] overflow-y-auto p-3.5 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-black">Settings &amp; Audio</h2>
+                <button id="closeSettingsBtn" type="button" aria-label="Close settings"
+                  class="comic-btn w-8 h-8 flex items-center justify-center text-sm font-black"
+                  style="background:#ffb3d1; color:#1e1b4b;">✕</button>
+              </div>
+
+              <!-- Live Audio Status Banner -->
+              <div class="p-2 rounded-xl flex items-center justify-between gap-2 text-xs font-bold"
+                style="background:#eef6ff; border:2px solid var(--ink);">
+                <span id="audioStatusEl">Audio: tap Test below</span>
+                <span id="audioModeEl" class="px-2 py-0.5 rounded-full font-black" style="background:#ffe76e; border:1.5px solid #1e1b4b;">Dual</span>
+              </div>
+
+              <!-- SFX Controls -->
+              <div class="p-2.5 rounded-xl flex flex-col gap-1.5" style="background:var(--paper-2); border:2px solid var(--ink);">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-black">Sound Effects</span>
+                  <button id="sfxToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle sound effects" class="toggle-btn"><span class="knob"></span></button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="sfxVolSlider" type="range" min="0" max="100" value="90" aria-label="Sound effects volume" class="comic-slider flex-1" />
+                  <span id="sfxVolLabel" class="text-xs font-black tabular-nums w-9 text-right">90%</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button id="testSoundBtn" type="button" class="comic-btn py-1 px-2.5 text-xs font-black" style="background:#ffe76e;">🔊 Test SFX</button>
+                  <button id="testMusicBtn" type="button" class="comic-btn py-1 px-2.5 text-xs font-black" style="background:#a5d8ff;">🎵 Play Song</button>
+                </div>
+              </div>
+
+              <!-- Music Controls -->
+              <div class="p-2.5 rounded-xl flex flex-col gap-1.5" style="background:var(--paper-2); border:2px solid var(--ink);">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-black">Stage Music</span>
+                  <button id="musicToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle stage music" class="toggle-btn"><span class="knob"></span></button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="musicVolSlider" type="range" min="0" max="100" value="70" aria-label="Music volume" class="comic-slider flex-1" />
+                  <span id="musicVolLabel" class="text-xs font-black tabular-nums w-9 text-right">70%</span>
+                </div>
+              </div>
+
+              <!-- Gameplay Feel -->
+              <div class="p-2.5 rounded-xl flex flex-col gap-2" style="background:var(--paper-2); border:2px solid var(--ink);">
+                <div class="text-xs font-black">Physics Feel</div>
+                <div class="grid grid-cols-3 gap-1.5" id="physicsModeRow">
+                  <button type="button" data-mode="classic" class="comic-btn py-1.5 text-xs font-black">Classic</button>
+                  <button type="button" data-mode="bouncy" class="comic-btn py-1.5 text-xs font-black">Bouncy</button>
+                  <button type="button" data-mode="floaty" class="comic-btn py-1.5 text-xs font-black">Floaty</button>
+                </div>
+                <div class="flex items-center justify-between pt-0.5">
+                  <span class="text-xs font-black">Screen Shake</span>
+                  <button id="shakeToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle screen shake" class="toggle-btn"><span class="knob"></span></button>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-black">Aim Guide Line</span>
+                  <button id="guideToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle aim guide line" class="toggle-btn"><span class="knob"></span></button>
+                </div>
+              </div>
+
+              <div class="text-xs font-bold leading-snug px-1" style="color:var(--muted-ink);">
+                iPhone tip: flip off the Silent switch &amp; turn up Media volume if audio stays quiet in the app preview.
+              </div>
+
+              <div class="flex items-center justify-between pt-1" style="border-top:2px dashed rgba(30,27,75,0.2);">
+                <span class="text-xs font-bold" style="color:var(--muted-ink);">Saved best score</span>
+                <button id="resetBestBtn" type="button" class="comic-btn py-1 px-2.5 text-xs font-black" style="background:#ffb3d1;">Reset Best</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. BALL SQUAD MODAL (with personalities!) -->
+          <div id="squadOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2.5"
+            style="background:rgba(30,27,75,0.55); backdrop-filter:blur(4px);">
+            <div class="animate-pop comic-card w-full max-w-[356px] max-h-[94%] flex flex-col p-3.5 gap-2">
+              <div class="flex items-center justify-between shrink-0">
+                <div>
+                  <h2 class="text-lg font-black leading-none">Ball Squad</h2>
+                  <div id="squadModalCount" class="text-xs font-bold mt-0.5" style="color:var(--muted-ink);">1 / 11 discovered</div>
+                </div>
+                <button id="closeSquadBtn" type="button" aria-label="Close ball squad"
+                  class="comic-btn w-8 h-8 flex items-center justify-center text-sm font-black"
+                  style="background:#ffb3d1; color:#1e1b4b;">✕</button>
+              </div>
+              <div id="squadModalGrid" class="grid grid-cols-1 gap-1.5 overflow-y-auto pr-0.5"></div>
+            </div>
+          </div>
+
+          <!-- 6. GAME OVER OVERLAY -->
+          <div id="gameOverOverlay" class="hidden absolute inset-0 flex items-center justify-center p-4"
+            style="background:rgba(30,27,75,0.58); backdrop-filter:blur(4px);">
+            <div class="animate-pop comic-card w-full max-w-[295px] p-5 text-center">
+              <div id="newBestBadge" class="hidden inline-block px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider mb-1"
+                style="background:#ffd83d; color:#1e1b4b; border:2px solid #1e1b4b;">★ New Best! ★</div>
+              <div id="whistleBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider mb-1"
+                style="background:#ff6b4a; color:#fff; border:2px solid #1e1b4b;">Whistle!</div>
+              <h2 class="text-2xl font-black tracking-tight">Out of Bounds!</h2>
+
+              <div class="grid grid-cols-2 gap-2.5 my-3.5">
+                <div class="comic-pill p-2.5" style="background:#ffe76e;">
+                  <div class="text-xs font-extrabold uppercase" style="color:#5c4400;">Score</div>
+                  <div id="finalScoreEl" class="text-xl font-black tabular-nums">0</div>
+                </div>
+                <div class="comic-pill p-2.5" style="background:#9df5d0;">
+                  <div class="text-xs font-extrabold uppercase" style="color:#0a5239;">Best</div>
+                  <div id="finalBestEl" class="text-xl font-black tabular-nums">0</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-center gap-2 text-xs font-bold mb-3.5 px-3 py-2 rounded-xl"
+                style="background:#ffefd4; border:2px solid #1e1b4b;">
+                <span>Top ball:</span>
+                <canvas id="topBallPreview" width="32" height="32" class="w-6 h-6 shrink-0"></canvas>
+                <span id="topBallNameEl" class="font-black">Ping Pong</span>
+              </div>
+
+              <button id="playAgainBtn" type="button" class="comic-btn-lg w-full py-2.5 px-4 font-black text-base mb-2"
+                style="background:#38e2a3; color:#1e1b4b;">
+                Play Again!
+              </button>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="overStagesBtn" type="button" class="comic-btn py-2 text-xs font-black" style="background:#a5d8ff;">🏟️ Stages</button>
+                <button id="overTitleBtn" type="button" class="comic-btn py-2 text-xs font-black" style="background:#ffefd4;">🏠 Title</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-xs font-bold text-center mt-1.5 px-1" style="color:var(--muted-ink);">
+          Drag to aim · Release to drop
+        </p>
+      </section>
+
+      <!-- Desktop Side Panel -->
+      <aside class="hidden lg:flex flex-col gap-3 min-w-0">
+        <div class="comic-card p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="text-sm font-black uppercase tracking-wide">Ball Squad &amp; Vibes</h2>
+            <span id="unlockedCountEl" class="text-xs font-extrabold px-2 py-0.5 rounded-full tabular-nums"
+              style="background:#ffe76e; color:#1e1b4b; border:2px solid #1e1b4b;">1 / 11</span>
+          </div>
+          <div id="evolutionGrid" class="grid grid-cols-1 gap-1.5 max-h-[540px] overflow-y-auto pr-0.5"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // -------------------------------------------------------------
+      // World & Physics Constants
+      // -------------------------------------------------------------
+      const WORLD_W = 420;
+      const WORLD_H = 560;
+      const WALL = 12;
+      const FLOOR = WORLD_H - 12;
+      const DROP_Y = 54;
+      const DANGER_Y = 112;
+      const FIXED_DT = 1 / 60;
+      const SUBSTEPS = 6;
+      const MAX_SPEED = 1080;
+      const DROP_COOLDOWN = 0.36;
+      const COMBO_WINDOW = 1.45;
+      const SAVE_KEY = 'sports_merge_save_v4';
+      const INK = '#1e1b4b';
+
+      const PHYSICS_MODES = {
+        classic: { label: 'Classic', gravity: 1380, restitution: 0.22, wallRest: 0.24 },
+        bouncy:  { label: 'Bouncy',  gravity: 1300, restitution: 0.52, wallRest: 0.55 },
+        floaty:  { label: 'Floaty',  gravity: 780,  restitution: 0.28, wallRest: 0.30 },
+      };
+
+      // 11 Sport Balls with distinct personalities!
+      const TIERS = [
+        { name: 'Ping Pong',  vibe: 'Hyper Rookie',    r: 15, score: 2,    color: '#ff783b', confetti: ['#ff783b','#ffd83d','#fff8eb'] },
+        { name: 'Golf',       vibe: 'Chill Gentleman', r: 20, score: 4,    color: '#f2f7ff', confetti: ['#ffffff','#a5d8ff','#38e2a3'] },
+        { name: 'Tennis',     vibe: 'Fierce Ace',      r: 26, score: 8,    color: '#b8f22e', confetti: ['#b8f22e','#ffffff','#ffd83d'] },
+        { name: 'Baseball',   vibe: 'Cheeky Slugger',  r: 32, score: 16,   color: '#fff4dc', confetti: ['#ff4f4f','#fff4dc','#ffd83d'] },
+        { name: '8-Ball',     vibe: 'Cool Slickster',  r: 38, score: 32,   color: '#342e66', confetti: ['#7c6ef5','#fff8eb','#ff5ca8'] },
+        { name: 'Bowling',    vibe: 'Goofy Heavy',     r: 45, score: 64,   color: '#7c4dff', confetti: ['#b388ff','#ff5ca8','#7ce8ff'] },
+        { name: 'Volleyball', vibe: 'Sunny Optimist',  r: 52, score: 128,  color: '#38bdf8', confetti: ['#38bdf8','#fde047','#ffffff'] },
+        { name: 'Soccer',     vibe: 'Fierce Captain',  r: 60, score: 256,  color: '#ffffff', confetti: ['#23204a','#38e2a3','#ffffff'] },
+        { name: 'Basketball', vibe: 'Showtime Star',   r: 69, score: 512,  color: '#ff6b2b', confetti: ['#ff6b2b','#ffd83d','#1e1b4b'] },
+        { name: 'Beach Ball', vibe: 'Silly Party',     r: 80, score: 750,  color: '#ff4d8d', confetti: ['#ff4d8d','#ffe042','#2bd9fe','#4ade80'] },
+        { name: 'Gold Cup',   vibe: 'Royal Legend',    r: 92, score: 1000, color: '#ffc928', confetti: ['#ffc928','#fff59d','#ff5ca8','#38e2a3'] },
+      ];
+      const SPAWN_WEIGHTS = [29, 27, 22, 14, 8];
+
+      // 11 Custom Stages — one dedicated arena & melody for every ball!
+      const STAGES = [
+        {
+          id: 'pingpong', tier: 0, name: 'Ping Pong Hall', short: 'Pong', emoji: '🏓',
+          desc: 'Table-tennis net, paddles & gym lights',
+          bgA: '#3b82f6', bgB: '#ff9666', wall: '#1d4ed8', wallTrim: '#fff8eb',
+          tankBg: '#2563eb', swatch: 'linear-gradient(180deg,#ffedd5 0%,#fed7aa 48%,#2563eb 48%,#1d4ed8 100%)',
+          tempo: 146, notes: [659,784,988,784,659,523,587,659, 698,880,1046,880,784,659,587,523], bass: [165,0,196,0,131,0,196,0, 175,0,220,0,196,0,131,0], wave: 'triangle'
+        },
+        {
+          id: 'golf', tier: 1, name: 'Golf Green', short: 'Golf', emoji: '⛳',
+          desc: 'Fairway hills, waving flag & bunker',
+          bgA: '#46c7ff', bgB: '#7ee081', wall: '#d9b37c', wallTrim: '#34d399',
+          tankBg: '#46c7ff', swatch: 'linear-gradient(180deg,#46c7ff 0%,#b8f2ff 50%,#4ade80 50%,#16a34a 100%)',
+          tempo: 102, notes: [523,0,659,784,659,0,587,523, 440,0,523,659,587,0,494,392], bass: [131,0,0,196,131,0,0,147, 110,0,0,165,147,0,196,0], wave: 'sine'
+        },
+        {
+          id: 'tennis', tier: 2, name: 'Center Court', short: 'Tennis', emoji: '🎾',
+          desc: 'Grand slam blue court, clay & net',
+          bgA: '#38bdf8', bgB: '#d9f99d', wall: '#ea580c', wallTrim: '#bef264',
+          tankBg: '#2563eb', swatch: 'linear-gradient(180deg,#38bdf8 0%,#93c5fd 46%,#c2410c 46%,#2563eb 64%)',
+          tempo: 126, notes: [587,740,880,740,659,740,880,1175, 988,880,740,659,740,659,587,0], bass: [147,0,220,0,165,0,247,0, 196,0,220,0,147,0,220,0], wave: 'triangle'
+        },
+        {
+          id: 'baseball', tier: 3, name: 'Ballpark Diamond', short: 'Park', emoji: '⚾',
+          desc: 'Outfield fence, scoreboard & bases',
+          bgA: '#4bc9ff', bgB: '#f6d08e', wall: '#9f4a2e', wallTrim: '#fef3c7',
+          tankBg: '#3ec5ff', swatch: 'linear-gradient(180deg,#4bc9ff 0%,#a7f3d0 50%,#15803d 50%,#d97706 72%)',
+          tempo: 132, notes: [523,659,784,1046,880,784,659,784, 587,740,880,784,659,587,523,0], bass: [131,0,196,0,175,0,196,0, 147,0,220,0,196,0,131,0], wave: 'triangle'
+        },
+        {
+          id: 'eightball', tier: 4, name: 'Billiard Lounge', short: 'Pool', emoji: '🎱',
+          desc: 'Emerald baize, mahogany & lamp glow',
+          bgA: '#1d7a5e', bgB: '#7c4d2b', wall: '#6b3a1f', wallTrim: '#eab308',
+          tankBg: '#107352', swatch: 'linear-gradient(180deg,#2b1c14 0%,#158059 42%,#0b5e40 100%)',
+          tempo: 94, notes: [440,523,659,0,587,494,440,0, 392,494,587,659,523,440,392,0], bass: [110,0,0,165,147,0,0,110, 131,0,0,196,123,0,110,0], wave: 'sine'
+        },
+        {
+          id: 'bowling', tier: 5, name: 'Bowling Alley', short: 'Alley', emoji: '🎳',
+          desc: 'Maple planks, neon gutters & 10 pins',
+          bgA: '#6c3ce9', bgB: '#f472b6', wall: '#9333ea', wallTrim: '#38e2ff',
+          tankBg: '#5b2ec4', swatch: 'linear-gradient(180deg,#4f2ba8 0%,#ec4899 48%,#fbbf24 48%,#d97706 100%)',
+          tempo: 138, notes: [523,0,587,659,784,0,659,587, 698,0,784,880,1046,880,784,659], bass: [131,131,196,0,165,165,220,0, 175,175,262,0,196,0,262,0], wave: 'square'
+        },
+        {
+          id: 'volleyball', tier: 6, name: 'Beach Volley', short: 'Volley', emoji: '🏐',
+          desc: 'Sandy court, net mesh & ocean waves',
+          bgA: '#1eb7ff', bgB: '#ffe296', wall: '#e09f5a', wallTrim: '#fde047',
+          tankBg: '#27c2ff', swatch: 'linear-gradient(180deg,#24bfff 0%,#14b8d4 46%,#fde047 46%,#fcd34d 100%)',
+          tempo: 120, notes: [698,0,880,784,698,523,0,587, 698,0,1046,880,784,698,659,0], bass: [175,0,0,131,175,0,147,0, 131,0,0,196,175,0,131,0], wave: 'sine'
+        },
+        {
+          id: 'soccer', tier: 7, name: 'Soccer Pitch', short: 'Pitch', emoji: '⚽',
+          desc: 'Goal net, cheering fans & turf stripes',
+          bgA: '#3ec5ff', bgB: '#6fe37c', wall: '#ff8552', wallTrim: '#ffffff',
+          tankBg: '#3ec5ff', swatch: 'linear-gradient(180deg,#3ec5ff 0%,#9be8ff 50%,#22c55e 50%,#16a34a 100%)',
+          tempo: 130, notes: [523,659,784,659,587,784,880,784, 659,784,1046,880,784,659,587,0], bass: [131,0,196,0,147,0,196,0, 165,0,220,0,175,0,196,0], wave: 'triangle'
+        },
+        {
+          id: 'basketball', tier: 8, name: 'Hardwood Court', short: 'Hoops', emoji: '🏀',
+          desc: 'Backboard, hoop & polished maple floor',
+          bgA: '#ff8a4c', bgB: '#fbbf24', wall: '#c2410c', wallTrim: '#fde047',
+          tankBg: '#ff904d', swatch: 'linear-gradient(180deg,#5b3a66 0%,#ea580c 46%,#f59e0b 46%,#d97706 100%)',
+          tempo: 112, notes: [440,523,659,523,784,659,523,0, 494,587,740,587,659,523,440,0], bass: [110,0,165,0,131,0,196,0, 147,0,220,0,165,0,110,0], wave: 'triangle'
+        },
+        {
+          id: 'beachball', tier: 9, name: 'Summer Boardwalk', short: 'Beach', emoji: '🏖️',
+          desc: 'Tropical lagoon, umbrella & palm fronds',
+          bgA: '#06b6d4', bgB: '#ff7eb6', wall: '#ff5ca8', wallTrim: '#38e2ff',
+          tankBg: '#22d3ee', swatch: 'linear-gradient(180deg,#06b6d4 0%,#67e8f9 45%,#fbbf24 45%,#f472b6 100%)',
+          tempo: 128, notes: [587,784,988,880,784,659,784,0, 698,880,1175,988,880,784,698,0], bass: [196,0,147,0,165,0,131,0, 175,0,220,0,196,0,131,0], wave: 'sine'
+        },
+        {
+          id: 'goldcup', tier: 10, name: 'Champion Arena', short: 'Finals', emoji: '🏆',
+          desc: 'Spotlights, pillars & golden confetti',
+          bgA: '#4338ca', bgB: '#facc15', wall: '#d97706', wallTrim: '#fef08a',
+          tankBg: '#3730a3', swatch: 'linear-gradient(180deg,#312e81 0%,#f59e0b 52%,#b91c1c 52%,#facc15 100%)',
+          tempo: 124, notes: [523,659,784,1046,988,1046,784,0, 698,880,1175,1046,988,784,1046,0], bass: [131,0,196,0,165,0,262,0, 175,0,220,0,196,0,262,0], wave: 'triangle'
+        },
+      ];
+
+      // -------------------------------------------------------------
+      // Save / Load (safe for sandboxed iOS WebViews)
+      // -------------------------------------------------------------
+      const defaultSave = {
+        best: 0,
+        bestTier: 4,
+        stageId: 'soccer',
+        sfxOn: true,
+        sfxVol: 90,
+        musicOn: true,
+        musicVol: 70,
+        shake: true,
+        guide: true,
+        mode: 'classic',
+      };
+
+      function loadSave() {
+        try {
+          const raw = window.localStorage.getItem(SAVE_KEY);
+          if (!raw) return { ...defaultSave };
+          const parsed = JSON.parse(raw);
+          const merged = { ...defaultSave, ...parsed };
+          if (!STAGES.some((s) => s.id === merged.stageId)) merged.stageId = 'soccer';
+          return merged;
+        } catch (_) {
+          return { ...defaultSave };
+        }
+      }
+      function persistSave() {
+        try { window.localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (_) {}
+      }
+      const save = loadSave();
+
+      // -------------------------------------------------------------
+      // DOM Refs
+      // -------------------------------------------------------------
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const scoreEl = document.getElementById('scoreEl');
+      const bestEl = document.getElementById('bestEl');
+      const stageEmojiEl = document.getElementById('stageEmojiEl');
+      const stageShortEl = document.getElementById('stageShortEl');
+      const nextPreview = document.getElementById('nextPreview');
+      const nextNameEl = document.getElementById('nextNameEl');
+      const modeBadge = document.getElementById('modeBadge');
+      const comboBadge = document.getElementById('comboBadge');
+      const dangerBar = document.getElementById('dangerBar');
+
+      const startOverlay = document.getElementById('startOverlay');
+      const startStageRow = document.getElementById('startStageRow');
+      const startStageLabel = document.getElementById('startStageLabel');
+      const menuOverlay = document.getElementById('menuOverlay');
+      const stagesOverlay = document.getElementById('stagesOverlay');
+      const stagesList = document.getElementById('stagesList');
+      const settingsOverlay = document.getElementById('settingsOverlay');
+      const squadOverlay = document.getElementById('squadOverlay');
+      const squadModalGrid = document.getElementById('squadModalGrid');
+      const squadModalCount = document.getElementById('squadModalCount');
+      const gameOverOverlay = document.getElementById('gameOverOverlay');
+      const newBestBadge = document.getElementById('newBestBadge');
+      const whistleBadge = document.getElementById('whistleBadge');
+      const finalScoreEl = document.getElementById('finalScoreEl');
+      const finalBestEl = document.getElementById('finalBestEl');
+      const topBallPreview = document.getElementById('topBallPreview');
+      const topBallNameEl = document.getElementById('topBallNameEl');
+      const evolutionGrid = document.getElementById('evolutionGrid');
+      const unlockedCountEl = document.getElementById('unlockedCountEl');
+
+      const soundOnIcon = document.getElementById('soundOnIcon');
+      const soundOffIcon = document.getElementById('soundOffIcon');
+      const audioStatusEl = document.getElementById('audioStatusEl');
+      const audioModeEl = document.getElementById('audioModeEl');
+      const sfxToggle = document.getElementById('sfxToggle');
+      const sfxVolSlider = document.getElementById('sfxVolSlider');
+      const sfxVolLabel = document.getElementById('sfxVolLabel');
+      const musicToggle = document.getElementById('musicToggle');
+      const musicVolSlider = document.getElementById('musicVolSlider');
+      const musicVolLabel = document.getElementById('musicVolLabel');
+      const shakeToggle = document.getElementById('shakeToggle');
+      const guideToggle = document.getElementById('guideToggle');
+      const physicsModeRow = document.getElementById('physicsModeRow');
+      const resetBestBtn = document.getElementById('resetBestBtn');
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = WORLD_W * dpr;
+      canvas.height = WORLD_H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      function rrPath(c, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        c.beginPath();
+        c.moveTo(x + rad, y);
+        c.arcTo(x + w, y, x + w, y + h, rad);
+        c.arcTo(x + w, y + h, x, y + h, rad);
+        c.arcTo(x, y + h, x, y, rad);
+        c.arcTo(x, y, x + w, y, rad);
+        c.closePath();
+      }
+      function drawStar(c, cx, cy, spikes, outerR, innerR) {
+        c.beginPath();
+        for (let i = 0; i < spikes * 2; i++) {
+          const rad = i % 2 === 0 ? outerR : innerR;
+          const a = -Math.PI / 2 + (i * Math.PI) / spikes;
+          const x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+          if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+        }
+        c.closePath();
+      }
+
+      function getCurrentStage() {
+        return STAGES.find((s) => s.id === save.stageId) || STAGES[7];
+      }
+
+      function applyStagePalette() {
+        const st = getCurrentStage();
+        document.documentElement.style.setProperty('--bg-a', st.bgA);
+        document.documentElement.style.setProperty('--bg-b', st.bgB);
+        stageEmojiEl.textContent = st.emoji;
+        stageShortEl.textContent = st.short;
+        startStageLabel.textContent = `${st.emoji} ${st.name}`;
+        const frame = document.querySelector('.tank-frame');
+        if (frame) frame.style.background = st.tankBg;
+        refreshStageUI();
+      }
+
+      // -------------------------------------------------------------
+      // DUAL AUDIO ENGINE: Loud Compressed Web Audio + HTML5 PCM-WAV!
+      // Designed specifically to actually play reliably on iPhone/WKWebView!
+      // -------------------------------------------------------------
+      let audioCtx = null;
+      let masterGain = null;
+      let compressor = null;
+      let noiseBuffer = null;
+      let audioUnlocked = false;
+      let wavMusicEl = null;
+      let wavMusicStageId = null;
+      let musicTimer = null;
+      let musicStep = 0;
+      let activeMusicBackend = 'none'; // 'wav' | 'webaudio' | 'none'
+
+      // Pure-JS 8-bit/16-bit PCM WAV data URI builder (zero external files!)
+      function buildWavDataUri(samples, sampleRate) {
+        const len = samples.length;
+        const buf = new ArrayBuffer(44 + len * 2);
+        const view = new DataView(buf);
+        const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + len * 2, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true); // PCM
+        view.setUint16(22, 1, true); // mono
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, len * 2, true);
+        for (let i = 0; i < len; i++) {
+          const s = Math.max(-1, Math.min(1, samples[i]));
+          view.setInt16(44 + i * 2, s < 0 ? s * 32768 : s * 32767, true);
+        }
+        // Fast base64 encode in chunks
+        const bytes = new Uint8Array(buf);
+        let binary = '';
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return 'data:audio/wav;base64,' + btoa(binary);
+      }
+
+      // Render a crisp upbeat looping music WAV for the active stage!
+      const wavMusicCache = {};
+      function getStageMusicWav(st) {
+        if (wavMusicCache[st.id]) return wavMusicCache[st.id];
+        const sr = 11025;
+        const stepSec = 60 / st.tempo / 2;
+        const steps = st.notes.length;
+        const totalSamples = Math.floor(sr * stepSec * steps);
+        const out = new Float32Array(totalSamples);
+        let mPhase = 0, bPhase = 0;
+        for (let s = 0; s < steps; s++) {
+          const mFreq = st.notes[s];
+          const bFreq = st.bass[s];
+          const start = Math.floor(s * stepSec * sr);
+          const count = Math.floor(stepSec * sr);
+          for (let i = 0; i < count && start + i < totalSamples; i++) {
+            const p = i / count;
+            const env = p < 0.06 ? (p / 0.06) : Math.pow(1 - p, 1.35);
+            let sample = 0;
+            if (mFreq > 0) {
+              mPhase += (Math.PI * 2 * mFreq) / sr;
+              const val = st.wave === 'square'
+                ? (Math.sin(mPhase) >= 0 ? 0.55 : -0.55)
+                : st.wave === 'triangle'
+                  ? (2 / Math.PI) * Math.asin(Math.sin(mPhase))
+                  : Math.sin(mPhase);
+              sample += val * 0.42 * env;
+            }
+            if (bFreq > 0) {
+              bPhase += (Math.PI * 2 * bFreq) / sr;
+              const bVal = (2 / Math.PI) * Math.asin(Math.sin(bPhase));
+              sample += bVal * 0.34 * (p < 0.05 ? p / 0.05 : Math.pow(1 - p, 0.9));
+            }
+            out[start + i] = sample;
+          }
+        }
+        const uri = buildWavDataUri(out, sr);
+        wavMusicCache[st.id] = uri;
+        return uri;
+      }
+
+      // Tiny real SFX chime WAV cache for HTML5 fallback (bypasses silent switch!)
+      const wavSfxCache = {};
+      function getWavSfx(kind, freq = 520, dur = 0.14) {
+        const key = `${kind}_${Math.round(freq)}_${Math.round(dur * 100)}`;
+        if (wavSfxCache[key]) return wavSfxCache[key];
+        const sr = 11025;
+        const len = Math.floor(sr * dur);
+        const out = new Float32Array(len);
+        let ph = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / len;
+          const env = t < 0.08 ? t / 0.08 : Math.pow(1 - t, 1.6);
+          const f = kind === 'drop' ? freq * (1 - 0.55 * t)
+            : kind === 'merge' ? freq * (1 + 0.5 * Math.min(1, t * 2))
+            : kind === 'bounce' ? freq * (1 - 0.4 * t)
+            : freq;
+          ph += (Math.PI * 2 * Math.max(40, f)) / sr;
+          out[i] = Math.sin(ph) * 0.7 * env;
+        }
+        const uri = buildWavDataUri(out, sr);
+        wavSfxCache[key] = uri;
+        return uri;
+      }
+
+      function playHtmlWav(uri, vol) {
+        try {
+          if (typeof Audio === 'undefined' || vol <= 0.01) return;
+          const el = new Audio(uri);
+          el.volume = Math.max(0, Math.min(1, vol));
+          const p = el.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch (_) {}
+      }
+
+      function updateAudioStatusUI() {
+        if (!audioStatusEl) return;
+        const waState = audioCtx ? audioCtx.state : 'uninit';
+        if (waState === 'running') {
+          audioStatusEl.textContent = activeMusicBackend === 'wav' ? 'Audio: Active (WAV + WebAudio)' : 'Audio: Active (WebAudio)';
+          audioModeEl.textContent = 'ON';
+          audioModeEl.style.background = '#38e2a3';
+        } else if (activeMusicBackend === 'wav') {
+          audioStatusEl.textContent = 'Audio: Active (WAV Media)';
+          audioModeEl.textContent = 'WAV';
+          audioModeEl.style.background = '#38e2a3';
+        } else {
+          audioStatusEl.textContent = `Audio: ${waState} (tap Test SFX)`;
+          audioModeEl.textContent = 'TAP';
+          audioModeEl.style.background = '#ffe76e';
+        }
+      }
+
+      function unlockAudio() {
+        // Flip iOS 17+ audio session to 'playback' so silent switch doesn't mute Web Audio!
+        try {
+          if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+            navigator.audioSession.type = 'playback';
+          }
+        } catch (_) {}
+
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) {
+              audioCtx = new AC();
+              masterGain = audioCtx.createGain();
+              masterGain.gain.setValueAtTime(0.95, audioCtx.currentTime);
+              if (audioCtx.createDynamicsCompressor) {
+                compressor = audioCtx.createDynamicsCompressor();
+                compressor.threshold.setValueAtTime(-12, audioCtx.currentTime);
+                compressor.ratio.setValueAtTime(4, audioCtx.currentTime);
+                masterGain.connect(compressor);
+                compressor.connect(audioCtx.destination);
+              } else {
+                masterGain.connect(audioCtx.destination);
+              }
+              const len = Math.floor(audioCtx.sampleRate * 0.5);
+              noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+              const data = noiseBuffer.getChannelData(0);
+              for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+            }
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().then(updateAudioStatusUI).catch(() => {});
+          }
+          if (!audioUnlocked && audioCtx) {
+            const b = audioCtx.createBuffer(1, 1, 22050);
+            const src = audioCtx.createBufferSource();
+            src.buffer = b;
+            src.connect(audioCtx.destination);
+            src.start(0);
+            audioUnlocked = true;
+          }
+        } catch (_) {}
+        updateAudioStatusUI();
+        return audioCtx;
+      }
+
+      function sfxGainValue() { return save.sfxOn ? (save.sfxVol / 100) : 0; }
+      function musicGainValue() { return save.musicOn ? (save.musicVol / 100) : 0; }
+
+      function playTone(ac, type, freq, endFreq, dur, vol, delay = 0) {
+        if (!ac || !masterGain || vol <= 0.001) return;
+        try {
+          const t = ac.currentTime + delay;
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t);
+          if (endFreq && endFreq !== freq) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), t + dur);
+          }
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(vol, t + Math.min(0.01, dur * 0.25));
+          g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+          osc.connect(g); g.connect(masterGain);
+          osc.start(t); osc.stop(t + dur + 0.025);
+        } catch (_) {}
+      }
+
+      function playNoise(ac, dur, vol, filterFreq, q = 1, delay = 0) {
+        if (!ac || !masterGain || !noiseBuffer || vol <= 0.001) return;
+        try {
+          const t = ac.currentTime + delay;
+          const src = ac.createBufferSource();
+          src.buffer = noiseBuffer;
+          const flt = ac.createBiquadFilter();
+          flt.type = 'bandpass';
+          flt.frequency.setValueAtTime(filterFreq, t);
+          flt.Q.setValueAtTime(q, t);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(vol, t + 0.018);
+          g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+          src.connect(flt); flt.connect(g); g.connect(masterGain);
+          src.start(t); src.stop(t + dur + 0.025);
+        } catch (_) {}
+      }
+
+      function playUiClick(pitch = 620) {
+        const vol = sfxGainValue();
+        if (vol <= 0) return;
+        const ac = unlockAudio();
+        if (ac && ac.state === 'running') {
+          playTone(ac, 'triangle', pitch, pitch * 1.25, 0.075, 0.30 * vol);
+        } else {
+          playHtmlWav(getWavSfx('click', pitch, 0.065), 0.38 * vol);
+        }
+      }
+
+      function playDropSfx(tier) {
+        const vol = sfxGainValue();
+        if (vol <= 0) return;
+        const ac = unlockAudio();
+        const base = 520 - tier * 36;
+        if (ac && ac.state === 'running') {
+          playTone(ac, 'sine', base, base * 0.42, 0.11, 0.38 * vol);
+          playNoise(ac, 0.045, 0.12 * vol, 1200, 1.5);
+        } else {
+          playHtmlWav(getWavSfx('drop', base, 0.10), 0.48 * vol);
+        }
+      }
+
+      let lastBounceAt = 0;
+      function playBallBounceSfx(tier, intensity) {
+        const vol = sfxGainValue();
+        if (vol <= 0 || intensity < 0.13) return;
+        const nowMs = performance.now();
+        if (nowMs - lastBounceAt < 55) return;
+        lastBounceAt = nowMs;
+        const ac = unlockAudio();
+        const v = Math.min(1, intensity) * vol;
+
+        if (!ac || ac.state !== 'running') {
+          playHtmlWav(getWavSfx('bounce', 260 + (10 - tier) * 45, 0.07), 0.34 * v);
+          return;
+        }
+        // Distinct sport foley at clear, punchy phone-speaker levels!
+        if (tier === 0) playTone(ac, 'triangle', 1080, 690, 0.05, 0.28 * v);
+        else if (tier === 1) { playTone(ac, 'square', 920, 420, 0.032, 0.18 * v); playNoise(ac, 0.025, 0.18 * v, 2400, 2.4); }
+        else if (tier === 2) { playTone(ac, 'sine', 360, 195, 0.075, 0.34 * v); playNoise(ac, 0.045, 0.14 * v, 900, 1.2); }
+        else if (tier === 3) playTone(ac, 'triangle', 290, 115, 0.075, 0.38 * v);
+        else if (tier === 4) { playTone(ac, 'sine', 1650, 1520, 0.04, 0.26 * v); playTone(ac, 'triangle', 2100, 1900, 0.032, 0.16 * v); }
+        else if (tier === 5) playTone(ac, 'triangle', 135, 62, 0.11, 0.48 * v);
+        else if (tier === 6) { playTone(ac, 'sine', 300, 145, 0.075, 0.34 * v); playNoise(ac, 0.04, 0.2 * v, 1500, 1.8); }
+        else if (tier === 7) playTone(ac, 'sine', 205, 84, 0.095, 0.44 * v);
+        else if (tier === 8) { playTone(ac, 'sine', 185, 108, 0.13, 0.48 * v); playTone(ac, 'triangle', 370, 215, 0.06, 0.18 * v); }
+        else if (tier === 9) { playTone(ac, 'sine', 220, 300, 0.07, 0.28 * v); playTone(ac, 'sine', 300, 130, 0.09, 0.28 * v, 0.04); }
+        else { playTone(ac, 'sine', 980, 975, 0.19, 0.32 * v); playTone(ac, 'sine', 1470, 1460, 0.14, 0.18 * v); }
+      }
+
+      function playHardBonkSqueak() {
+        const vol = sfxGainValue();
+        if (vol <= 0) return;
+        const ac = unlockAudio();
+        if (ac && ac.state === 'running') {
+          playTone(ac, 'sine', 820, 520, 0.07, 0.22 * vol);
+          playTone(ac, 'sine', 520, 920, 0.065, 0.18 * vol, 0.06);
+        }
+      }
+
+      function playMergeSfx(tier, comboCount) {
+        const vol = sfxGainValue();
+        if (vol <= 0) return;
+        const ac = unlockAudio();
+        const root = 262 * Math.pow(1.06, Math.min(tier, 10)) + Math.min(comboCount - 1, 6) * 28;
+        if (!ac || ac.state !== 'running') {
+          playHtmlWav(getWavSfx('merge', root * 1.35, 0.24), 0.58 * vol);
+          return;
+        }
+        const notes = tier >= 10
+          ? [root, root * 1.25, root * 1.5, root * 2, root * 2.5]
+          : tier >= 6 ? [root, root * 1.25, root * 1.5, root * 2] : [root, root * 1.25, root * 1.5];
+        notes.forEach((f, i) => playTone(ac, tier >= 9 ? 'triangle' : 'sine', f, f * 1.04, 0.19, 0.36 * vol, i * 0.042));
+        if (tier >= 5 || comboCount >= 2) {
+          playNoise(ac, 0.35, Math.min(0.24, 0.1 + comboCount * 0.03) * vol, 1150, 0.7, 0.04);
+        }
+      }
+
+      function playWhistleGameOverSfx() {
+        const vol = sfxGainValue();
+        if (vol <= 0) return;
+        const ac = unlockAudio();
+        if (!ac || ac.state !== 'running') {
+          playHtmlWav(getWavSfx('click', 1480, 0.36), 0.45 * vol);
+          return;
+        }
+        const t = ac.currentTime;
+        const osc = ac.createOscillator(), lfo = ac.createOscillator(), lfoG = ac.createGain(), g = ac.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(2400, t); osc.frequency.linearRampToValueAtTime(2260, t + 0.42);
+        lfo.frequency.setValueAtTime(28, t); lfoG.gain.setValueAtTime(95, t);
+        lfo.connect(lfoG); lfoG.connect(osc.frequency);
+        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.26 * vol, t + 0.025);
+        g.gain.setValueAtTime(0.24 * vol, t + 0.32); g.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+        osc.connect(g); g.connect(masterGain);
+        osc.start(t); lfo.start(t); osc.stop(t + 0.5); lfo.stop(t + 0.5);
+        playTone(ac, 'triangle', 349, 329, 0.16, 0.28 * vol, 0.44);
+        playTone(ac, 'triangle', 311, 293, 0.18, 0.28 * vol, 0.60);
+        playTone(ac, 'triangle', 277, 245, 0.30, 0.30 * vol, 0.78);
+      }
+
+      // Music Playback: Prefer HTML5 looping WAV <audio> (bypasses silent switch in iOS WKWebView!),
+      // with automatic fallback to loud Web Audio sequencer!
+      function stopMusic() {
+        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+        if (wavMusicEl) {
+          try { wavMusicEl.pause(); } catch (_) {}
+        }
+        activeMusicBackend = (audioCtx && audioCtx.state === 'running') ? 'webaudio' : 'none';
+      }
+
+      function startMusicWebAudio(st) {
+        if (musicTimer) clearInterval(musicTimer);
+        const stepMs = Math.round((60 / st.tempo / 2) * 1000);
+        activeMusicBackend = 'webaudio';
+        musicTimer = setInterval(() => {
+          if (document.hidden || !save.musicOn || !audioCtx || audioCtx.state !== 'running') return;
+          const mv = musicGainValue();
+          if (mv <= 0.005) return;
+          const i = musicStep % st.notes.length;
+          const mNote = st.notes[i], bNote = st.bass[i];
+          const isSq = st.wave === 'square';
+          if (mNote > 0) playTone(audioCtx, st.wave, mNote, mNote, stepMs / 1000 * 0.9, (isSq ? 0.10 : 0.17) * mv);
+          if (bNote > 0) playTone(audioCtx, 'triangle', bNote, bNote * 0.99, stepMs / 1000 * 1.1, 0.16 * mv);
+          musicStep++;
+        }, stepMs);
+        updateAudioStatusUI();
+      }
+
+      function startMusic() {
+        stopMusic();
+        if (!save.musicOn) { updateAudioStatusUI(); return; }
+        const st = getCurrentStage();
+        const mv = musicGainValue();
+        if (mv <= 0.005) { updateAudioStatusUI(); return; }
+
+        // Try HTML5 <audio> looping WAV first (best for iPhone speakers & Silent switch!)
+        try {
+          if (typeof Audio !== 'undefined') {
+            const uri = getStageMusicWav(st);
+            if (!wavMusicEl) {
+              wavMusicEl = new Audio();
+              wavMusicEl.loop = true;
+              wavMusicEl.preload = 'auto';
+            }
+            if (wavMusicStageId !== st.id) {
+              wavMusicEl.src = uri;
+              wavMusicStageId = st.id;
+            }
+            wavMusicEl.volume = Math.max(0, Math.min(1, mv * 0.68));
+            const p = wavMusicEl.play();
+            if (p && typeof p.then === 'function') {
+              p.then(() => {
+                activeMusicBackend = 'wav';
+                updateAudioStatusUI();
+              }).catch(() => {
+                // Fallback to Web Audio sequencer
+                unlockAudio();
+                startMusicWebAudio(st);
+              });
+              return;
+            }
+          }
+        } catch (_) {}
+
+        unlockAudio();
+        startMusicWebAudio(st);
+      }
+
+      function syncMusicVolume() {
+        const mv = musicGainValue();
+        if (wavMusicEl) {
+          try { wavMusicEl.volume = Math.max(0, Math.min(1, mv * 0.68)); } catch (_) {}
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (wavMusicEl) { try { wavMusicEl.pause(); } catch (_) {} }
+        } else if (save.musicOn && (audioUnlocked || activeMusicBackend === 'wav')) {
+          startMusic();
+        }
+      });
+
+      // -------------------------------------------------------------
+      // Cel-Shaded Sports Ball Art + 11 Unique Personalities!
+      // -------------------------------------------------------------
+      function drawBallBase(c, tier, r) {
+        const lineW = Math.max(2, Math.min(3.8, r * 0.09));
+        c.save();
+        c.beginPath();
+        c.arc(0, 0, r - lineW * 0.5, 0, Math.PI * 2);
+        c.clip();
+
+        if (tier === 0) {
+          c.fillStyle = '#ff783b'; c.fillRect(-r, -r, r * 2, r * 2);
+          c.fillStyle = '#ffa066'; c.beginPath(); c.arc(-r * 0.22, -r * 0.28, r * 0.85, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = '#fff5e6'; c.lineWidth = r * 0.16; c.beginPath(); c.moveTo(-r, r * 0.52); c.lineTo(r, r * 0.52); c.stroke();
+        } else if (tier === 1) {
+          c.fillStyle = '#d4e6ff'; c.fillRect(-r, -r, r * 2, r * 2);
+          c.fillStyle = '#f8fbff'; c.beginPath(); c.arc(-r * 0.18, -r * 0.22, r * 0.9, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#aec6e8';
+          for (const [dx, dy] of [[-0.48,-0.46],[0,-0.62],[0.48,-0.46],[-0.6,0.06],[0.6,0.06],[-0.38,0.55],[0.38,0.55]]) {
+            c.beginPath(); c.arc(dx * r, dy * r, r * 0.105, 0, Math.PI * 2); c.fill();
+          }
+        } else if (tier === 2) {
+          c.fillStyle = '#92d910'; c.fillRect(-r, -r, r * 2, r * 2);
+          c.fillStyle = '#c8f739'; c.beginPath(); c.arc(-r * 0.2, -r * 0.22, r * 0.92, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = INK; c.lineWidth = lineW * 1.45;
+          c.beginPath(); c.arc(-r * 0.95, 0, r * 0.72, -0.95, 0.95); c.stroke();
+          c.beginPath(); c.arc(r * 0.95, 0, r * 0.72, Math.PI - 0.95, Math.PI + 0.95); c.stroke();
+          c.strokeStyle = '#fffef2'; c.lineWidth = Math.max(2.2, r * 0.11);
+          c.beginPath(); c.arc(-r * 0.95, 0, r * 0.72, -0.95, 0.95); c.stroke();
+          c.beginPath(); c.arc(r * 0.95, 0, r * 0.72, Math.PI - 0.95, Math.PI + 0.95); c.stroke();
+        } else if (tier === 3) {
+          c.fillStyle = '#e8d4b5'; c.fillRect(-r, -r, r * 2, r * 2);
+          c.fillStyle = '#fff8eb'; c.beginPath(); c.arc(-r * 0.18, -r * 0.22, r * 0.92, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = '#ff3b3b'; c.lineWidth = Math.max(2, r * 0.075); c.lineCap = 'round';
+          for (const side of [-1, 1]) {
+            const cx = side * r * 1.04, cr = r * 0.76;
+            c.beginPath(); c.arc(cx, 0, cr, side === -1 ? -0.95 : Math.PI - 0.95, side === -1 ? 0.95 : Math.PI + 0.95); c.stroke();
+            for (let a = -0.78; a <= 0.78; a += 0.31) {
+              const ang = side === -1 ? a : Math.PI + a;
+              const sx = cx + Math.cos(ang) * cr, sy = Math.sin(ang) * cr;
+              const nx = Math.cos(ang), ny = Math.sin(ang);
+              c.beginPath(); c.moveTo(sx - nx * r * 0.11, sy - ny * r * 0.11); c.lineTo(sx + nx * r * 0.11, sy + ny * r * 0.11); c.stroke();
+            }
+          }
+        } else if (tier === 4) {
+          c.fillStyle = '#241e4f'; c.fillRect(-r, -r, r * 2, r * 2);
+          c.fillStyle = '#3f3685'; c.beginPath(); c.arc(-r * 0.2, -r * 0.25, r * 0.9, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#fff8eb'; c.strokeStyle = INK; c.lineWidth = Math.max(2, r * 0.058);
+          c.beginPath(); c.arc(0, r * 0.22, r * 0.36, 0, Math.PI * 2); c.fill(); c.stroke();
+          c.fillStyle = INK; c.font = `900 ${Math.round(r * 0.49)}px "Arial Rounded MT Bold","Trebuchet MS",sans-serif`;
+          c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('8', 0, r * 0.25);
+        } else if (tier === 5) {
+          c.fillStyle = '#5a32c7'; c.fillRect(-r, -r, r * 2, r * 2);
+          c.fillStyle = '#8b63ff'; c.beginPath(); c.arc(-r * 0.2, -r * 0.22, r * 0.92, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = '#d3b8ff'; c.lineWidth = r * 0.13; c.lineCap = 'round';
+          c.beginPath(); c.arc(0, r * 0.42, r * 0.72, Math.PI * 1.12, Math.PI * 1.88); c.stroke();
+          for (const [hx, hy, hr] of [[-0.22,-0.52,0.095],[0.20,-0.52,0.095],[0,-0.32,0.11]]) {
+            c.fillStyle = INK; c.beginPath(); c.arc(hx * r, hy * r, hr * r, 0, Math.PI * 2); c.fill();
+          }
+        } else if (tier === 6) {
+          const cols = ['#38bdf8', '#fde047', '#fffdf7'];
+          for (let i = 0; i < 3; i++) {
+            c.save(); c.rotate((i * Math.PI * 2) / 3 - 0.5);
+            c.fillStyle = cols[i]; c.beginPath(); c.moveTo(0, 0);
+            c.quadraticCurveTo(r * 0.5, -r * 0.22, r * 1.06, -r * 0.04);
+            c.arc(0, 0, r * 1.06, -0.04, (Math.PI * 2) / 3 - 0.04); c.closePath(); c.fill(); c.restore();
+          }
+          c.strokeStyle = INK; c.lineWidth = Math.max(2.2, r * 0.055);
+          for (let i = 0; i < 3; i++) {
+            c.save(); c.rotate((i * Math.PI * 2) / 3 - 0.5);
+            c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(r * 0.5, -r * 0.22, r * 1.06, -r * 0.04); c.stroke();
+            c.beginPath(); c.arc(r * 0.44, r * 0.44, r * 0.58, Math.PI * 0.8, Math.PI * 1.65); c.stroke(); c.restore();
+          }
+        } else if (tier === 7) {
+          c.fillStyle = '#e5eeff'; c.fillRect(-r, -r, r * 2, r * 2);
+          c.fillStyle = '#ffffff'; c.beginPath(); c.arc(-r * 0.16, -r * 0.18, r * 0.92, 0, Math.PI * 2); c.fill();
+          const poly = (cx, cy, pr, sides, rot) => {
+            c.beginPath();
+            for (let i = 0; i < sides; i++) {
+              const a = rot + (i * Math.PI * 2) / sides;
+              const x = cx + Math.cos(a) * pr, y = cy + Math.sin(a) * pr;
+              if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+            }
+            c.closePath();
+          };
+          c.strokeStyle = INK; c.lineWidth = Math.max(2, r * 0.045);
+          for (let i = 0; i < 5; i++) {
+            const a = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+            const ox = Math.cos(a) * r * 0.84, oy = Math.sin(a) * r * 0.84;
+            c.beginPath(); c.moveTo(0, 0); c.lineTo(ox, oy); c.stroke();
+            c.fillStyle = '#23204a'; poly(ox, oy, r * 0.30, 5, a + Math.PI); c.fill();
+          }
+          c.fillStyle = '#23204a'; poly(0, 0, r * 0.28, 5, -Math.PI / 2); c.fill();
+        } else if (tier === 8) {
+          c.fillStyle = '#e84c1c'; c.fillRect(-r, -r, r * 2, r * 2);
+          c.fillStyle = '#ff7d3b'; c.beginPath(); c.arc(-r * 0.2, -r * 0.22, r * 0.92, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = INK; c.lineWidth = Math.max(2.6, r * 0.058);
+          c.beginPath(); c.moveTo(-r, 0); c.lineTo(r, 0); c.stroke();
+          c.beginPath(); c.moveTo(0, -r); c.lineTo(0, r); c.stroke();
+          c.beginPath(); c.arc(-r * 0.94, 0, r * 0.72, -1.0, 1.0); c.stroke();
+          c.beginPath(); c.arc(r * 0.94, 0, r * 0.72, Math.PI - 1.0, Math.PI + 1.0); c.stroke();
+        } else if (tier === 9) {
+          const slices = ['#ff4d8d', '#fff8eb', '#2bd9fe', '#ffe042', '#fff8eb', '#4ade80'];
+          for (let i = 0; i < 6; i++) {
+            c.fillStyle = slices[i]; c.beginPath(); c.moveTo(0, 0);
+            c.arc(0, 0, r * 1.06, (i * Math.PI) / 3, ((i + 1) * Math.PI) / 3); c.closePath(); c.fill();
+            c.strokeStyle = INK; c.lineWidth = Math.max(1.8, r * 0.032); c.stroke();
+          }
+          c.fillStyle = '#fff8eb'; c.strokeStyle = INK; c.lineWidth = Math.max(2, r * 0.04);
+          c.beginPath(); c.arc(0, 0, r * 0.24, 0, Math.PI * 2); c.fill(); c.stroke();
+        } else {
+          c.fillStyle = '#f59e0b'; c.fillRect(-r, -r, r * 2, r * 2);
+          c.fillStyle = '#ffd83d'; c.beginPath(); c.arc(-r * 0.18, -r * 0.22, r * 0.94, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = '#ff9f1c'; c.lineWidth = r * 0.08; c.beginPath(); c.arc(0, 0, r * 0.74, 0, Math.PI * 2); c.stroke();
+          c.fillStyle = '#ffffff';
+          drawStar(c, -r * 0.56, -r * 0.34, 4, r * 0.10, r * 0.04); c.fill();
+          drawStar(c, r * 0.58, -r * 0.28, 4, r * 0.12, r * 0.045); c.fill();
+        }
+
+        // Crisp flat cel shadow crescent & highlight pill
+        c.fillStyle = 'rgba(30, 27, 75, 0.13)';
+        c.beginPath(); c.arc(r * 0.28, r * 0.32, r * 1.0, 0, Math.PI * 2); c.arc(0, 0, r * 1.02, 0, Math.PI * 2, true); c.fill('evenodd');
+        c.fillStyle = 'rgba(255, 255, 255, 0.65)';
+        c.beginPath(); c.ellipse(-r * 0.42, -r * 0.42, r * 0.17, r * 0.085, -0.68, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(-r * 0.22, -r * 0.56, r * 0.052, 0, Math.PI * 2); c.fill();
+        c.restore();
+
+        c.beginPath(); c.arc(0, 0, r - lineW * 0.5, 0, Math.PI * 2); c.strokeStyle = INK; c.lineWidth = lineW; c.stroke();
+      }
+
+      function drawPersonalityFace(c, tier, r, opts) {
+        if (r < 9) return;
+        const mood = opts.mood || 'idle';
+        const lx = opts.lookX || 0;
+        const ly = opts.lookY || 0;
+        const blinking = !!opts.blinking;
+        const sweat = opts.sweat || 0;
+        const nowSec = opts.nowSec || 0;
+
+        // Distinct per-ball head shift
+        c.save();
+        c.translate(lx * r * 0.11, ly * r * 0.09);
+
+        const isDark = (tier === 4 || tier === 5);
+        const inkCol = isDark ? '#fff8eb' : INK;
+        const isEight = (tier === 4);
+
+        // --- 8-Ball: Cool Slickster (peeking over its "8" badge with hooded lids!) ---
+        if (isEight) {
+          const ey = -r * 0.42, ex = r * 0.22, er = Math.max(2.6, r * 0.13);
+          if (mood === 'impact' || mood === 'danger') {
+            c.strokeStyle = '#fff8eb'; c.lineWidth = Math.max(2, r * 0.064); c.lineCap = 'round';
+            c.beginPath();
+            c.moveTo(-ex - er * 0.7, ey - er * 0.5); c.lineTo(-ex + er * 0.5, ey); c.lineTo(-ex - er * 0.7, ey + er * 0.5);
+            c.moveTo(ex + er * 0.7, ey - er * 0.5); c.lineTo(ex - er * 0.5, ey); c.lineTo(ex + er * 0.7, ey + er * 0.5);
+            c.stroke();
+          } else if (mood === 'dizzy') {
+            c.strokeStyle = '#ffd83d'; c.lineWidth = Math.max(1.6, r * 0.05);
+            for (const s of [-1, 1]) {
+              c.save(); c.translate(s * ex, ey); c.rotate(nowSec * 9 * s);
+              c.beginPath(); for (let t = 0; t < 10; t++) { const a = t * 0.9, sr = (t / 10) * er * 0.9; if (t === 0) c.moveTo(Math.cos(a)*sr, Math.sin(a)*sr); else c.lineTo(Math.cos(a)*sr, Math.sin(a)*sr); }
+              c.stroke(); c.restore();
+            }
+          } else if (blinking) {
+            c.strokeStyle = '#fff8eb'; c.lineWidth = Math.max(2, r * 0.06); c.lineCap = 'round';
+            c.beginPath(); c.moveTo(-ex - er * 0.7, ey); c.lineTo(-ex + er * 0.7, ey); c.moveTo(ex - er * 0.7, ey); c.lineTo(ex + er * 0.7, ey); c.stroke();
+          } else {
+            // White sclera + pupils + cool half-lids!
+            c.fillStyle = '#fff8eb';
+            c.beginPath(); c.arc(-ex, ey, er, 0, Math.PI * 2); c.arc(ex, ey, er, 0, Math.PI * 2); c.fill();
+            c.fillStyle = INK;
+            const pr = er * (mood === 'shock' || mood === 'anticipate' ? 0.36 : 0.54);
+            c.beginPath(); c.arc(-ex + lx * er * 0.35, ey + ly * er * 0.35, pr, 0, Math.PI * 2);
+            c.arc(ex + lx * er * 0.35, ey + ly * er * 0.35, pr, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#ffd83d';
+            c.beginPath(); c.arc(-ex + lx * er * 0.3 - pr * 0.3, ey + ly * er * 0.3 - pr * 0.3, pr * 0.38, 0, Math.PI * 2);
+            c.arc(ex + lx * er * 0.3 - pr * 0.3, ey + ly * er * 0.3 - pr * 0.3, pr * 0.38, 0, Math.PI * 2); c.fill();
+            // Cool slick half-lids when calm!
+            if (mood === 'idle' || mood === 'curious') {
+              c.fillStyle = '#2c2563';
+              c.beginPath(); c.arc(-ex, ey, er + 0.5, Math.PI, Math.PI * 2); c.fill();
+              c.beginPath(); c.arc(ex, ey, er + 0.5, Math.PI, Math.PI * 2); c.fill();
+              c.strokeStyle = '#fff8eb'; c.lineWidth = Math.max(1.8, r * 0.055);
+              c.beginPath(); c.moveTo(-ex - er, ey - 1); c.lineTo(-ex + er, ey + 1); c.moveTo(ex - er, ey + 1); c.lineTo(ex + er, ey - 1); c.stroke();
+            }
+          }
+          // Cheeky cool little smirk off to the side
+          c.strokeStyle = '#ffd83d'; c.lineWidth = Math.max(1.6, r * 0.048); c.lineCap = 'round';
+          c.beginPath(); c.moveTo(-r * 0.06, -r * 0.21); c.quadraticCurveTo(r * 0.08, -r * 0.16, r * 0.18, -r * 0.25); c.stroke();
+          c.restore();
+          return;
+        }
+
+        const eyeY = -r * 0.02;
+        const eyeX = r * 0.255;
+        // Ping pong has huge hyper eyes, Bowling has goofy asymmetric eyes!
+        const baseEyeR = tier === 0 ? Math.max(3.2, r * 0.17) : Math.max(2.6, r * 0.13);
+
+        const needsBack = (tier === 6 || tier === 7 || tier === 8 || tier === 9);
+        const faceInk = needsBack ? INK : inkCol;
+        if (needsBack) {
+          c.fillStyle = 'rgba(255, 252, 240, 0.93)';
+          c.strokeStyle = INK; c.lineWidth = Math.max(1.6, r * 0.044);
+          rrPath(c, -r * 0.48, eyeY - r * 0.22, r * 0.96, r * 0.58, r * 0.26);
+          c.fill(); c.stroke();
+        }
+
+        // Cheeks
+        c.fillStyle = (mood === 'merge_cheer' || mood === 'impact' || tier === 6)
+          ? 'rgba(255, 76, 140, 0.58)' : 'rgba(255, 96, 152, 0.40)';
+        c.beginPath();
+        c.ellipse(-eyeX - r * 0.12, eyeY + r * 0.17, r * 0.115, r * 0.068, 0, 0, Math.PI * 2);
+        c.ellipse(eyeX + r * 0.12, eyeY + r * 0.17, r * 0.115, r * 0.068, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.strokeStyle = faceInk; c.fillStyle = faceInk; c.lineCap = 'round'; c.lineJoin = 'round';
+
+        // --- EYES by mood + tier personality ---
+        if (mood === 'impact' || (tier === 3 && mood === 'dizzy')) {
+          const w = baseEyeR * 0.85;
+          c.lineWidth = Math.max(2, r * 0.062);
+          if (tier === 3 && mood === 'dizzy') {
+            // Knocked-out X X eyes on Baseball!
+            for (const s of [-1, 1]) {
+              const cx = s * eyeX;
+              c.beginPath(); c.moveTo(cx - w * 0.7, eyeY - w * 0.7); c.lineTo(cx + w * 0.7, eyeY + w * 0.7);
+              c.moveTo(cx + w * 0.7, eyeY - w * 0.7); c.lineTo(cx - w * 0.7, eyeY + w * 0.7); c.stroke();
+            }
+          } else {
+            // Squeezed > < wince eyes
+            c.beginPath();
+            c.moveTo(-eyeX - w, eyeY - w * 0.65); c.lineTo(-eyeX + w * 0.55, eyeY); c.lineTo(-eyeX - w, eyeY + w * 0.65);
+            c.moveTo(eyeX + w, eyeY - w * 0.65); c.lineTo(eyeX - w * 0.55, eyeY); c.lineTo(eyeX + w, eyeY + w * 0.65);
+            c.stroke();
+          }
+        } else if (mood === 'dizzy') {
+          c.lineWidth = Math.max(1.5, r * 0.044);
+          for (const side of [-1, 1]) {
+            c.save(); c.translate(side * eyeX, eyeY); c.rotate(nowSec * 9 * side);
+            c.beginPath();
+            for (let t = 0; t < 11; t++) {
+              const ang = t * 0.85, sr = (t / 11) * baseEyeR * 0.95;
+              if (t === 0) c.moveTo(Math.cos(ang)*sr, Math.sin(ang)*sr); else c.lineTo(Math.cos(ang)*sr, Math.sin(ang)*sr);
+            }
+            c.stroke(); c.restore();
+          }
+        } else if (mood === 'merge_cheer' || (mood === 'idle' && tier === 6)) {
+          // Joyful ^ ^ or sunny ◡ ◡ eyes (Volleyball's sunny default!)
+          c.lineWidth = Math.max(2.1, r * 0.064);
+          c.beginPath(); c.arc(-eyeX, eyeY + baseEyeR * 0.25, baseEyeR * 0.82, Math.PI * 1.12, Math.PI * 1.88); c.stroke();
+          c.beginPath(); c.arc(eyeX, eyeY + baseEyeR * 0.25, baseEyeR * 0.82, Math.PI * 1.12, Math.PI * 1.88); c.stroke();
+        } else if (blinking && mood === 'idle') {
+          c.lineWidth = Math.max(1.9, r * 0.056);
+          c.beginPath(); c.arc(-eyeX, eyeY + baseEyeR * 0.1, baseEyeR * 0.72, Math.PI * 0.12, Math.PI * 0.88); c.stroke();
+          c.beginPath(); c.arc(eyeX, eyeY + baseEyeR * 0.1, baseEyeR * 0.72, Math.PI * 0.12, Math.PI * 0.88); c.stroke();
+        } else {
+          const wide = (mood === 'anticipate' || mood === 'danger' || mood === 'shock' || mood === 'falling' || tier === 0);
+          const jitter = mood === 'danger' ? Math.sin(nowSec * 45) * 1.2 : 0;
+          const winking = (mood === 'idle' && (tier === 3 || tier === 8));
+
+          for (const side of [-1, 1]) {
+            const cx = side * eyeX;
+            // Bowling (tier 5) has lovable goofy asymmetric eyes!
+            let er = wide ? baseEyeR * 1.12 : baseEyeR;
+            if (tier === 5) er = side === -1 ? baseEyeR * 1.24 : baseEyeR * 0.86;
+            const pupilScale = (mood === 'shock' || mood === 'danger') ? 0.34 : (mood === 'anticipate' ? 0.42 : (tier === 5 ? 0.48 : 0.56));
+            const pr = er * pupilScale;
+
+            if (winking && side === 1) {
+              c.lineWidth = Math.max(2.1, r * 0.062);
+              c.beginPath(); c.arc(cx, eyeY + er * 0.18, er * 0.8, Math.PI * 1.12, Math.PI * 1.88); c.stroke();
+              continue;
+            }
+            c.fillStyle = '#ffffff';
+            c.strokeStyle = needsBack ? INK : (isDark ? '#fff8eb' : INK);
+            c.lineWidth = Math.max(1.3, r * 0.042);
+            c.beginPath(); c.ellipse(cx, eyeY, er * 0.94, er * (wide ? 1.06 : 0.96), 0, 0, Math.PI * 2); c.fill(); c.stroke();
+
+            const px = cx + lx * er * 0.34 + jitter;
+            const py = eyeY + ly * er * 0.34;
+            c.fillStyle = INK; c.beginPath(); c.arc(px, py, pr, 0, Math.PI * 2); c.fill();
+
+            if (tier === 10 && !wide) {
+              // Gold Cup superstar sparkle eyes!
+              c.fillStyle = '#fff59d';
+              drawStar(c, px - pr * 0.18, py - pr * 0.22, 4, pr * 0.78, pr * 0.28); c.fill();
+            } else {
+              c.fillStyle = '#ffffff';
+              c.beginPath(); c.arc(px - pr * 0.32, py - pr * 0.32, Math.max(0.8, pr * 0.42), 0, Math.PI * 2); c.fill();
+            }
+
+            // Golf Gentleman (tier 1) serene calm eyelids when idle!
+            if (tier === 1 && mood === 'idle') {
+              c.fillStyle = '#f2f7ff';
+              c.beginPath(); c.arc(cx, eyeY, er + 0.3, Math.PI, Math.PI * 2); c.fill();
+              c.strokeStyle = INK; c.lineWidth = Math.max(1.5, r * 0.048);
+              c.beginPath(); c.moveTo(cx - er * 0.88, eyeY); c.lineTo(cx + er * 0.88, eyeY); c.stroke();
+            }
+          }
+
+          // Personality-driven eyebrows!
+          c.strokeStyle = faceInk;
+          c.lineWidth = Math.max(1.8, r * 0.056);
+          if (mood === 'anticipate' || mood === 'danger') {
+            if (tier === 2 || tier === 7) {
+              // Determined "bring it on!" competitive brows on Tennis / Soccer!
+              c.beginPath();
+              c.moveTo(-eyeX - baseEyeR * 0.8, eyeY - baseEyeR * 1.4); c.lineTo(-eyeX + baseEyeR * 0.7, eyeY - baseEyeR * 0.95);
+              c.moveTo(eyeX + baseEyeR * 0.8, eyeY - baseEyeR * 1.4); c.lineTo(eyeX - baseEyeR * 0.7, eyeY - baseEyeR * 0.95); c.stroke();
+            } else {
+              // Nervous worried raised brows
+              c.beginPath();
+              c.moveTo(-eyeX - baseEyeR * 0.85, eyeY - baseEyeR * 1.02); c.lineTo(-eyeX + baseEyeR * 0.65, eyeY - baseEyeR * 1.48);
+              c.moveTo(eyeX + baseEyeR * 0.85, eyeY - baseEyeR * 1.02); c.lineTo(eyeX - baseEyeR * 0.65, eyeY - baseEyeR * 1.48); c.stroke();
+            }
+          } else if (mood === 'idle' && (tier === 2 || tier === 7)) {
+            // Sharp athletic focused resting brows on Tennis & Soccer!
+            c.beginPath();
+            c.moveTo(-eyeX - baseEyeR * 0.75, eyeY - baseEyeR * 1.25); c.lineTo(-eyeX + baseEyeR * 0.55, eyeY - baseEyeR * 0.95);
+            c.moveTo(eyeX + baseEyeR * 0.75, eyeY - baseEyeR * 1.25); c.lineTo(eyeX - baseEyeR * 0.55, eyeY - baseEyeR * 0.95); c.stroke();
+          } else if (mood === 'shock' || mood === 'falling') {
+            c.beginPath(); c.arc(-eyeX, eyeY - baseEyeR * 1.15, baseEyeR * 0.56, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+            c.beginPath(); c.arc(eyeX, eyeY - baseEyeR * 1.15, baseEyeR * 0.56, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+          } else if (mood === 'curious' || (mood === 'idle' && tier === 8)) {
+            // Showtime raised eyebrow on Basketball / curious!
+            c.beginPath(); c.arc(eyeX, eyeY - baseEyeR * 1.12, baseEyeR * 0.55, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+          }
+        }
+
+        // --- MOUTHS (100% unique character attitude!) ---
+        const my = eyeY + r * 0.21;
+        c.strokeStyle = faceInk;
+        c.lineWidth = Math.max(1.7, r * 0.052);
+        if (mood === 'impact' || mood === 'dizzy') {
+          c.beginPath();
+          c.moveTo(-r * 0.16, my + 1); c.lineTo(-r * 0.08, my - 3); c.lineTo(0, my + 2); c.lineTo(r * 0.08, my - 3); c.lineTo(r * 0.16, my + 1); c.stroke();
+        } else if (mood === 'danger') {
+          c.fillStyle = '#ff4f87'; c.beginPath(); c.ellipse(0, my + 1, r * 0.105, r * 0.12, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        } else if (mood === 'anticipate') {
+          if (tier === 2 || tier === 7) {
+            // Fierce grit-teeth smirk!
+            c.fillStyle = '#ffffff'; rrPath(c, -r * 0.13, my - r * 0.04, r * 0.26, r * 0.10, 3); c.fill(); c.stroke();
+          } else {
+            c.beginPath(); c.moveTo(-r * 0.12, my); c.quadraticCurveTo(-r * 0.04, my - r * 0.055, 0, my); c.quadraticCurveTo(r * 0.04, my + r * 0.055, r * 0.12, my); c.stroke();
+          }
+        } else if (mood === 'shock' || mood === 'falling') {
+          c.fillStyle = '#ff5ca8'; c.beginPath(); c.ellipse(0, my + 1, r * 0.09, r * 0.105, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        } else if (tier === 1 && mood === 'idle') {
+          // Golf Gentleman cute dainty handlebar mustache!
+          c.fillStyle = '#475569'; c.strokeStyle = INK; c.lineWidth = 1.4;
+          c.beginPath();
+          c.moveTo(0, my - r * 0.03);
+          c.quadraticCurveTo(-r * 0.14, my - r * 0.12, -r * 0.22, my + r * 0.01);
+          c.quadraticCurveTo(-r * 0.10, my + r * 0.07, 0, my + r * 0.02);
+          c.quadraticCurveTo(r * 0.10, my + r * 0.07, r * 0.22, my + r * 0.01);
+          c.quadraticCurveTo(r * 0.14, my - r * 0.12, 0, my - r * 0.03);
+          c.fill(); c.stroke();
+        } else if (tier === 3 && mood === 'idle') {
+          // Baseball cheeky smirk + peeking pink tongue!
+          c.beginPath(); c.arc(0, my - r * 0.05, r * 0.13, 0.15, Math.PI - 0.15); c.stroke();
+          c.fillStyle = '#ff5ca8'; c.beginPath(); c.arc(r * 0.07, my + r * 0.05, r * 0.055, 0, Math.PI); c.fill(); c.stroke();
+        } else if (tier === 5 && mood === 'idle') {
+          // Bowling goofy grin with cute single buck tooth!
+          c.fillStyle = '#ff5ca8'; c.beginPath(); c.arc(0, my - r * 0.04, r * 0.14, 0, Math.PI); c.closePath(); c.fill(); c.stroke();
+          c.fillStyle = '#ffffff'; c.fillRect(-r * 0.05, my - r * 0.04, r * 0.08, r * 0.085); c.strokeRect(-r * 0.05, my - r * 0.04, r * 0.08, r * 0.085);
+        } else if (mood === 'merge_cheer' || tier === 9 || tier === 10 || tier === 0) {
+          // Joyful open laugh (Ping Pong, Beach Ball, Gold Cup, or cheering!)
+          c.fillStyle = '#ff4f87'; c.beginPath(); c.arc(0, my - r * 0.05, r * (tier === 9 ? 0.19 : 0.14), 0, Math.PI); c.closePath(); c.fill(); c.stroke();
+        } else if (tier === 8 && mood === 'idle') {
+          // Basketball swagger crooked smirk
+          c.beginPath(); c.moveTo(-r * 0.12, my + 2); c.quadraticCurveTo(r * 0.05, my + 5, r * 0.15, my - 5); c.stroke();
+        } else {
+          // Crisp happy smile
+          c.beginPath(); c.arc(0, my - r * 0.05, r * 0.125, 0.2, Math.PI - 0.2); c.stroke();
+        }
+
+        c.restore();
+
+        // Gold Cup regal floating mini-crown!
+        if (tier === 10 && r >= 22) {
+          c.save();
+          const cw = r * 0.56, ch = r * 0.30, cy = -r * 0.86 + Math.sin(nowSec * 3.8) * 2.5;
+          c.fillStyle = '#ffd83d'; c.strokeStyle = INK; c.lineWidth = Math.max(2, r * 0.032); c.lineJoin = 'round';
+          c.beginPath();
+          c.moveTo(-cw / 2, cy);
+          c.lineTo(-cw * 0.54, cy - ch);
+          c.lineTo(-cw * 0.18, cy - ch * 0.48);
+          c.lineTo(0, cy - ch * 1.15);
+          c.lineTo(cw * 0.18, cy - ch * 0.48);
+          c.lineTo(cw * 0.54, cy - ch);
+          c.lineTo(cw / 2, cy);
+          c.closePath(); c.fill(); c.stroke();
+          c.fillStyle = '#ff5ca8'; c.beginPath(); c.arc(0, cy - ch * 0.36, Math.max(2.5, r * 0.045), 0, Math.PI * 2); c.fill();
+          c.restore();
+        }
+
+        // Sweat drop
+        if (sweat > 0.1 && r >= 15) {
+          c.save();
+          const dropY = -r * 0.42 + Math.sin(nowSec * 14) * 1.8, dropX = r * 0.56;
+          c.globalAlpha = Math.min(1, sweat); c.fillStyle = '#38bdf8'; c.strokeStyle = INK; c.lineWidth = 1.6;
+          c.beginPath(); c.moveTo(dropX, dropY - r * 0.15);
+          c.quadraticCurveTo(dropX + r * 0.12, dropY + r * 0.04, dropX, dropY + r * 0.12);
+          c.quadraticCurveTo(dropX - r * 0.12, dropY + r * 0.04, dropX, dropY - r * 0.15);
+          c.fill(); c.stroke(); c.restore();
+        }
+
+        // Dizzy stars
+        if (mood === 'dizzy' && r >= 18) {
+          c.save();
+          for (let i = 0; i < 3; i++) {
+            const ang = nowSec * 6.5 + (i * Math.PI * 2) / 3;
+            const sx = Math.cos(ang) * r * 0.62, sy = -r * 0.92 + Math.sin(ang) * r * 0.18;
+            c.fillStyle = i % 2 === 0 ? '#ffd83d' : '#ff5ca8'; c.strokeStyle = INK; c.lineWidth = 1.3;
+            drawStar(c, sx, sy, 5, Math.max(4, r * 0.14), Math.max(2, r * 0.065)); c.fill(); c.stroke();
+          }
+          c.restore();
+        }
+      }
+
+      const spriteCache = [];
+      for (let i = 0; i < TIERS.length; i++) {
+        const r = TIERS[i].r, pad = 4, size = (r + pad) * 2;
+        const off = document.createElement('canvas');
+        off.width = Math.ceil(size * dpr); off.height = Math.ceil(size * dpr);
+        const oc = off.getContext('2d');
+        oc.setTransform(dpr, 0, 0, dpr, (size / 2) * dpr, (size / 2) * dpr);
+        drawBallBase(oc, i, r);
+        spriteCache[i] = { canvas: off, size };
+      }
+
+      function renderMiniBall(targetCanvas, tier) {
+        const c = targetCanvas.getContext('2d');
+        const w = targetCanvas.width, h = targetCanvas.height;
+        c.clearRect(0, 0, w, h);
+        c.save(); c.translate(w / 2, h / 2);
+        const r = Math.min(w, h) * 0.43;
+        drawBallBase(c, tier, r);
+        drawPersonalityFace(c, tier, r, { mood: 'idle', lookX: 0.08, lookY: -0.04 });
+        c.restore();
+      }
+
+      // -------------------------------------------------------------
+      // 11 Bespoke Sport-Themed Animated Stage Backgrounds!
+      // -------------------------------------------------------------
+      let crowdExcite = 0;
+      const clouds = [{ x: 40, y: 74, s: 1.0, spd: 8 }, { x: 250, y: 54, s: 0.85, spd: 11 }, { x: 360, y: 118, s: 0.7, spd: 6 }];
+      const goldSparks = Array.from({ length: 24 }, (_, i) => ({ x: (i * 47) % WORLD_W, y: (i * 71) % WORLD_H, r: 2.5 + (i % 3) * 1.6, spd: 20 + (i % 4) * 8, ph: i }));
+
+      function drawCloud(c, x, y, s, col) {
+        c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = col;
+        c.beginPath(); c.arc(0, 0, 18, 0, Math.PI * 2); c.arc(18, -8, 22, 0, Math.PI * 2); c.arc(40, -2, 17, 0, Math.PI * 2); c.arc(20, 8, 20, 0, Math.PI * 2); c.fill(); c.restore();
+      }
+
+      function drawCrowdRow(c, baseY, rows, nowSec) {
+        const cols = ['#ff5ca8', '#ffd83d', '#38bdf8', '#ff8552', '#38e2a3', '#a78bfa'];
+        for (let row = 0; row < rows; row++) {
+          const y = baseY + row * 24;
+          for (let i = 0; i < 22; i++) {
+            const hx = 14 + i * 19 + (row % 2) * 8;
+            const hop = (2 + crowdExcite * 9) * Math.abs(Math.sin(nowSec * (3.5 + crowdExcite * 7) + i * 1.1 + row));
+            c.fillStyle = cols[(i * 3 + row * 2) % cols.length];
+            c.beginPath(); c.arc(hx, y - hop, 5.2, 0, Math.PI * 2); c.fill();
+            c.fillRect(hx - 4.2, y + 4 - hop, 8.4, 9);
+          }
+        }
+      }
+
+      function drawStageBackground(c, st, nowSec) {
+        const id = st.id;
+
+        if (id === 'pingpong') {
+          // Warm bright indoor rec-room wall + huge blue ping-pong table!
+          const g = c.createLinearGradient(0, 0, 0, 310);
+          g.addColorStop(0, '#fff2d9'); g.addColorStop(1, '#ffd9a8');
+          c.fillStyle = g; c.fillRect(0, 0, WORLD_W, WORLD_H);
+          // Warm overhead gym pendant lamps
+          for (const lx of [105, 210, 315]) {
+            c.fillStyle = 'rgba(255, 240, 160, 0.35)';
+            c.beginPath(); c.moveTo(lx - 18, 38); c.lineTo(lx - 68, 280); c.lineTo(lx + 68, 280); c.lineTo(lx + 18, 38); c.closePath(); c.fill();
+            c.fillStyle = '#334155'; c.fillRect(lx - 2, 0, 4, 24);
+            c.fillStyle = '#ff783b'; c.beginPath(); c.arc(lx, 36, 20, Math.PI, Math.PI * 2); c.closePath(); c.fill();
+          }
+          // Cute crossed paddles mounted on wall!
+          for (const [px, py, ang, col] of [[104, 178, -0.5, '#ef4444'], [316, 178, 0.5, '#1e293b']]) {
+            c.save(); c.translate(px, py); c.rotate(ang + Math.sin(nowSec * 2) * 0.04);
+            c.fillStyle = '#c88c4b'; c.fillRect(-7, 16, 14, 42);
+            c.fillStyle = col; c.strokeStyle = INK; c.lineWidth = 3;
+            c.beginPath(); c.ellipse(0, 0, 26, 30, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+            c.restore();
+          }
+          // Crisp blue table tennis table!
+          c.fillStyle = '#2563eb'; c.fillRect(0, 308, WORLD_W, WORLD_H - 308);
+          c.fillStyle = '#1d4ed8'; c.fillRect(0, 308, WORLD_W, 18);
+          c.strokeStyle = '#ffffff'; c.lineWidth = 6;
+          c.beginPath(); c.moveTo(WORLD_W / 2, 308); c.lineTo(WORLD_W / 2, WORLD_H); c.stroke();
+          c.lineWidth = 4; c.strokeRect(18, 314, WORLD_W - 36, WORLD_H - 332);
+          // White mesh net strip across horizon
+          c.fillStyle = 'rgba(255,255,255,0.65)'; c.fillRect(0, 286, WORLD_W, 24);
+          c.strokeStyle = '#93c5fd'; c.lineWidth = 1.5;
+          for (let x = 0; x < WORLD_W; x += 14) { c.beginPath(); c.moveTo(x, 286); c.lineTo(x, 310); c.stroke(); }
+
+        } else if (id === 'golf') {
+          // Sunny rolling golf course + waving red flag!
+          const sky = c.createLinearGradient(0, 0, 0, 300);
+          sky.addColorStop(0, '#38bdf8'); sky.addColorStop(1, '#d9f6ff');
+          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
+          c.fillStyle = '#ffe042'; c.beginPath(); c.arc(82, 76, 28, 0, Math.PI * 2); c.fill();
+          for (const cl of clouds) drawCloud(c, ((cl.x + nowSec * cl.spd) % (WORLD_W + 90)) - 45, cl.y, cl.s, 'rgba(255,255,255,0.92)');
+          // Rolling hills
+          c.fillStyle = '#4ade80'; c.beginPath(); c.moveTo(0, 310); c.quadraticCurveTo(110, 210, 230, 285); c.quadraticCurveTo(330, 225, WORLD_W, 290); c.lineTo(WORLD_W, WORLD_H); c.lineTo(0, WORLD_H); c.closePath(); c.fill();
+          // Sand bunker
+          c.fillStyle = '#fde68a'; c.beginPath(); c.ellipse(92, 342, 62, 22, -0.08, 0, Math.PI * 2); c.fill();
+          // Manicured striped green
+          c.fillStyle = '#22c55e'; c.fillRect(0, 346, WORLD_W, WORLD_H - 346);
+          c.fillStyle = '#34d399';
+          for (let y = 346; y < WORLD_H; y += 34) c.fillRect(0, y, WORLD_W, 17);
+          // Putting hole & waving flag!
+          c.fillStyle = '#14532d'; c.beginPath(); c.ellipse(308, 368, 16, 6, 0, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#fff8eb'; c.fillRect(306, 214, 4, 155);
+          const wave = Math.sin(nowSec * (4 + crowdExcite * 7)) * 6;
+          c.fillStyle = '#ef4444'; c.strokeStyle = INK; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(310, 214); c.lineTo(362, 232 + wave); c.lineTo(310, 252); c.closePath(); c.fill(); c.stroke();
+          c.fillStyle = '#fff'; c.font = '900 13px "Trebuchet MS",sans-serif'; c.fillText('18', 316, 238);
+
+        } else if (id === 'tennis') {
+          // Grand Slam Center Court (sky, crowd, crisp net, royal blue court + clay apron!)
+          const sky = c.createLinearGradient(0, 0, 0, 220);
+          sky.addColorStop(0, '#0ea5e9'); sky.addColorStop(1, '#bae6fd');
+          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
+          c.fillStyle = '#e2e8f0'; c.fillRect(0, 172, WORLD_W, 92);
+          drawCrowdRow(c, 192, 3, nowSec);
+          // Clay outer apron
+          c.fillStyle = '#c2410c'; c.fillRect(0, 268, WORLD_W, WORLD_H - 268);
+          // Electric blue inner court
+          c.fillStyle = '#2563eb'; c.fillRect(42, 304, WORLD_W - 84, WORLD_H - 304);
+          c.strokeStyle = '#ffffff'; c.lineWidth = 4;
+          c.strokeRect(42, 304, WORLD_W - 84, WORLD_H - 304);
+          c.beginPath(); c.moveTo(42, 412); c.lineTo(WORLD_W - 42, 412); c.moveTo(WORLD_W / 2, 304); c.lineTo(WORLD_W / 2, 412); c.stroke();
+          // Net across horizon
+          c.fillStyle = 'rgba(255,255,255,0.42)'; c.fillRect(0, 248, WORLD_W, 38);
+          c.fillStyle = '#ffffff'; c.fillRect(0, 244, WORLD_W, 8);
+          c.strokeStyle = 'rgba(255,255,255,0.65)'; c.lineWidth = 1.5;
+          for (let x = 0; x < WORLD_W; x += 16) { c.beginPath(); c.moveTo(x, 248); c.lineTo(x, 286); c.stroke(); }
+
+        } else if (id === 'baseball') {
+          // Ballpark Diamond!
+          const sky = c.createLinearGradient(0, 0, 0, 230);
+          sky.addColorStop(0, '#38bdf8'); sky.addColorStop(1, '#e0f2fe');
+          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
+          for (const cl of clouds) drawCloud(c, ((cl.x + nowSec * cl.spd) % (WORLD_W + 90)) - 45, cl.y - 10, cl.s * 0.9, 'rgba(255,255,255,0.9)');
+          // Classic green outfield fence + scoreboard
+          c.fillStyle = '#15803d'; c.fillRect(0, 212, WORLD_W, 86);
+          c.fillStyle = '#fde047'; c.fillRect(0, 210, WORLD_W, 7);
+          // Retro green scoreboard
+          c.fillStyle = '#14532d'; c.strokeStyle = '#fef3c7'; c.lineWidth = 3;
+          rrPath(c, 136, 136, 148, 72, 8); c.fill(); c.stroke();
+          c.fillStyle = '#fde047'; c.font = '900 13px "Trebuchet MS",sans-serif'; c.textAlign = 'center';
+          c.fillText('HOME  0  -  0  AWAY', 210, 160);
+          c.fillStyle = '#fff8eb'; c.font = '900 18px "Trebuchet MS",sans-serif';
+          c.fillText('PLAY BALL!', 210, 188);
+          c.fillStyle = '#fef3c7'; c.font = '900 14px "Trebuchet MS",sans-serif'; c.fillText('325', 46, 240); c.fillText('325', 374, 240);
+          // Grass outfield
+          c.fillStyle = '#22c55e'; c.fillRect(0, 298, WORLD_W, WORLD_H - 298);
+          // Infield warm clay diamond
+          c.fillStyle = '#d98a4a';
+          c.beginPath(); c.moveTo(WORLD_W / 2, 314); c.lineTo(WORLD_W + 40, 480); c.lineTo(WORLD_W / 2, 580); c.lineTo(-40, 480); c.closePath(); c.fill();
+          // Foul lines + white bases
+          c.strokeStyle = '#fff8eb'; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(WORLD_W / 2, 535); c.lineTo(14, 300); c.moveTo(WORLD_W / 2, 535); c.lineTo(WORLD_W - 14, 300); c.stroke();
+          c.fillStyle = '#ffffff';
+          for (const [bx, by] of [[WORLD_W/2, 344],[78, 434],[WORLD_W-78, 434]]) {
+            c.save(); c.translate(bx, by); c.rotate(Math.PI / 4); c.fillRect(-9, -9, 18, 18); c.restore();
+          }
+
+        } else if (id === 'eightball') {
+          // Classic Billiard Lounge — warm lamp pools + emerald baize!
+          const wall = c.createLinearGradient(0, 0, 0, 300);
+          wall.addColorStop(0, '#2e1d16'); wall.addColorStop(1, '#4a2f22');
+          c.fillStyle = wall; c.fillRect(0, 0, WORLD_W, WORLD_H);
+          // Twin glowing brass overhead pool-table lamps
+          for (const lx of [125, 295]) {
+            c.fillStyle = 'rgba(255, 240, 150, 0.22)';
+            c.beginPath(); c.moveTo(lx - 26, 62); c.lineTo(lx - 110, 310); c.lineTo(lx + 110, 310); c.lineTo(lx + 26, 62); c.closePath(); c.fill();
+            c.fillStyle = '#ca8a04'; c.fillRect(lx - 2, 0, 4, 38);
+            c.fillStyle = '#15803d'; c.strokeStyle = '#facc15'; c.lineWidth = 2.5;
+            c.beginPath(); c.moveTo(lx - 42, 64); c.quadraticCurveTo(lx, 24, lx + 42, 64); c.closePath(); c.fill(); c.stroke();
+          }
+          // Classic emerald felt table surface
+          c.fillStyle = '#0f7a55'; c.fillRect(0, 290, WORLD_W, WORLD_H - 290);
+          c.fillStyle = '#139367'; c.beginPath(); c.ellipse(WORLD_W / 2, 410, 190, 130, 0, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = 'rgba(255,255,255,0.22)'; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(WALL, 355); c.lineTo(WORLD_W - WALL, 355); c.stroke();
+          // Brass pocket arcs
+          c.fillStyle = '#0b1912';
+          for (const [px, py] of [[18, 298],[WORLD_W-18, 298],[18, FLOOR-8],[WORLD_W-18, FLOOR-8]]) {
+            c.beginPath(); c.arc(px, py, 16, 0, Math.PI * 2); c.fill();
+          }
+
+        } else if (id === 'bowling') {
+          // Retro Neon Bowling Alley!
+          const sky = c.createLinearGradient(0, 0, 0, 270);
+          sky.addColorStop(0, '#4c1d95'); sky.addColorStop(1, '#9333ea');
+          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
+          // Funky retro neon triangles
+          c.strokeStyle = '#38e2ff'; c.lineWidth = 4; c.strokeRect(42, 46, WORLD_W - 84, 92);
+          c.strokeStyle = '#ff5ca8'; c.lineWidth = 3; c.strokeRect(52, 56, WORLD_W - 104, 72);
+          c.fillStyle = '#fde047'; c.font = '900 28px "Trebuchet MS",sans-serif'; c.textAlign = 'center';
+          c.fillText('STRIKE!', WORLD_W / 2, 102 + Math.sin(nowSec * 3) * 2);
+          // 10 crisp white bowling pins lined up across back deck!
+          c.fillStyle = '#1e1b4b'; c.fillRect(0, 210, WORLD_W, 88);
+          for (let i = 0; i < 6; i++) {
+            const px = 72 + i * 55;
+            const py = 278 - Math.abs(Math.sin(nowSec * 5 + i)) * (crowdExcite * 8);
+            c.fillStyle = '#ffffff'; c.strokeStyle = INK; c.lineWidth = 2;
+            c.beginPath(); c.ellipse(px, py - 12, 11, 20, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+            c.beginPath(); c.arc(px, py - 36, 7.5, 0, Math.PI * 2); c.fill(); c.stroke();
+            c.fillStyle = '#ef4444'; c.fillRect(px - 6, py - 28, 12, 4);
+          }
+          // Glowing pink neon gutters + warm honey maple lane planks
+          c.fillStyle = '#ff5ca8'; c.fillRect(0, 294, 42, WORLD_H - 294); c.fillRect(WORLD_W - 42, 294, 42, WORLD_H - 294);
+          c.fillStyle = '#fbbf24'; c.fillRect(42, 294, WORLD_W - 84, WORLD_H - 294);
+          c.fillStyle = '#f59e0b';
+          for (let x = 42; x < WORLD_W - 42; x += 28) c.fillRect(x, 294, 14, WORLD_H - 294);
+          // Lane targeting arrows
+          c.fillStyle = '#78350f';
+          for (let i = -2; i <= 2; i++) {
+            const ax = WORLD_W / 2 + i * 44, ay = 368 + Math.abs(i) * 14;
+            c.beginPath(); c.moveTo(ax, ay - 16); c.lineTo(ax - 7, ay + 6); c.lineTo(ax + 7, ay + 6); c.closePath(); c.fill();
+          }
+
+        } else if (id === 'volleyball') {
+          // Sandy Beach Volley court + net + ocean waves!
+          const sky = c.createLinearGradient(0, 0, 0, 250);
+          sky.addColorStop(0, '#0ea5e9'); sky.addColorStop(1, '#bae6fd');
+          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
+          c.fillStyle = '#fde047'; c.beginPath(); c.arc(340, 74, 30, 0, Math.PI * 2); c.fill();
+          for (const cl of clouds) drawCloud(c, ((cl.x + nowSec * cl.spd) % (WORLD_W + 90)) - 45, cl.y, cl.s * 0.85, 'rgba(255,255,255,0.9)');
+          // Ocean wave band
+          c.fillStyle = '#06b6d4'; c.fillRect(0, 232, WORLD_W, 66);
+          const wy = 248 + Math.sin(nowSec * 2.2) * (4 + crowdExcite * 5);
+          c.fillStyle = '#22d3ee'; c.beginPath(); c.moveTo(0, WORLD_H);
+          for (let x = 0; x <= WORLD_W; x += 24) c.lineTo(x, wy + Math.sin(x * 0.04 + nowSec * 2.6) * 5);
+          c.lineTo(WORLD_W, WORLD_H); c.closePath(); c.fill();
+          // Golden beach sand
+          c.fillStyle = '#fcd34d'; c.fillRect(0, 292, WORLD_W, WORLD_H - 292);
+          c.strokeStyle = '#ffffff'; c.lineWidth = 4; c.strokeRect(36, 314, WORLD_W - 72, WORLD_H - 332);
+          // Classic yellow-taped beach volleyball net!
+          c.fillStyle = 'rgba(255,255,255,0.45)'; c.fillRect(0, 224, WORLD_W, 56);
+          c.fillStyle = '#facc15'; c.strokeStyle = INK; c.lineWidth = 2; c.fillRect(0, 220, WORLD_W, 11); c.strokeRect(0, 220, WORLD_W, 11);
+          c.fillStyle = '#facc15'; c.fillRect(0, 278, WORLD_W, 8);
+          c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 1.5;
+          for (let x = 0; x < WORLD_W; x += 18) { c.beginPath(); c.moveTo(x, 230); c.lineTo(x, 278); c.stroke(); }
+
+        } else if (id === 'soccer') {
+          // Packed Soccer Pitch with goal net + bouncing crowd + striped grass!
+          const sky = c.createLinearGradient(0, 0, 0, 220);
+          sky.addColorStop(0, '#36b9ff'); sky.addColorStop(1, '#dcf8ff');
+          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
+          c.fillStyle = '#ffd83d'; c.beginPath(); c.arc(348, 66, 26, 0, Math.PI * 2); c.fill();
+          for (const cl of clouds) drawCloud(c, ((cl.x + nowSec * cl.spd) % (WORLD_W + 90)) - 45, cl.y, cl.s * 0.9, 'rgba(255,255,255,0.9)');
+          c.fillStyle = '#e2e8f0'; c.fillRect(0, 178, WORLD_W, 92);
+          drawCrowdRow(c, 198, 3, nowSec);
+          c.fillStyle = '#1e3a8a'; c.fillRect(0, 268, WORLD_W, 16);
+          // Vibrant emerald turf stripes
+          c.fillStyle = '#22c55e'; c.fillRect(0, 284, WORLD_W, WORLD_H - 284);
+          c.fillStyle = '#4ade80';
+          for (let y = 284; y < WORLD_H; y += 36) c.fillRect(0, y, WORLD_W, 18);
+          // White Goal Frame + Net behind!
+          c.fillStyle = 'rgba(255,255,255,0.28)'; c.fillRect(88, 224, WORLD_W - 176, 86);
+          c.strokeStyle = 'rgba(255,255,255,0.68)'; c.lineWidth = 1.5;
+          for (let x = 88; x <= WORLD_W - 88; x += 18) { c.beginPath(); c.moveTo(x, 224); c.lineTo(x, 310); c.stroke(); }
+          for (let y = 224; y <= 310; y += 17) { c.beginPath(); c.moveTo(88, y); c.lineTo(WORLD_W - 88, y); c.stroke(); }
+          c.strokeStyle = '#ffffff'; c.lineWidth = 6; c.strokeRect(88, 224, WORLD_W - 176, 86);
+          // Penalty box + center circle
+          c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,0.72)';
+          c.strokeRect(62, 310, WORLD_W - 124, 92);
+          c.beginPath(); c.arc(WORLD_W / 2, 464, 62, 0, Math.PI * 2); c.stroke();
+
+        } else if (id === 'basketball') {
+          // Arena Hardwood Court + Glass Backboard + Orange Rim & Net!
+          const sky = c.createLinearGradient(0, 0, 0, 270);
+          sky.addColorStop(0, '#3b245c'); sky.addColorStop(1, '#7c3f6e');
+          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
+          // Overhead spotlights
+          for (const lx of [90, 210, 330]) {
+            c.fillStyle = 'rgba(255, 232, 160, 0.20)';
+            c.beginPath(); c.moveTo(lx - 14, 0); c.lineTo(lx - 82, 300); c.lineTo(lx + 82, 300); c.lineTo(lx + 14, 0); c.closePath(); c.fill();
+          }
+          // Polished hardwood planks
+          c.fillStyle = '#f59e0b'; c.fillRect(0, 294, WORLD_W, WORLD_H - 294);
+          c.fillStyle = '#ea8a0a';
+          for (let y = 294; y < WORLD_H; y += 26) c.fillRect(0, y, WORLD_W, 13);
+          // Painted blue key & 3-point arc!
+          c.fillStyle = '#1d4ed8'; c.fillRect(142, 326, 136, WORLD_H - 326);
+          c.strokeStyle = '#ffffff'; c.lineWidth = 4; c.strokeRect(142, 326, 136, WORLD_H - 326);
+          c.beginPath(); c.arc(WORLD_W / 2, 326, 168, 0, Math.PI); c.stroke();
+          // Glass Backboard + Orange Hoop + Net!
+          c.fillStyle = 'rgba(255,255,255,0.85)'; c.strokeStyle = '#dc2626'; c.lineWidth = 5;
+          rrPath(c, 132, 146, 156, 98, 8); c.fill(); c.stroke();
+          c.strokeRect(178, 188, 64, 44);
+          // Net
+          c.strokeStyle = '#ffffff'; c.lineWidth = 2.5;
+          for (let i = 0; i <= 5; i++) {
+            c.beginPath(); c.moveTo(182 + i * 11, 232); c.lineTo(192 + i * 7.2, 282); c.stroke();
+          }
+          // Orange Rim
+          c.strokeStyle = '#ff5a1f'; c.lineWidth = 7; c.beginPath(); c.moveTo(176, 232); c.lineTo(244, 232); c.stroke();
+
+        } else if (id === 'beachball') {
+          // Festive Summer Boardwalk & Tropical Lagoon!
+          const sky = c.createLinearGradient(0, 0, 0, 250);
+          sky.addColorStop(0, '#00c6ff'); sky.addColorStop(1, '#ffe4a3');
+          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
+          c.fillStyle = '#ffe042'; c.beginPath(); c.arc(100, 82, 34, 0, Math.PI * 2); c.fill();
+          // Colorful festival bunting
+          const bCols = ['#ff4d8d', '#ffe042', '#2bd9fe', '#4ade80'];
+          c.strokeStyle = INK; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(WALL, 22); c.quadraticCurveTo(WORLD_W / 2, 54, WORLD_W - WALL, 22); c.stroke();
+          for (let i = 1; i <= 8; i++) {
+            const t = i / 9, bx = WALL + (WORLD_W - WALL * 2) * t, by = 22 + Math.sin(t * Math.PI) * 16;
+            c.fillStyle = bCols[i % bCols.length]; c.beginPath(); c.moveTo(bx - 10, by); c.lineTo(bx + 10, by); c.lineTo(bx + Math.sin(nowSec * 3 + i) * 3, by + 18); c.closePath(); c.fill(); c.stroke();
+          }
+          // Shimmering lagoon + golden sand + umbrella
+          c.fillStyle = '#06b6d4'; c.fillRect(0, 232, WORLD_W, 88);
+          c.fillStyle = '#fde68a'; c.fillRect(0, 304, WORLD_W, WORLD_H - 304);
+          // Pink starfish & umbrella
+          c.fillStyle = '#ff4d8d'; drawStar(c, 336, 412, 5, 16, 7); c.fill();
+          c.fillStyle = '#2bd9fe'; drawStar(c, 84, 466, 5, 13, 6); c.fill();
+          c.save(); c.translate(64, 332); c.rotate(-0.14);
+          c.fillStyle = '#92400e'; c.fillRect(-3, -44, 6, 84);
+          for (let i = 0; i < 5; i++) {
+            c.fillStyle = i % 2 === 0 ? '#ff4d8d' : '#fff8eb';
+            c.beginPath(); c.moveTo(0, -56); c.lineTo(-54 + i * 21.5, -22); c.lineTo(-32.5 + i * 21.5, -22); c.closePath(); c.fill();
+          }
+          c.restore();
+
+        } else {
+          // Tier 10: Gold Cup Champion Arena!
+          const sky = c.createLinearGradient(0, 0, 0, WORLD_H);
+          sky.addColorStop(0, '#1e1b6e'); sky.addColorStop(0.55, '#4338ca'); sky.addColorStop(1, '#7c3aed');
+          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
+          // Sweeping golden spotlights!
+          for (const [bx, dir] of [[80, 1], [340, -1]]) {
+            const ang = dir * (0.28 + Math.sin(nowSec * 1.4) * 0.14);
+            c.save(); c.translate(bx, 0); c.rotate(ang);
+            c.fillStyle = 'rgba(254, 240, 138, 0.22)';
+            c.beginPath(); c.moveTo(-16, 0); c.lineTo(-76, 520); c.lineTo(76, 520); c.lineTo(16, 0); c.closePath(); c.fill(); c.restore();
+          }
+          // Marble golden pillars
+          c.fillStyle = '#fef3c7';
+          for (const px of [34, WORLD_W - 62]) {
+            c.fillRect(px, 90, 28, 224);
+            c.fillStyle = '#f59e0b'; c.fillRect(px - 6, 84, 40, 14); c.fillRect(px - 6, 304, 40, 14);
+            c.fillStyle = '#fef3c7';
+          }
+          // Velvet royal red carpet aisle + gold trim!
+          c.fillStyle = '#991b1b'; c.fillRect(0, 316, WORLD_W, WORLD_H - 316);
+          c.fillStyle = '#dc2626'; c.fillRect(96, 316, WORLD_W - 192, WORLD_H - 316);
+          c.strokeStyle = '#facc15'; c.lineWidth = 6;
+          c.beginPath(); c.moveTo(96, 316); c.lineTo(96, WORLD_H); c.moveTo(WORLD_W - 96, 316); c.lineTo(WORLD_W - 96, WORLD_H); c.stroke();
+          // Floating golden trophy shimmer sparkles!
+          for (const sp of goldSparks) {
+            const sy = (sp.y + nowSec * sp.spd) % WORLD_H;
+            c.fillStyle = sp.ph % 2 === 0 ? '#fde047' : '#ffffff';
+            drawStar(c, sp.x + Math.sin(nowSec * 2 + sp.ph) * 8, sy, 4, sp.r * 1.4, sp.r * 0.5); c.fill();
+          }
+        }
+      }
+
+      // -------------------------------------------------------------
+      // Game State & Loop Logic
+      // -------------------------------------------------------------
+      let screen = 'start';
+      let modalStack = null;
+      let balls = [], confetti = [], rings = [], popups = [];
+      let nextId = 1, score = 0, aimX = WORLD_W / 2, currentTier = 0, nextTier = 1;
+      let cooldown = 0, dangerTimer = 0, shakeTime = 0, shakeMag = 0;
+      let combo = 0, comboTimer = 0, highestThisRun = 0, heldKey = 0, accumulator = 0;
+      let isDraggingTouch = false, newBestThisRun = false;
+      let eventFocus = { x: WORLD_W / 2, y: WORLD_H / 2, timer: 0 };
+
+      function pickSpawnTier() {
+        const total = SPAWN_WEIGHTS.reduce((a, b) => a + b, 0);
+        let r = Math.random() * total;
+        for (let i = 0; i < SPAWN_WEIGHTS.length; i++) { r -= SPAWN_WEIGHTS[i]; if (r <= 0) return i; }
+        return 0;
+      }
+      function clampAim(x, tier) {
+        const r = TIERS[tier].r;
+        return Math.max(WALL + r + 2, Math.min(WORLD_W - WALL - r - 2, x));
+      }
+      function updateScoreUI() {
+        scoreEl.textContent = score.toLocaleString();
+        if (score > save.best) { save.best = score; newBestThisRun = true; persistSave(); }
+        bestEl.textContent = save.best.toLocaleString();
+      }
+      function updateNextUI() {
+        renderMiniBall(nextPreview, nextTier);
+        nextNameEl.textContent = TIERS[nextTier].name;
+      }
+
+      function buildSquadLists() {
+        [evolutionGrid, squadModalGrid].forEach((container) => {
+          if (!container) return;
+          container.innerHTML = '';
+          TIERS.forEach((t, i) => {
+            const item = document.createElement('div');
+            item.className = 'flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl transition-opacity duration-200';
+            item.style.background = 'var(--paper-2)'; item.style.border = '2px solid var(--ink)';
+            const c = document.createElement('canvas'); c.width = 36; c.height = 36; c.className = 'w-8 h-8 shrink-0';
+            renderMiniBall(c, i);
+            const info = document.createElement('div'); info.className = 'min-w-0 flex-1 leading-tight';
+            info.innerHTML = `<div class="text-xs font-black truncate">${i + 1}. ${t.name}</div><div class="text-xs font-bold truncate" style="color:var(--muted-ink);">${t.vibe} · ${t.score} pts</div>`;
+            item.appendChild(c); item.appendChild(info); container.appendChild(item);
+          });
+        });
+        refreshSquadUI();
+      }
+      function refreshSquadUI() {
+        const unlocked = Math.max(save.bestTier, highestThisRun);
+        if (unlockedCountEl) unlockedCountEl.textContent = `${unlocked + 1} / ${TIERS.length}`;
+        if (squadModalCount) squadModalCount.textContent = `${unlocked + 1} / ${TIERS.length} discovered`;
+        [evolutionGrid, squadModalGrid].forEach((container) => {
+          if (!container) return;
+          Array.from(container.children).forEach((el, i) => {
+            el.style.opacity = i <= unlocked ? '1' : '0.45';
+            el.style.filter = i <= unlocked ? 'none' : 'grayscale(0.68)';
+          });
+        });
+      }
+
+      function buildStagePickers() {
+        startStageRow.innerHTML = '';
+        stagesList.innerHTML = '';
+        STAGES.forEach((st) => {
+          const chip = document.createElement('button');
+          chip.type = 'button'; chip.dataset.stage = st.id;
+          chip.className = 'stage-chip text-xl'; chip.style.background = st.swatch;
+          chip.title = st.name; chip.setAttribute('aria-label', st.name); chip.textContent = st.emoji;
+          chip.addEventListener('click', () => selectStage(st.id));
+          startStageRow.appendChild(chip);
+
+          const row = document.createElement('button');
+          row.type = 'button'; row.dataset.stage = st.id;
+          row.className = 'comic-btn p-2 flex items-center gap-2.5 text-left w-full';
+          row.style.background = 'var(--paper-2)';
+          row.innerHTML = `
+            <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center text-2xl" style="background:${st.swatch}; border:2.5px solid #1e1b4b;">${st.emoji}</div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-black truncate">${st.name}</div>
+              <div class="text-xs font-bold leading-snug" style="color:var(--muted-ink);">${st.desc}</div>
+            </div>
+            <span class="stage-check text-xs font-black px-2 py-0.5 rounded-full hidden shrink-0" style="background:#38e2a3; border:2px solid #1e1b4b;">ON</span>
+          `;
+          row.addEventListener('click', () => { selectStage(st.id); closeModals(); });
+          stagesList.appendChild(row);
+        });
+        refreshStageUI();
+      }
+      function refreshStageUI() {
+        Array.from(startStageRow.children).forEach((el) => el.classList.toggle('active', el.dataset.stage === save.stageId));
+        Array.from(stagesList.children).forEach((el) => {
+          const active = el.dataset.stage === save.stageId;
+          const badge = el.querySelector('.stage-check');
+          if (badge) badge.classList.toggle('hidden', !active);
+          el.style.background = active ? '#ffe76e' : 'var(--paper-2)';
+        });
+      }
+      function selectStage(id) {
+        if (!STAGES.some((s) => s.id === id)) return;
+        save.stageId = id; persistSave(); applyStagePalette();
+        unlockAudio(); playUiClick(680);
+        if (save.musicOn) startMusic();
+      }
+
+      // -------------------------------------------------------------
+      // Ball Factory & Alive Personality Reactions
+      // -------------------------------------------------------------
+      function spawnBall(tier, x, y, vx = 0, vy = 0, fromMerge = false) {
+        const r = TIERS[tier].r, m = r * r * 0.01;
+        const b = {
+          id: nextId++, tier, r, mass: m, invMass: 1 / m, inertia: 0.5 * m * r * r, invInertia: 1 / (0.5 * m * r * r),
+          x: Math.max(WALL + r, Math.min(WORLD_W - WALL - r, x)), y: Math.min(FLOOR - r, y),
+          vx, vy, angle: 0, angVel: fromMerge ? (Math.random() - 0.5) * 4 : (Math.random() - 0.5) * 1.1,
+          age: 0, squash: fromMerge ? 0.36 : 0.1, squashVel: 0, inDanger: false,
+          mood: fromMerge ? 'merge_cheer' : 'falling', moodTimer: fromMerge ? 0.8 : 0,
+          lookX: 0, lookY: fromMerge ? -0.2 : 0.5, targetLookX: 0, targetLookY: 0,
+          blinkTimer: tier === 0 ? 1.1 + Math.random() * 1.4 : 2.1 + Math.random() * 3.4,
+          blinkDur: 0, breathePhase: Math.random() * Math.PI * 2, sweat: 0, faceTilt: 0,
+        };
+        balls.push(b);
+        if (tier > highestThisRun) {
+          highestThisRun = tier;
+          if (tier > save.bestTier) { save.bestTier = tier; persistSave(); }
+          refreshSquadUI();
+        }
+        return b;
+      }
+
+      function populateTitleDemoBalls() {
+        balls = [];
+        for (const [t, x, y, vx, vy] of [
+          [7,130,440,28,-90],[8,282,430,-24,-120],[6,206,370,12,-160],
+          [3,92,340,45,-60],[2,336,320,-35,-80],[4,210,260,0,-40],[0,152,240,20,-100],[1,268,220,-20,-90]
+        ]) {
+          const b = spawnBall(t, x, y, vx, vy, false); b.mood = 'idle'; b.moodTimer = 0;
+        }
+      }
+
+      function startNewGame() {
+        unlockAudio();
+        playUiClick(640);
+        if (save.musicOn) startMusic();
+        balls = []; confetti = []; rings = []; popups = [];
+        score = 0; combo = 0; comboTimer = 0; dangerTimer = 0; shakeTime = 0; shakeMag = 0;
+        cooldown = 0.12; accumulator = 0; newBestThisRun = false; highestThisRun = 0;
+        currentTier = pickSpawnTier(); nextTier = pickSpawnTier();
+        if (currentTier > save.bestTier) { save.bestTier = currentTier; persistSave(); }
+        if (nextTier > save.bestTier) { save.bestTier = nextTier; persistSave(); }
+        aimX = clampAim(WORLD_W / 2, currentTier);
+        screen = 'playing'; modalStack = null; syncOverlays();
+        dangerBar.classList.add('hidden'); comboBadge.style.opacity = '0';
+        updateScoreUI(); updateNextUI(); refreshSquadUI();
+      }
+
+      function setBallMood(b, mood, dur) {
+        const rank = { idle: 0, curious: 1, falling: 2, anticipate: 3, shock: 4, merge_cheer: 5, impact: 6, dizzy: 7, danger: 8 };
+        if (b.moodTimer > 0 && (rank[mood] || 0) < (rank[b.mood] || 0)) return;
+        b.mood = mood; b.moodTimer = dur;
+      }
+
+      function alertNeighbors(cx, cy, radius, mood, dur, exA, exB) {
+        const rSq = radius * radius;
+        for (const nb of balls) {
+          if (nb.id === exA || nb.id === exB) continue;
+          const dx = cx - nb.x, dy = cy - nb.y, dSq = dx * dx + dy * dy;
+          if (dSq <= rSq && dSq > 0.1) {
+            const d = Math.sqrt(dSq); nb.targetLookX = dx / d; nb.targetLookY = dy / d;
+            setBallMood(nb, mood, dur);
+          }
+        }
+      }
+
+      function updateBallExpressions(dt) {
+        if (eventFocus.timer > 0) eventFocus.timer = Math.max(0, eventFocus.timer - dt);
+        const holdX = clampAim(aimX, currentTier);
+        for (const b of balls) {
+          b.breathePhase += dt * (b.tier === 0 ? 5.2 : b.tier === 1 ? 2.1 : 3.2);
+          if (b.moodTimer > 0) { b.moodTimer = Math.max(0, b.moodTimer - dt); if (b.moodTimer === 0) b.mood = 'idle'; }
+          if (b.blinkDur > 0) b.blinkDur = Math.max(0, b.blinkDur - dt);
+          else {
+            b.blinkTimer -= dt;
+            if (b.blinkTimer <= 0) {
+              b.blinkDur = b.tier === 1 ? 0.18 : 0.11;
+              b.blinkTimer = b.tier === 0 ? 1.1 + Math.random() * 1.6 : 2.1 + Math.random() * 3.6;
+            }
+          }
+
+          // Anticipation & Gaze AI
+          let anticipated = false, closest = 9999, tx = 0, ty = 0;
+          for (const o of balls) {
+            if (o.id === b.id) continue;
+            const dx = o.x - b.x, dy = o.y - b.y, dist = Math.hypot(dx, dy) || 0.001;
+            if (dist > (b.r + o.r) * 2.55) continue;
+            const closing = -((o.vx - b.vx) * dx + (o.vy - b.vy) * dy) / dist;
+            if (closing > 145 && dist < closest) { closest = dist; tx = dx / dist; ty = dy / dist; anticipated = true; }
+          }
+
+          if (!anticipated && screen === 'playing' && cooldown <= 0.12 && b.y < 325 && Math.abs(holdX - b.x) < b.r + TIERS[currentTier].r + 16) {
+            const dx = holdX - b.x, dy = DROP_Y - b.y, d = Math.hypot(dx, dy) || 1;
+            b.targetLookX = dx / d; b.targetLookY = dy / d;
+            if (b.moodTimer === 0) b.mood = isDraggingTouch ? (b.tier === 4 || b.tier === 1 ? 'curious' : 'anticipate') : 'curious';
+          } else if (anticipated) {
+            b.targetLookX = tx; b.targetLookY = ty;
+            // Golf Gentleman stays chill unless really close; Bowling loves chaos!
+            setBallMood(b, b.tier === 5 ? 'merge_cheer' : 'anticipate', 0.16);
+          } else if (b.moodTimer === 0) {
+            if (b.inDanger) { b.mood = 'danger'; b.targetLookX = 0; b.targetLookY = -0.8; }
+            else if (b.vy > 210) {
+              // Beach Ball laughs "wheee!" while falling!
+              b.mood = b.tier === 9 ? 'merge_cheer' : 'falling';
+              b.targetLookX = Math.max(-0.5, Math.min(0.5, b.vx * 0.002)); b.targetLookY = 0.85;
+            } else if (eventFocus.timer > 0) {
+              const dx = eventFocus.x - b.x, dy = eventFocus.y - b.y, d = Math.hypot(dx, dy) || 1;
+              b.targetLookX = dx / d; b.targetLookY = dy / d;
+            } else {
+              let bestD = 150, nx = 0, ny = 0;
+              for (const o of balls) {
+                if (o.id === b.id) continue;
+                const d = Math.hypot(o.x - b.x, o.y - b.y);
+                if (d < bestD) { bestD = d; nx = (o.x - b.x) / d; ny = (o.y - b.y) / d; }
+              }
+              b.targetLookX = bestD < 150 ? nx * 0.72 : Math.sin(b.breathePhase * 0.4) * 0.35;
+              b.targetLookY = bestD < 150 ? ny * 0.72 : 0;
+              b.mood = 'idle';
+            }
+          }
+
+          b.lookX += (b.targetLookX - b.lookX) * Math.min(1, dt * 11);
+          b.lookY += (b.targetLookY - b.lookY) * Math.min(1, dt * 11);
+          b.faceTilt += (Math.max(-0.24, Math.min(0.24, b.vx * 0.00055)) - b.faceTilt) * Math.min(1, dt * 10);
+          const wantSweat = (b.mood === 'anticipate' || b.mood === 'danger' || b.mood === 'dizzy') && b.tier !== 4 ? 1 : 0;
+          b.sweat += (wantSweat - b.sweat) * Math.min(1, dt * 7);
+        }
+      }
+
+      function spawnConfetti(x, y, colors, count, power = 1) {
+        const shapes = ['star', 'circle', 'rect'];
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+          const speed = (95 + Math.random() * 215) * power;
+          confetti.push({
+            x, y, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed - 65,
+            rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 12,
+            size: 4 + Math.random() * 4.8, color: colors[i % colors.length],
+            shape: shapes[i % shapes.length], life: 0, maxLife: 0.48 + Math.random() * 0.36,
+          });
+        }
+      }
+
+      function dropCurrentBall() {
+        if (screen !== 'playing' || modalStack || cooldown > 0) return;
+        unlockAudio();
+        const x = clampAim(aimX, currentTier);
+        const nb = spawnBall(currentTier, x, DROP_Y, (Math.random() - 0.5) * 10, 65, false);
+        nb.mood = currentTier === 9 ? 'merge_cheer' : 'falling';
+        playDropSfx(currentTier);
+        currentTier = nextTier; nextTier = pickSpawnTier();
+        if (currentTier > save.bestTier) { save.bestTier = currentTier; persistSave(); }
+        if (nextTier > save.bestTier) { save.bestTier = nextTier; persistSave(); }
+        aimX = clampAim(aimX, currentTier); cooldown = DROP_COOLDOWN;
+        updateNextUI(); refreshSquadUI();
+      }
+
+      function enforceBounds(b, subStepIndex, doImpulse, modeCfg) {
+        const left = WALL + b.r, right = WORLD_W - WALL - b.r, bottom = FLOOR - b.r;
+        if (b.x < left) {
+          const spd = Math.abs(b.vx); b.x = left;
+          if (doImpulse && b.vx < 0) {
+            b.vx = spd * (spd > 55 ? modeCfg.wallRest : 0);
+            b.angVel += (b.vy / b.r - b.angVel) * 0.25;
+            if (spd > 165) {
+              b.squash = Math.min(0.24, b.squash + spd * 0.0003);
+              if (subStepIndex === 0) { playBallBounceSfx(b.tier, Math.min(1, spd / 520)); if (spd > 260) setBallMood(b, 'impact', 0.32); }
+            }
+          }
+        } else if (b.x > right) {
+          const spd = Math.abs(b.vx); b.x = right;
+          if (doImpulse && b.vx > 0) {
+            b.vx = -spd * (spd > 55 ? modeCfg.wallRest : 0);
+            b.angVel += (-b.vy / b.r - b.angVel) * 0.25;
+            if (spd > 165) {
+              b.squash = Math.min(0.24, b.squash + spd * 0.0003);
+              if (subStepIndex === 0) { playBallBounceSfx(b.tier, Math.min(1, spd / 520)); if (spd > 260) setBallMood(b, 'impact', 0.32); }
+            }
+          }
+        }
+        if (b.y > bottom) {
+          const spd = Math.abs(b.vy); b.y = bottom;
+          if (doImpulse && b.vy > 0) {
+            b.vy = -spd * (spd > 58 ? modeCfg.restitution : 0);
+            b.vx *= 0.968; b.angVel += (b.vx / b.r - b.angVel) * 0.35;
+            if (spd > 140) {
+              b.squash = Math.min(0.26, b.squash + spd * 0.00035);
+              if (subStepIndex === 0) { playBallBounceSfx(b.tier, Math.min(1, spd / 520)); if (spd > 340) setBallMood(b, 'impact', 0.36); }
+            }
+          }
+        }
+      }
+
+      function stepFixed(dt) {
+        const modeCfg = PHYSICS_MODES[save.mode] || PHYSICS_MODES.classic;
+        if (cooldown > 0) cooldown = Math.max(0, cooldown - dt);
+        if (crowdExcite > 0) crowdExcite = Math.max(0, crowdExcite - dt * 0.95);
+        if (comboTimer > 0) { comboTimer = Math.max(0, comboTimer - dt); if (comboTimer === 0) { combo = 0; comboBadge.style.opacity = '0'; } }
+        if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+        if (heldKey !== 0 && screen === 'playing' && !modalStack) aimX = clampAim(aimX + heldKey * 290 * dt, currentTier);
+
+        const isDemo = (screen === 'start'), subDt = dt / SUBSTEPS;
+        for (let step = 0; step < SUBSTEPS; step++) {
+          for (const b of balls) {
+            b.vy += modeCfg.gravity * subDt;
+            b.vx = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, b.vx));
+            b.vy = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, b.vy));
+            b.x += b.vx * subDt; b.y += b.vy * subDt; b.angle += b.angVel * subDt;
+            const drag = Math.pow(0.992, subDt * 60);
+            b.vx *= drag; b.vy *= drag; b.angVel *= Math.pow(0.975, subDt * 60);
+          }
+
+          for (let i = 0; i < balls.length; i++) {
+            const a = balls[i];
+            for (let j = i + 1; j < balls.length; j++) {
+              const b = balls[j];
+              const dx = b.x - a.x, dy = b.y - a.y, minDist = a.r + b.r, distSq = dx * dx + dy * dy;
+              if (distSq >= minDist * minDist) continue;
+              const dist = Math.sqrt(distSq) || 0.0001, nx = dx / dist, ny = dy / dist;
+              const overlap = minDist - dist, invSum = a.invMass + b.invMass;
+              const corr = Math.max(0, overlap - 0.04) * 0.72 / invSum;
+              a.x -= nx * corr * a.invMass; a.y -= ny * corr * a.invMass;
+              b.x += nx * corr * b.invMass; b.y += ny * corr * b.invMass;
+              const rvx = b.vx - a.vx, rvy = b.vy - a.vy, vn = rvx * nx + rvy * ny;
+              if (vn < 0) {
+                const impact = -vn, e = impact > 55 ? modeCfg.restitution : 0;
+                const jImp = (-(1 + e) * vn) / invSum;
+                a.vx -= jImp * nx * a.invMass; a.vy -= jImp * ny * a.invMass;
+                b.vx += jImp * nx * b.invMass; b.vy += jImp * ny * b.invMass;
+                const tx = -ny, ty = nx;
+                const rvt = rvx * tx + rvy * ty + (a.angVel * a.r + b.angVel * b.r);
+                const effInvTang = invSum + a.r * a.r * a.invInertia + b.r * b.r * b.invInertia;
+                const jt = Math.max(-jImp * 0.32, Math.min(jImp * 0.32, -rvt / effInvTang));
+                a.vx -= jt * tx * a.invMass; a.vy -= jt * ty * a.invMass;
+                b.vx += jt * tx * b.invMass; b.vy += jt * ty * b.invMass;
+                a.angVel -= jt * a.r * a.invInertia; b.angVel += jt * b.r * b.invInertia;
+                if (impact > 110) {
+                  const sq = Math.min(0.24, impact * 0.00032);
+                  a.squash = Math.max(a.squash, sq); b.squash = Math.max(b.squash, sq);
+                  if (step === 0 && !isDemo) {
+                    playBallBounceSfx(Math.min(a.tier, b.tier), Math.min(1, impact / 500));
+                    const midX = (a.x + b.x) / 2, midY = (a.y + b.y) / 2;
+                    if (impact > 340) {
+                      setBallMood(a, 'dizzy', 0.72); setBallMood(b, 'dizzy', 0.72);
+                      eventFocus = { x: midX, y: midY, timer: 0.7 };
+                      alertNeighbors(midX, midY, 165, 'shock', 0.38, a.id, b.id);
+                      playHardBonkSqueak();
+                    } else if (impact > 165) {
+                      setBallMood(a, a.tier === 5 ? 'merge_cheer' : 'impact', 0.36);
+                      setBallMood(b, b.tier === 5 ? 'merge_cheer' : 'impact', 0.36);
+                      eventFocus = { x: midX, y: midY, timer: 0.45 };
+                      alertNeighbors(midX, midY, 120, 'shock', 0.25, a.id, b.id);
+                    }
+                  }
+                }
+              }
+            }
+          }
+          for (const b of balls) enforceBounds(b, step, true, modeCfg);
+        }
+
+        for (let iter = 0; iter < 2; iter++) {
+          for (let i = 0; i < balls.length; i++) {
+            const a = balls[i];
+            for (let j = i + 1; j < balls.length; j++) {
+              const b = balls[j];
+              const dx = b.x - a.x, dy = b.y - a.y, minDist = a.r + b.r, distSq = dx * dx + dy * dy;
+              if (distSq >= minDist * minDist) continue;
+              const dist = Math.sqrt(distSq) || 0.0001, nx = dx / dist, ny = dy / dist;
+              const overlap = minDist - dist, invSum = a.invMass + b.invMass;
+              const corr = Math.max(0, overlap - 0.02) * 0.65 / invSum;
+              a.x -= nx * corr * a.invMass; a.y -= ny * corr * a.invMass;
+              b.x += nx * corr * b.invMass; b.y += ny * corr * b.invMass;
+            }
+          }
+          for (const b of balls) enforceBounds(b, 1, false, modeCfg);
+        }
+
+        if (isDemo) {
+          for (const b of balls) {
+            if (b.y >= FLOOR - b.r - 2 && Math.random() < 0.008) {
+              b.vy = -210 - Math.random() * 140; b.vx += (Math.random() - 0.5) * 90;
+              b.mood = 'merge_cheer'; b.moodTimer = 0.6; b.squash = 0.22;
+            }
+          }
+        } else {
+          const used = new Set(), merges = [];
+          for (let i = 0; i < balls.length; i++) {
+            const a = balls[i]; if (used.has(a.id)) continue;
+            for (let j = i + 1; j < balls.length; j++) {
+              const b = balls[j];
+              if (used.has(b.id) || a.tier !== b.tier) continue;
+              const dx = b.x - a.x, dy = b.y - a.y, td = a.r + b.r + 2.2;
+              if (dx * dx + dy * dy <= td * td) { used.add(a.id); used.add(b.id); merges.push([a, b]); break; }
+            }
+          }
+          if (merges.length > 0) {
+            balls = balls.filter((b) => !used.has(b.id));
+            for (const [a, b] of merges) {
+              const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+              combo = comboTimer > 0 ? combo + 1 : 1; comboTimer = COMBO_WINDOW;
+              const mult = Math.min(combo, 5);
+              crowdExcite = Math.min(1, crowdExcite + 0.55 + mult * 0.14);
+              eventFocus = { x: mx, y: my, timer: 1.0 };
+              if (a.tier === TIERS.length - 1) {
+                const pts = 1000 * mult; score += pts;
+                spawnConfetti(mx, my, TIERS[a.tier].confetti, 42, 1.5);
+                rings.push({ x: mx, y: my, r: a.r * 0.4, maxR: a.r * 2.2, color: '#ffc928', life: 0, maxLife: 0.55 });
+                popups.push({ x: mx, y: my, text: `JACKPOT! +${pts}`, color: '#ffd83d', life: 0, maxLife: 1.35, size: 22 });
+                if (save.shake) { shakeTime = 0.3; shakeMag = 7; }
+                alertNeighbors(mx, my, 360, 'merge_cheer', 0.9, -1, -1);
+                playMergeSfx(a.tier, combo);
+              } else {
+                const nt = a.tier + 1, info = TIERS[nt], pts = info.score * mult; score += pts;
+                const nb = spawnBall(nt, mx, my, (a.vx + b.vx) * 0.2, -145, true);
+                spawnConfetti(mx, my, info.confetti, 14 + nt, 0.8 + nt * 0.06);
+                rings.push({ x: mx, y: my, r: info.r * 0.5, maxR: info.r * 1.48, color: info.color, life: 0, maxLife: 0.34 });
+                popups.push({ x: mx, y: my - info.r * 0.35, text: mult > 1 ? `+${pts} ×${mult}!` : `+${pts}`, color: '#fff8eb', life: 0, maxLife: 0.88, size: Math.min(20, 14 + Math.floor(nt / 3)) });
+                if (save.shake) { shakeTime = 0.08 + nt * 0.008; shakeMag = Math.min(5, 1.6 + nt * 0.3); }
+                alertNeighbors(mx, my, 210, 'merge_cheer', 0.65, nb.id, -1);
+                playMergeSfx(nt, combo);
+              }
+              if (combo >= 2) { comboBadge.textContent = `×${Math.min(combo, 5)}!`; comboBadge.style.opacity = '1'; }
+            }
+            updateScoreUI();
+          }
+        }
+
+        let anyDanger = false;
+        for (const b of balls) {
+          b.age += dt;
+          b.squashVel += (-220 * b.squash - 16 * b.squashVel) * dt;
+          b.squash += b.squashVel * dt;
+          if (Math.abs(b.squash) < 0.003 && Math.abs(b.squashVel) < 0.01) { b.squash = 0; b.squashVel = 0; }
+          if (Math.hypot(b.vx, b.vy) < 10 && b.y >= FLOOR - b.r - 1.5) { b.vx *= 0.82; b.vy = 0; b.angVel *= 0.82; }
+          b.inDanger = !isDemo && b.age > 1.2 && (b.y - b.r) < DANGER_Y;
+          if (b.inDanger) anyDanger = true;
+        }
+        updateBallExpressions(dt);
+
+        if (!isDemo) {
+          if (anyDanger) { dangerTimer += dt; dangerBar.classList.remove('hidden'); if (dangerTimer >= 2.15 && screen === 'playing') triggerGameOver(); }
+          else { dangerTimer = Math.max(0, dangerTimer - dt * 2.5); if (dangerTimer < 0.15) dangerBar.classList.add('hidden'); }
+        }
+        for (let i = confetti.length - 1; i >= 0; i--) { const p = confetti[i]; p.life += dt; if (p.life >= p.maxLife) confetti.splice(i, 1); else { p.vy += 520 * dt; p.vx *= 0.985; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vRot * dt; } }
+        for (let i = rings.length - 1; i >= 0; i--) { rings[i].life += dt; if (rings[i].life >= rings[i].maxLife) rings.splice(i, 1); }
+        for (let i = popups.length - 1; i >= 0; i--) { popups[i].life += dt; if (popups[i].life >= popups[i].maxLife) popups.splice(i, 1); else popups[i].y -= 48 * dt; }
+      }
+
+      function triggerGameOver() {
+        screen = 'gameover'; modalStack = null; dangerBar.classList.add('hidden'); updateScoreUI();
+        finalScoreEl.textContent = score.toLocaleString(); finalBestEl.textContent = save.best.toLocaleString();
+        newBestBadge.classList.toggle('hidden', !newBestThisRun); whistleBadge.classList.toggle('hidden', newBestThisRun);
+        renderMiniBall(topBallPreview, highestThisRun); topBallNameEl.textContent = TIERS[highestThisRun].name;
+        syncOverlays(); playWhistleGameOverSfx();
+      }
+
+      function getAimDropTargetY(x, tier) {
+        const r = TIERS[tier].r; let hitY = FLOOR - r;
+        for (const b of balls) {
+          const dx = Math.abs(b.x - x), sumR = b.r + r;
+          if (dx < sumR) { const cand = b.y - Math.sqrt(sumR * sumR - dx * dx); if (cand < hitY) hitY = cand; }
+        }
+        return Math.max(DROP_Y, hitY);
+      }
+
+      function render() {
+        const st = getCurrentStage(), nowSec = performance.now() / 1000;
+        ctx.save();
+        if (shakeTime > 0 && save.shake) ctx.translate((Math.random() - 0.5) * shakeMag * 2, (Math.random() - 0.5) * shakeMag * 2);
+        drawStageBackground(ctx, st, nowSec);
+
+        if (screen === 'playing' || screen === 'paused') {
+          ctx.save();
+          const ratio = Math.min(1, dangerTimer / 2.15);
+          ctx.strokeStyle = ratio > 0.08 ? '#ff2a55' : 'rgba(255,59,92,0.58)';
+          ctx.lineWidth = ratio > 0.08 ? 4 : 2.5; ctx.setLineDash([8, 7]);
+          ctx.beginPath(); ctx.moveTo(WALL, DANGER_Y); ctx.lineTo(WORLD_W - WALL, DANGER_Y); ctx.stroke();
+          ctx.restore();
+        }
+        if (screen === 'playing' && !modalStack && cooldown <= 0.12) {
+          const x = clampAim(aimX, currentTier), targetY = getAimDropTargetY(x, currentTier), r = TIERS[currentTier].r;
+          if (save.guide) {
+            ctx.save(); ctx.strokeStyle = 'rgba(30,27,75,0.42)'; ctx.lineWidth = 2.5; ctx.setLineDash([6, 7]);
+            ctx.beginPath(); ctx.moveTo(x, DROP_Y + r); ctx.lineTo(x, targetY); ctx.stroke();
+            ctx.setLineDash([]); ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.strokeStyle = 'rgba(255,216,61,0.85)';
+            ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, targetY, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+          }
+          const sp = spriteCache[currentTier];
+          ctx.save(); ctx.translate(x, DROP_Y + Math.sin(nowSec * 5) * 2.2);
+          ctx.drawImage(sp.canvas, -sp.size / 2, -sp.size / 2, sp.size, sp.size);
+          drawPersonalityFace(ctx, currentTier, r, { mood: isDraggingTouch ? 'shock' : 'idle', lookX: 0, lookY: 0.78, blinking: false, nowSec });
+          ctx.restore();
+        }
+        for (const rg of rings) {
+          const t = rg.life / rg.maxLife;
+          ctx.save(); ctx.strokeStyle = rg.color; ctx.globalAlpha = (1 - t) * 0.85; ctx.lineWidth = 5 * (1 - t) + 1.5;
+          ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r + (rg.maxR - rg.r) * (1 - Math.pow(1 - t, 3)), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        }
+        for (const b of balls) {
+          const sp = spriteCache[b.tier];
+          ctx.save(); ctx.translate(b.x, b.y);
+          if (b.inDanger) {
+            ctx.strokeStyle = `rgba(255,42,85,${0.45 + (0.5 + 0.5 * Math.sin(nowSec * 18)) * 0.55})`;
+            ctx.lineWidth = 4.5; ctx.beginPath(); ctx.arc(0, 0, b.r + 4, 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.fillStyle = 'rgba(30,27,75,0.18)'; ctx.beginPath(); ctx.arc(0, 4, b.r * 0.96, 0, Math.PI * 2); ctx.fill();
+          const br = Math.sin(b.breathePhase) * 0.015;
+          ctx.scale(1 + b.squash + br, Math.max(0.65, 1 - b.squash * 0.85 - br));
+          ctx.save(); ctx.rotate(b.angle); ctx.drawImage(sp.canvas, -sp.size / 2, -sp.size / 2, sp.size, sp.size); ctx.restore();
+          ctx.rotate(b.faceTilt);
+          drawPersonalityFace(ctx, b.tier, b.r, { mood: b.mood, lookX: b.lookX, lookY: b.lookY, blinking: b.blinkDur > 0, sweat: b.sweat, nowSec });
+          ctx.restore();
+        }
+        for (const p of confetti) {
+          const t = p.life / p.maxLife, s = p.size * (1 - t * 0.45);
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = 1 - t;
+          ctx.fillStyle = p.color; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
+          if (p.shape === 'star') { drawStar(ctx, 0, 0, 5, s * 1.15, s * 0.5); ctx.fill(); ctx.stroke(); }
+          else if (p.shape === 'rect') { ctx.fillRect(-s, -s * 0.6, s * 2, s * 1.2); ctx.strokeRect(-s, -s * 0.6, s * 2, s * 1.2); }
+          else { ctx.beginPath(); ctx.arc(0, 0, s * 0.75, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+          ctx.restore();
+        }
+        for (const pop of popups) {
+          const t = pop.life / pop.maxLife;
+          ctx.save(); ctx.globalAlpha = t < 0.7 ? 1 : 1 - (t - 0.7) / 0.3;
+          ctx.font = `900 ${pop.size}px "Arial Rounded MT Bold","Trebuchet MS",sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+          ctx.strokeText(pop.text, pop.x, pop.y); ctx.fillStyle = pop.color; ctx.fillText(pop.text, pop.x, pop.y); ctx.restore();
+        }
+        // Stage-themed bumper walls & neon accents
+        ctx.fillStyle = st.wall; ctx.fillRect(0, 0, WALL, WORLD_H); ctx.fillRect(WORLD_W - WALL, 0, WALL, WORLD_H); ctx.fillRect(0, FLOOR, WORLD_W, WORLD_H - FLOOR);
+        ctx.fillStyle = st.wallTrim; ctx.fillRect(WALL - 4, 0, 4, FLOOR); ctx.fillRect(WORLD_W - WALL, 0, 4, FLOOR); ctx.fillRect(WALL, FLOOR, WORLD_W - WALL * 2, 4);
+        if (st.id === 'bowling' || st.id === 'goldcup') {
+          for (let y = 32; y < FLOOR; y += 54) {
+            const on = (Math.floor(nowSec * 4 + y) % 2 === 0) || crowdExcite > 0.2;
+            ctx.fillStyle = on ? '#fef08a' : (st.id === 'bowling' ? '#ff9fd1' : '#f59e0b');
+            ctx.beginPath(); ctx.arc(WALL / 2, y, 3, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(WORLD_W - WALL / 2, y, 3, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        ctx.strokeStyle = INK; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(WALL, 0); ctx.lineTo(WALL, FLOOR); ctx.lineTo(WORLD_W - WALL, FLOOR); ctx.lineTo(WORLD_W - WALL, 0); ctx.stroke();
+        ctx.restore();
+      }
+
+      // -------------------------------------------------------------
+      // UI / Overlays / Sliders / Inputs
+      // -------------------------------------------------------------
+      function syncOverlays() {
+        startOverlay.classList.toggle('hidden', screen !== 'start' || modalStack !== null);
+        menuOverlay.classList.toggle('hidden', screen !== 'paused' || modalStack !== null);
+        gameOverOverlay.classList.toggle('hidden', screen !== 'gameover' || modalStack !== null);
+        stagesOverlay.classList.toggle('hidden', modalStack !== 'stages');
+        settingsOverlay.classList.toggle('hidden', modalStack !== 'settings');
+        squadOverlay.classList.toggle('hidden', modalStack !== 'squad');
+      }
+      function openModal(name) {
+        unlockAudio(); playUiClick(600);
+        if (screen === 'playing') screen = 'paused';
+        modalStack = name; syncOverlays(); updateAudioStatusUI();
+      }
+      function closeModals() {
+        playUiClick(480); modalStack = null;
+        if (screen === 'paused') screen = 'playing';
+        syncOverlays();
+      }
+      function syncSliderVisual(slider, labelEl) {
+        const min = Number(slider.min || 0), max = Number(slider.max || 100), val = Number(slider.value);
+        slider.style.setProperty('--slider-progress', (((val - min) / (max - min)) * 100) + '%');
+        if (labelEl) labelEl.textContent = `${val}%`;
+        slider.setAttribute('aria-valuetext', `${val}%`);
+      }
+      function syncSettingsUI() {
+        const allMuted = !save.sfxOn && !save.musicOn;
+        soundOnIcon.classList.toggle('hidden', allMuted);
+        soundOffIcon.classList.toggle('hidden', !allMuted);
+        sfxToggle.setAttribute('aria-checked', String(save.sfxOn));
+        musicToggle.setAttribute('aria-checked', String(save.musicOn));
+        shakeToggle.setAttribute('aria-checked', String(save.shake));
+        guideToggle.setAttribute('aria-checked', String(save.guide));
+        sfxVolSlider.value = String(save.sfxVol); musicVolSlider.value = String(save.musicVol);
+        syncSliderVisual(sfxVolSlider, sfxVolLabel); syncSliderVisual(musicVolSlider, musicVolLabel);
+        Array.from(physicsModeRow.children).forEach((btn) => btn.style.background = btn.dataset.mode === save.mode ? '#38e2a3' : '#fffaf0');
+        modeBadge.classList.toggle('hidden', save.mode === 'classic');
+        if (save.mode !== 'classic') modeBadge.textContent = PHYSICS_MODES[save.mode].label;
+        updateAudioStatusUI();
+      }
+
+      function pointerToWorldX(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        return rect.width ? ((clientX - rect.left) / rect.width) * WORLD_W : WORLD_W / 2;
+      }
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (screen !== 'playing' || modalStack || (e.pointerType === 'touch' && !isDraggingTouch)) return;
+        aimX = clampAim(pointerToWorldX(e.clientX), currentTier);
+      });
+      canvas.addEventListener('pointerdown', (e) => {
+        unlockAudio();
+        if (screen !== 'playing' || modalStack) return;
+        e.preventDefault(); aimX = clampAim(pointerToWorldX(e.clientX), currentTier);
+        if (e.pointerType === 'touch') isDraggingTouch = true; else dropCurrentBall();
+      });
+      canvas.addEventListener('pointerup', (e) => {
+        if (screen !== 'playing' || modalStack) return;
+        if (e.pointerType === 'touch' && isDraggingTouch) { isDraggingTouch = false; aimX = clampAim(pointerToWorldX(e.clientX), currentTier); dropCurrentBall(); }
+      });
+      canvas.addEventListener('pointercancel', () => { isDraggingTouch = false; });
+      canvas.addEventListener('touchmove', (e) => {
+        if (screen !== 'playing' || modalStack || !e.touches || !e.touches[0]) return;
+        e.preventDefault(); aimX = clampAim(pointerToWorldX(e.touches[0].clientX), currentTier);
+      }, { passive: false });
+      // Extra iOS gesture unlock on touchend anywhere on document!
+      document.addEventListener('touchend', () => { if (!audioUnlocked) unlockAudio(); }, { passive: true });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Escape') {
+          if (modalStack) closeModals();
+          else if (screen === 'playing') { screen = 'paused'; syncOverlays(); }
+          else if (screen === 'paused') { screen = 'playing'; syncOverlays(); }
+          return;
+        }
+        if (screen !== 'playing' || modalStack) return;
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') heldKey = -1;
+        else if (e.code === 'ArrowRight' || e.code === 'KeyD') heldKey = 1;
+        else if (e.code === 'Space' || e.code === 'ArrowDown' || e.code === 'Enter') { e.preventDefault(); dropCurrentBall(); }
+      });
+      window.addEventListener('keyup', (e) => {
+        if ((e.code === 'ArrowLeft' || e.code === 'KeyA') && heldKey === -1) heldKey = 0;
+        if ((e.code === 'ArrowRight' || e.code === 'KeyD') && heldKey === 1) heldKey = 0;
+      });
+
+      // Buttons
+      document.getElementById('menuBtn').addEventListener('click', () => {
+        unlockAudio(); playUiClick(580);
+        if (screen === 'start') { openModal('settings'); return; }
+        if (modalStack) { closeModals(); return; }
+        screen = (screen === 'paused') ? 'playing' : 'paused'; syncOverlays();
+      });
+      document.getElementById('quickStageBtn').addEventListener('click', () => openModal('stages'));
+      document.getElementById('settingsBtn').addEventListener('click', () => openModal('settings'));
+      document.getElementById('muteBtn').addEventListener('click', () => {
+        unlockAudio();
+        const enable = (!save.sfxOn && !save.musicOn);
+        save.sfxOn = enable; save.musicOn = enable; persistSave(); syncSettingsUI();
+        if (enable) { playUiClick(660); startMusic(); } else stopMusic();
+      });
+
+      document.getElementById('playBtn').addEventListener('click', startNewGame);
+      document.getElementById('startAllStagesBtn').addEventListener('click', () => { modalStack = 'stages'; syncOverlays(); playUiClick(600); });
+      document.getElementById('startSquadBtn').addEventListener('click', () => { modalStack = 'squad'; syncOverlays(); playUiClick(600); });
+      document.getElementById('startSettingsBtn').addEventListener('click', () => { unlockAudio(); modalStack = 'settings'; syncOverlays(); updateAudioStatusUI(); playUiClick(600); });
+
+      document.getElementById('closeMenuBtn').addEventListener('click', () => { screen = 'playing'; syncOverlays(); playUiClick(480); });
+      document.getElementById('resumeBtn').addEventListener('click', () => { screen = 'playing'; syncOverlays(); playUiClick(580); });
+      document.getElementById('menuRestartBtn').addEventListener('click', startNewGame);
+      document.getElementById('menuStagesBtn').addEventListener('click', () => { modalStack = 'stages'; syncOverlays(); playUiClick(580); });
+      document.getElementById('menuSquadBtn').addEventListener('click', () => { modalStack = 'squad'; syncOverlays(); playUiClick(580); });
+      document.getElementById('menuSettingsBtn').addEventListener('click', () => { unlockAudio(); modalStack = 'settings'; syncOverlays(); updateAudioStatusUI(); playUiClick(580); });
+      document.getElementById('menuTitleBtn').addEventListener('click', () => { playUiClick(460); screen = 'start'; modalStack = null; populateTitleDemoBalls(); syncOverlays(); });
+
+      document.getElementById('closeStagesBtn').addEventListener('click', closeModals);
+      document.getElementById('closeSettingsBtn').addEventListener('click', closeModals);
+      document.getElementById('closeSquadBtn').addEventListener('click', closeModals);
+
+      document.getElementById('playAgainBtn').addEventListener('click', startNewGame);
+      document.getElementById('overStagesBtn').addEventListener('click', () => { modalStack = 'stages'; syncOverlays(); playUiClick(580); });
+      document.getElementById('overTitleBtn').addEventListener('click', () => { playUiClick(460); screen = 'start'; modalStack = null; populateTitleDemoBalls(); syncOverlays(); });
+
+      sfxToggle.addEventListener('click', () => { save.sfxOn = !save.sfxOn; persistSave(); syncSettingsUI(); if (save.sfxOn) { unlockAudio(); playUiClick(660); } });
+      musicToggle.addEventListener('click', () => { save.musicOn = !save.musicOn; persistSave(); syncSettingsUI(); if (save.musicOn) { unlockAudio(); startMusic(); } else stopMusic(); });
+      shakeToggle.addEventListener('click', () => { save.shake = !save.shake; persistSave(); syncSettingsUI(); playUiClick(560); });
+      guideToggle.addEventListener('click', () => { save.guide = !save.guide; persistSave(); syncSettingsUI(); playUiClick(560); });
+      sfxVolSlider.addEventListener('input', () => { save.sfxVol = Number(sfxVolSlider.value); syncSliderVisual(sfxVolSlider, sfxVolLabel); persistSave(); });
+      musicVolSlider.addEventListener('input', () => { save.musicVol = Number(musicVolSlider.value); syncSliderVisual(musicVolSlider, musicVolLabel); syncMusicVolume(); persistSave(); });
+
+      document.getElementById('testSoundBtn').addEventListener('click', () => {
+        unlockAudio();
+        if (!save.sfxOn) { save.sfxOn = true; syncSettingsUI(); persistSave(); }
+        playMergeSfx(5, 2);
+        // Also fire a crisp HTML5 WAV chime so even silent-switched iPhones test both channels!
+        playHtmlWav(getWavSfx('merge', 660, 0.22), 0.55 * (save.sfxVol / 100));
+        setTimeout(updateAudioStatusUI, 120);
+      });
+      document.getElementById('testMusicBtn').addEventListener('click', () => {
+        unlockAudio();
+        save.musicOn = true; syncSettingsUI(); persistSave(); startMusic();
+      });
+
+      Array.from(physicsModeRow.children).forEach((btn) => {
+        btn.addEventListener('click', () => { save.mode = btn.dataset.mode; persistSave(); syncSettingsUI(); playUiClick(620); });
+      });
+
+      let confirmReset = false;
+      resetBestBtn.addEventListener('click', () => {
+        if (!confirmReset) {
+          confirmReset = true; resetBestBtn.textContent = 'Tap again'; resetBestBtn.style.background = '#ff6b4a';
+          setTimeout(() => { confirmReset = false; resetBestBtn.textContent = 'Reset Best'; resetBestBtn.style.background = '#ffb3d1'; }, 2600);
+          return;
+        }
+        confirmReset = false; save.best = 0; persistSave(); updateScoreUI();
+        resetBestBtn.textContent = 'Reset!'; resetBestBtn.style.background = '#38e2a3';
+        setTimeout(() => { resetBestBtn.textContent = 'Reset Best'; resetBestBtn.style.background = '#ffb3d1'; }, 1200);
+      });
+
+      let lastTime = performance.now();
+      function loop(now) {
+        const frameDt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+        lastTime = now;
+        if ((screen === 'start' || screen === 'playing') && !modalStack) {
+          accumulator += frameDt; let steps = 0;
+          while (accumulator >= FIXED_DT && steps < 4) { stepFixed(FIXED_DT); accumulator -= FIXED_DT; steps++; }
+        }
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      buildStagePickers();
+      buildSquadLists();
+      applyStagePalette();
+      syncSettingsUI();
+      updateScoreUI();
+      updateNextUI();
+      populateTitleDemoBalls();
+      syncOverlays();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
