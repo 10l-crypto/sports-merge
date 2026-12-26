@@ -3,10 +3,183 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#3ec5ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sports Merge!" />
+  <meta name="description" content="Playful cartoon Suika-style merge game with 11 sports balls, 11 themed stages, distinct personalities, and dual Web Audio + WAV sound." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23ff783b' stroke='%231e1b4b' stroke-width='5'/%3E%3Ccircle cx='23' cy='28' r='4.5' fill='%231e1b4b'/%3E%3Ccircle cx='41' cy='28' r='4.5' fill='%231e1b4b'/%3E%3Cpath d='M22 40 Q32 49 42 40' fill='none' stroke='%231e1b4b' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <title>Sports Merge!</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    /* Minimal Preflight + Inlined Utility CSS (100% standalone, zero external dependencies) */
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    h1, h2, p { margin: 0; font-size: inherit; font-weight: inherit; }
+    button, input { font-family: inherit; font-size: 100%; color: inherit; margin: 0; padding: 0; background: transparent; border: 0; }
+    button { cursor: pointer; }
+    svg, canvas { display: block; vertical-align: middle; }
+
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .pointer-events-none { pointer-events: none; }
+    .absolute { position: absolute; }
+    .inset-0 { inset: 0; }
+    .top-0 { top: 0; }
+    .top-2 { top: 0.5rem; }
+    .left-0 { left: 0; }
+    .left-1\/2 { left: 50%; }
+    .right-0 { right: 0; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .inline-block { display: inline-block; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+
+    .min-w-0 { min-width: 0; }
+    .min-h-0 { min-height: 0; }
+    .min-w-\[44px\] { min-width: 44px; }
+    .min-w-\[58px\] { min-width: 58px; }
+    .max-w-\[290px\] { max-width: 290px; }
+    .max-w-\[295px\] { max-width: 295px; }
+    .max-w-\[340px\] { max-width: 340px; }
+    .max-w-\[356px\] { max-width: 356px; }
+    .max-w-\[446px\] { max-width: 446px; }
+    .max-h-\[94\%\] { max-height: 94%; }
+    .max-h-\[540px\] { max-height: 540px; }
+
+    .w-6 { width: 1.5rem; }
+    .w-7 { width: 1.75rem; }
+    .w-8 { width: 2rem; }
+    .w-9 { width: 2.25rem; }
+    .w-11 { width: 2.75rem; }
+    .w-fit { width: fit-content; }
+    .w-full { width: 100%; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-6 { height: 1.5rem; }
+    .h-7 { height: 1.75rem; }
+    .h-8 { height: 2rem; }
+    .h-9 { height: 2.25rem; }
+    .h-11 { height: 2.75rem; }
+    .h-full { height: 100%; }
+
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-1\.5 { padding-top: 0.375rem; }
+    .pb-0\.5 { padding-bottom: 0.125rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pr-0\.5 { padding-right: 0.125rem; }
+
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-3\.5 { margin-top: 0.875rem; margin-bottom: 0.875rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mb-0\.5 { margin-bottom: 0.125rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-2\.5 { margin-bottom: 0.625rem; }
+    .mb-3\.5 { margin-bottom: 0.875rem; }
+
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .text-\[9px\] { font-size: 9px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-\[13px\] { font-size: 13px; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-\[0\.93\] { line-height: 0.93; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .uppercase { text-transform: uppercase; }
+    .underline { text-decoration: underline; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .opacity-0 { opacity: 0; }
+    .transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .duration-150 { transition-duration: 150ms; }
+    .duration-200 { transition-duration: 200ms; }
+
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:min-w-\[74px\] { min-width: 74px; }
+      .sm\:gap-1\.5 { gap: 0.375rem; }
+      .sm\:gap-2 { gap: 0.5rem; }
+      .sm\:gap-3 { gap: 0.75rem; }
+      .sm\:p-2 { padding: 0.5rem; }
+      .sm\:p-2\.5 { padding: 0.625rem; }
+      .sm\:px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+      .sm\:py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+      .sm\:py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+      .sm\:pt-3 { padding-top: 0.75rem; }
+      .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-5xl { font-size: 3rem; line-height: 1; }
+    }
+
+    @media (min-width: 1024px) {
+      .lg\:flex { display: flex; }
+      .lg\:hidden { display: none; }
+      .lg\:grid-cols-\[minmax\(0\,446px\)_minmax\(0\,1fr\)\] { grid-template-columns: minmax(0, 446px) minmax(0, 1fr); }
+    }
 
     :root {
       --ink: #1e1b4b;
@@ -186,11 +359,54 @@
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding: 3px 2px 6px;
+      padding: 4px 10px 7px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+    }
+    .stage-strip::-webkit-scrollbar { display: none; }
+
+    .combo-meter {
+      display: block;
+      height: 3px;
+      width: 100%;
+      margin-top: 1px;
+      border-radius: 999px;
+      background: rgba(30, 27, 75, 0.35);
+      overflow: hidden;
+    }
+    .combo-meter-fill {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: #ffe76e;
+      border-radius: 999px;
+      transform-origin: left center;
+    }
+
+    .evo-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 4px 6px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
-    .stage-strip::-webkit-scrollbar { display: none; }
+    .evo-strip::-webkit-scrollbar { display: none; }
+    .evo-node {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3px 4px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: var(--paper-2);
+      min-width: 40px;
+      transition: opacity 0.2s ease, filter 0.2s ease;
+    }
 
     .stage-chip {
       flex: 0 0 44px;
@@ -238,7 +454,7 @@
     .game-shell {
       max-width: 870px;
       margin: 0 auto;
-      padding: 8px 10px 14px;
+      padding: 8px 8px 14px;
     }
     @media (min-width: 640px) {
       .game-shell { padding: 14px 16px 20px; }
@@ -248,48 +464,48 @@
 <body class="antialiased">
   <div class="game-shell flex flex-col gap-2.5 sm:gap-3">
     <!-- Compact HUD Header -->
-    <header class="comic-card px-2.5 py-2 sm:px-3.5 sm:py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+    <header class="comic-card px-2 py-1.5 sm:px-3.5 sm:py-2.5 flex items-center justify-between gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-1 sm:gap-2 min-w-0">
         <button id="menuBtn" type="button" title="Menu / Pause" aria-label="Open menu"
-          class="comic-btn w-9 h-9 flex items-center justify-center shrink-0" style="background:#ffd83d; color:#1e1b4b;">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+          class="comic-btn w-11 h-11 flex items-center justify-center shrink-0" style="background:#ffd83d; color:#1e1b4b;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
             <line x1="4" y1="6" x2="20" y2="6"/>
             <line x1="4" y1="12" x2="20" y2="12"/>
             <line x1="4" y1="18" x2="20" y2="18"/>
           </svg>
         </button>
-        <div class="comic-pill px-2.5 py-0.5 text-center min-w-[62px] sm:min-w-[74px]" style="background:#ffe76e;">
-          <div class="text-xs font-extrabold uppercase leading-none" style="color:#5c4400;">Score</div>
-          <div id="scoreEl" class="text-sm sm:text-base font-black tabular-nums leading-tight" style="color:#1e1b4b;">0</div>
+        <div id="scorePill" class="comic-pill px-2 py-0.5 text-center min-w-[58px] sm:min-w-[74px]" style="background:#ffe76e;">
+          <div class="text-[10px] sm:text-xs font-extrabold uppercase leading-none" style="color:#5c4400;">Score</div>
+          <div id="scoreEl" class="text-[13px] sm:text-base font-black tabular-nums leading-tight" style="color:#1e1b4b;">0</div>
         </div>
-        <div class="comic-pill px-2.5 py-0.5 text-center min-w-[62px] sm:min-w-[74px]" style="background:#9df5d0;">
-          <div class="text-xs font-extrabold uppercase leading-none" style="color:#0a5239;">Best</div>
-          <div id="bestEl" class="text-sm sm:text-base font-black tabular-nums leading-tight" style="color:#1e1b4b;">0</div>
+        <div class="comic-pill px-2 py-0.5 text-center min-w-[58px] sm:min-w-[74px]" style="background:#9df5d0;">
+          <div class="text-[10px] sm:text-xs font-extrabold uppercase leading-none" style="color:#0a5239;">Best</div>
+          <div id="bestEl" class="text-[13px] sm:text-base font-black tabular-nums leading-tight" style="color:#1e1b4b;">0</div>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
         <button id="quickStageBtn" type="button" title="Choose sport stage" aria-label="Choose sport stage"
-          class="comic-btn h-9 px-2.5 flex items-center gap-1.5 text-xs font-black" style="background:#a5d8ff; color:#1e1b4b;">
+          class="comic-btn h-11 min-w-[44px] px-2.5 flex items-center justify-center gap-1.5 text-xs font-black" style="background:#a5d8ff; color:#1e1b4b;">
           <span id="stageEmojiEl" aria-hidden="true">⚽</span>
           <span id="stageShortEl" class="hidden sm:inline">Pitch</span>
         </button>
         <button id="muteBtn" type="button" title="Toggle audio" aria-label="Toggle audio"
-          class="comic-btn w-9 h-9 flex items-center justify-center" style="background:#c4b5fd; color:#1e1b4b;">
-          <svg id="soundOnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          class="comic-btn w-11 h-11 flex items-center justify-center" style="background:#c4b5fd; color:#1e1b4b;">
+          <svg id="soundOnIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
           </svg>
-          <svg id="soundOffIcon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="soundOffIcon" class="hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
             <line x1="23" y1="9" x2="17" y2="15"/>
             <line x1="17" y1="9" x2="23" y2="15"/>
           </svg>
         </button>
         <button id="settingsBtn" type="button" title="Settings" aria-label="Settings"
-          class="comic-btn w-9 h-9 flex items-center justify-center" style="background:#ffb3d1; color:#1e1b4b;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          class="comic-btn w-11 h-11 flex items-center justify-center" style="background:#ffb3d1; color:#1e1b4b;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
           </svg>
@@ -300,7 +516,7 @@
     <!-- Main Layout -->
     <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,446px)_minmax(0,1fr)] gap-3 items-start">
       <section class="comic-card w-full max-w-[446px] mx-auto p-2 sm:p-2.5">
-        <div class="flex items-center justify-between gap-2 px-1 pb-2">
+        <div id="playHudBar" class="flex items-center justify-between gap-2 px-1 pb-2">
           <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full"
             style="background:var(--paper-2); border:2px solid var(--ink);">
             <span class="text-xs font-extrabold uppercase tracking-wide" style="color:var(--muted-ink);">Next</span>
@@ -311,47 +527,60 @@
           <div class="flex items-center gap-1.5">
             <span id="modeBadge" class="hidden px-2 py-0.5 rounded-full text-xs font-black uppercase"
               style="background:#ffd83d; color:#1e1b4b; border:2px solid #1e1b4b;">Bouncy</span>
-            <div id="comboBadge" class="opacity-0 transition-opacity duration-150 px-2.5 py-0.5 rounded-full text-xs font-black tabular-nums"
+            <div id="comboBadge" class="opacity-0 transition-opacity duration-150 px-2.5 py-0.5 rounded-xl text-xs font-black tabular-nums min-w-[44px] text-center"
               style="background:#ff5ca8; color:#fff; border:2px solid #1e1b4b; box-shadow:0 2px 0 #1e1b4b;">
-              ×2!
+              <span id="comboText">×2!</span>
+              <span class="combo-meter"><span id="comboMeterFill" class="combo-meter-fill"></span></span>
             </div>
           </div>
         </div>
 
         <div class="tank-frame">
           <canvas id="gameCanvas"></canvas>
-          <div id="dangerBar" class="hidden pointer-events-none absolute top-0 left-0 right-0 h-2 danger-pulse" style="background:#ff3b5c;"></div>
+          <div id="dangerBar" class="hidden pointer-events-none absolute top-0 left-0 right-0 z-10">
+            <div class="w-full h-2.5" style="background:rgba(30,27,75,0.52); border-bottom:2px solid #1e1b4b;">
+              <div id="dangerBarFill" class="h-full danger-pulse" style="width:0%; background:linear-gradient(90deg,#fb923c,#ff2a55); transition:width 60ms linear;"></div>
+            </div>
+            <div id="dangerCountdown" class="hidden mx-auto mt-1.5 w-fit px-2.5 py-0.5 rounded-full text-xs font-black tabular-nums"
+              style="background:#ff2a55; color:#fff; border:2px solid #1e1b4b; box-shadow:0 2px 0 #1e1b4b;">
+              FOUL! 2.0s
+            </div>
+          </div>
+          <div id="cancelDropHint" class="hidden pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 z-10 px-2.5 py-0.5 rounded-full text-xs font-black"
+            style="background:#1e1b4b; color:#fff8eb; border:2px solid #ffd83d; box-shadow:0 2px 0 rgba(30,27,75,0.6);">
+            Release to cancel
+          </div>
 
           <!-- 1. START SCREEN -->
-          <div id="startOverlay" class="absolute inset-0 flex flex-col items-center justify-between p-3.5 text-center"
-            style="background: linear-gradient(180deg, rgba(30,27,75,0.12) 0%, rgba(30,27,75,0.40) 100%);">
-            <div class="pt-3 sm:pt-5 animate-float">
-              <div class="inline-block px-3 py-0.5 rounded-full text-xs font-black uppercase tracking-wider mb-1.5"
+          <div id="startOverlay" class="absolute inset-0 flex flex-col items-center justify-between p-3 text-center"
+            style="background: linear-gradient(180deg, rgba(30,27,75,0.06) 0%, rgba(30,27,75,0.0) 44%, rgba(30,27,75,0.34) 100%);">
+            <div class="pt-1.5 sm:pt-3 animate-float">
+              <div class="inline-block px-3 py-0.5 rounded-full text-xs font-black uppercase tracking-wider mb-1"
                 style="background:#ffd83d; color:#1e1b4b; border:2.5px solid #1e1b4b; box-shadow:0 2.5px 0 #1e1b4b;">
                 11 Sport Worlds!
               </div>
-              <h1 class="title-sticker text-4xl sm:text-5xl font-black leading-[0.95]">
+              <h1 class="title-sticker text-4xl sm:text-5xl font-black leading-[0.93]">
                 SPORTS<br/>MERGE!
               </h1>
             </div>
 
-            <div class="w-full max-w-[340px] flex flex-col gap-2 pb-0.5">
-              <div class="comic-card p-2" style="background:rgba(255,250,240,0.95);">
-                <div class="flex items-center justify-between px-1 mb-1">
+            <div class="w-full max-w-[340px] flex flex-col gap-1.5 pb-0.5">
+              <div class="comic-card p-1.5 sm:p-2" style="background:rgba(255,250,240,0.94);">
+                <div class="flex items-center justify-between px-1 mb-0.5">
                   <span class="text-xs font-extrabold uppercase tracking-wide" style="color:var(--muted-ink);">Stage (swipe →)</span>
                   <button id="startAllStagesBtn" type="button" class="text-xs font-black underline" style="color:#3b48f5;">View all 11</button>
                 </div>
                 <div id="startStageRow" class="stage-strip"></div>
-                <div id="startStageLabel" class="text-xs font-black mt-0.5">⚽ Soccer Pitch</div>
+                <div id="startStageLabel" class="text-xs font-black">⚽ Soccer Pitch</div>
               </div>
 
               <button id="playBtn" type="button"
-                class="comic-btn-lg w-full py-3 px-6 text-xl font-black tracking-wide"
+                class="comic-btn-lg w-full py-2.5 sm:py-3 px-6 text-xl font-black tracking-wide"
                 style="background:#38e2a3; color:#1e1b4b;">
                 ▶ PLAY!
               </button>
 
-              <div class="grid grid-cols-2 gap-2">
+              <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
                 <button id="startSquadBtn" type="button"
                   class="comic-btn py-2 px-3 text-xs font-black flex items-center justify-center gap-1"
                   style="background:#ffe76e; color:#1e1b4b;">
@@ -367,13 +596,13 @@
           </div>
 
           <!-- 2. PAUSE MENU -->
-          <div id="menuOverlay" class="hidden absolute inset-0 flex items-center justify-center p-4"
+          <div id="menuOverlay" class="hidden absolute inset-0 flex items-center justify-center p-4 z-20"
             style="background:rgba(30,27,75,0.52); backdrop-filter:blur(4px);">
-            <div class="animate-pop comic-card w-full max-w-[290px] p-4 text-center flex flex-col gap-2">
+            <div class="animate-pop comic-card w-full max-w-[290px] p-4 text-center flex flex-col gap-2" style="background:var(--paper);">
               <div class="flex items-center justify-between mb-1">
                 <h2 class="text-xl font-black">Paused</h2>
                 <button id="closeMenuBtn" type="button" aria-label="Resume game"
-                  class="comic-btn w-8 h-8 flex items-center justify-center text-sm font-black"
+                  class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black"
                   style="background:#ffb3d1; color:#1e1b4b;">✕</button>
               </div>
               <button id="resumeBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black" style="background:#38e2a3;">▶ Resume</button>
@@ -386,118 +615,122 @@
           </div>
 
           <!-- 3. 11 SPORT STAGES OVERLAY -->
-          <div id="stagesOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2.5"
-            style="background:rgba(30,27,75,0.55); backdrop-filter:blur(4px);">
-            <div class="animate-pop comic-card w-full max-w-[356px] max-h-[94%] flex flex-col p-3.5 gap-2">
-              <div class="flex items-center justify-between shrink-0">
+          <div id="stagesOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2.5 z-20"
+            style="background:rgba(30,27,75,0.58); backdrop-filter:blur(4px);">
+            <div class="animate-pop comic-card w-full max-w-[356px] max-h-[94%] overflow-hidden flex flex-col p-3 gap-2" style="background:var(--paper);">
+              <div class="flex items-center justify-between shrink-0 pb-1" style="border-bottom:2px dashed rgba(30,27,75,0.16);">
                 <div>
                   <h2 class="text-lg font-black leading-none">11 Sport Stages</h2>
                   <div class="text-xs font-bold mt-0.5" style="color:var(--muted-ink);">One custom arena &amp; song for every ball</div>
                 </div>
                 <button id="closeStagesBtn" type="button" aria-label="Close stages"
-                  class="comic-btn w-8 h-8 flex items-center justify-center text-sm font-black shrink-0"
+                  class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black shrink-0"
                   style="background:#ffb3d1; color:#1e1b4b;">✕</button>
               </div>
-              <div id="stagesList" class="grid grid-cols-1 gap-1.5 overflow-y-auto pr-0.5"></div>
+              <div id="stagesList" class="grid grid-cols-1 gap-1.5 overflow-y-auto flex-1 min-h-0 pr-0.5"></div>
             </div>
           </div>
 
           <!-- 4. SETTINGS & AUDIO DIAGNOSTICS OVERLAY -->
-          <div id="settingsOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2.5"
-            style="background:rgba(30,27,75,0.55); backdrop-filter:blur(4px);">
-            <div class="animate-pop comic-card w-full max-w-[340px] max-h-[94%] overflow-y-auto p-3.5 flex flex-col gap-2.5">
-              <div class="flex items-center justify-between">
-                <h2 class="text-lg font-black">Settings &amp; Audio</h2>
+          <div id="settingsOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2.5 z-20"
+            style="background:rgba(30,27,75,0.58); backdrop-filter:blur(4px);">
+            <div class="animate-pop comic-card w-full max-w-[356px] max-h-[94%] overflow-hidden flex flex-col p-3 gap-2" style="background:var(--paper);">
+              <div class="flex items-center justify-between shrink-0 pb-1" style="border-bottom:2px dashed rgba(30,27,75,0.16);">
+                <h2 class="text-lg font-black leading-none">Settings &amp; Audio</h2>
                 <button id="closeSettingsBtn" type="button" aria-label="Close settings"
-                  class="comic-btn w-8 h-8 flex items-center justify-center text-sm font-black"
+                  class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black shrink-0"
                   style="background:#ffb3d1; color:#1e1b4b;">✕</button>
               </div>
 
-              <!-- Live Audio Status Banner -->
-              <div class="p-2 rounded-xl flex items-center justify-between gap-2 text-xs font-bold"
-                style="background:#eef6ff; border:2px solid var(--ink);">
-                <span id="audioStatusEl">Audio: tap Test below</span>
-                <span id="audioModeEl" class="px-2 py-0.5 rounded-full font-black" style="background:#ffe76e; border:1.5px solid #1e1b4b;">Dual</span>
-              </div>
+              <div class="overflow-y-auto flex-1 min-h-0 pr-0.5 pb-1 flex flex-col gap-2">
+                <!-- Live Audio Status Banner -->
+                <div class="px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 text-xs font-bold"
+                  style="background:#eef6ff; border:2px solid var(--ink);">
+                  <span id="audioStatusEl" class="truncate">Audio: tap Test below</span>
+                  <span id="audioModeEl" class="px-2 py-0.5 rounded-full font-black shrink-0" style="background:#ffe76e; border:1.5px solid #1e1b4b;">Dual</span>
+                </div>
 
-              <!-- SFX Controls -->
-              <div class="p-2.5 rounded-xl flex flex-col gap-1.5" style="background:var(--paper-2); border:2px solid var(--ink);">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-black">Sound Effects</span>
-                  <button id="sfxToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle sound effects" class="toggle-btn"><span class="knob"></span></button>
+                <!-- SFX Controls -->
+                <div class="p-2 rounded-xl flex flex-col gap-1" style="background:var(--paper-2); border:2px solid var(--ink);">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-black">Sound Effects</span>
+                    <div class="flex items-center gap-2">
+                      <button id="testSoundBtn" type="button" class="comic-btn py-0.5 px-2 text-xs font-black" style="background:#ffe76e;">🔊 Test</button>
+                      <button id="sfxToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle sound effects" class="toggle-btn"><span class="knob"></span></button>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input id="sfxVolSlider" type="range" min="0" max="100" value="90" aria-label="Sound effects volume" class="comic-slider flex-1" />
+                    <span id="sfxVolLabel" class="text-xs font-black tabular-nums w-9 text-right">90%</span>
+                  </div>
                 </div>
-                <div class="flex items-center gap-2">
-                  <input id="sfxVolSlider" type="range" min="0" max="100" value="90" aria-label="Sound effects volume" class="comic-slider flex-1" />
-                  <span id="sfxVolLabel" class="text-xs font-black tabular-nums w-9 text-right">90%</span>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <button id="testSoundBtn" type="button" class="comic-btn py-1 px-2.5 text-xs font-black" style="background:#ffe76e;">🔊 Test SFX</button>
-                  <button id="testMusicBtn" type="button" class="comic-btn py-1 px-2.5 text-xs font-black" style="background:#a5d8ff;">🎵 Play Song</button>
-                </div>
-              </div>
 
-              <!-- Music Controls -->
-              <div class="p-2.5 rounded-xl flex flex-col gap-1.5" style="background:var(--paper-2); border:2px solid var(--ink);">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-black">Stage Music</span>
-                  <button id="musicToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle stage music" class="toggle-btn"><span class="knob"></span></button>
+                <!-- Music Controls -->
+                <div class="p-2 rounded-xl flex flex-col gap-1" style="background:var(--paper-2); border:2px solid var(--ink);">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-black">Stage Music</span>
+                    <div class="flex items-center gap-2">
+                      <button id="testMusicBtn" type="button" class="comic-btn py-0.5 px-2 text-xs font-black" style="background:#a5d8ff;">🎵 Play</button>
+                      <button id="musicToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle stage music" class="toggle-btn"><span class="knob"></span></button>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input id="musicVolSlider" type="range" min="0" max="100" value="70" aria-label="Music volume" class="comic-slider flex-1" />
+                    <span id="musicVolLabel" class="text-xs font-black tabular-nums w-9 text-right">70%</span>
+                  </div>
                 </div>
-                <div class="flex items-center gap-2">
-                  <input id="musicVolSlider" type="range" min="0" max="100" value="70" aria-label="Music volume" class="comic-slider flex-1" />
-                  <span id="musicVolLabel" class="text-xs font-black tabular-nums w-9 text-right">70%</span>
-                </div>
-              </div>
 
-              <!-- Gameplay Feel -->
-              <div class="p-2.5 rounded-xl flex flex-col gap-2" style="background:var(--paper-2); border:2px solid var(--ink);">
-                <div class="text-xs font-black">Physics Feel</div>
-                <div class="grid grid-cols-3 gap-1.5" id="physicsModeRow">
-                  <button type="button" data-mode="classic" class="comic-btn py-1.5 text-xs font-black">Classic</button>
-                  <button type="button" data-mode="bouncy" class="comic-btn py-1.5 text-xs font-black">Bouncy</button>
-                  <button type="button" data-mode="floaty" class="comic-btn py-1.5 text-xs font-black">Floaty</button>
+                <!-- Gameplay Feel -->
+                <div class="p-2 rounded-xl flex flex-col gap-1.5" style="background:var(--paper-2); border:2px solid var(--ink);">
+                  <div class="text-xs font-black">Physics Feel</div>
+                  <div class="grid grid-cols-3 gap-1.5" id="physicsModeRow">
+                    <button type="button" data-mode="classic" class="comic-btn py-1.5 text-xs font-black">Classic</button>
+                    <button type="button" data-mode="bouncy" class="comic-btn py-1.5 text-xs font-black">Bouncy</button>
+                    <button type="button" data-mode="floaty" class="comic-btn py-1.5 text-xs font-black">Floaty</button>
+                  </div>
+                  <div class="flex items-center justify-between pt-0.5">
+                    <span class="text-xs font-black">Screen Shake</span>
+                    <button id="shakeToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle screen shake" class="toggle-btn"><span class="knob"></span></button>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-black">Aim Guide Line</span>
+                    <button id="guideToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle aim guide line" class="toggle-btn"><span class="knob"></span></button>
+                  </div>
                 </div>
-                <div class="flex items-center justify-between pt-0.5">
-                  <span class="text-xs font-black">Screen Shake</span>
-                  <button id="shakeToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle screen shake" class="toggle-btn"><span class="knob"></span></button>
-                </div>
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-black">Aim Guide Line</span>
-                  <button id="guideToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle aim guide line" class="toggle-btn"><span class="knob"></span></button>
-                </div>
-              </div>
 
-              <div class="text-xs font-bold leading-snug px-1" style="color:var(--muted-ink);">
-                iPhone tip: flip off the Silent switch &amp; turn up Media volume if audio stays quiet in the app preview.
-              </div>
+                <div id="iphoneTip" class="hidden text-xs font-bold leading-snug px-1" style="color:var(--muted-ink);">
+                  iPhone tip: flip off the Silent switch &amp; turn up Media volume if audio stays quiet in the app preview.
+                </div>
 
-              <div class="flex items-center justify-between pt-1" style="border-top:2px dashed rgba(30,27,75,0.2);">
-                <span class="text-xs font-bold" style="color:var(--muted-ink);">Saved best score</span>
-                <button id="resetBestBtn" type="button" class="comic-btn py-1 px-2.5 text-xs font-black" style="background:#ffb3d1;">Reset Best</button>
+                <div class="grid grid-cols-2 gap-1.5 pt-1" style="border-top:2px dashed rgba(30,27,75,0.2);">
+                  <button id="resetBestBtn" type="button" class="comic-btn py-1.5 px-2 text-xs font-black" style="background:#ffb3d1;">Reset Best</button>
+                  <button id="resetSquadBtn" type="button" class="comic-btn py-1.5 px-2 text-xs font-black" style="background:#ffd3b6;">Reset Squad</button>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- 5. BALL SQUAD MODAL (with personalities!) -->
-          <div id="squadOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2.5"
-            style="background:rgba(30,27,75,0.55); backdrop-filter:blur(4px);">
-            <div class="animate-pop comic-card w-full max-w-[356px] max-h-[94%] flex flex-col p-3.5 gap-2">
-              <div class="flex items-center justify-between shrink-0">
+          <div id="squadOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2.5 z-20"
+            style="background:rgba(30,27,75,0.58); backdrop-filter:blur(4px);">
+            <div class="animate-pop comic-card w-full max-w-[356px] max-h-[94%] overflow-hidden flex flex-col p-3 gap-2" style="background:var(--paper);">
+              <div class="flex items-center justify-between shrink-0 pb-1" style="border-bottom:2px dashed rgba(30,27,75,0.16);">
                 <div>
                   <h2 class="text-lg font-black leading-none">Ball Squad</h2>
                   <div id="squadModalCount" class="text-xs font-bold mt-0.5" style="color:var(--muted-ink);">1 / 11 discovered</div>
                 </div>
                 <button id="closeSquadBtn" type="button" aria-label="Close ball squad"
-                  class="comic-btn w-8 h-8 flex items-center justify-center text-sm font-black"
+                  class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black shrink-0"
                   style="background:#ffb3d1; color:#1e1b4b;">✕</button>
               </div>
-              <div id="squadModalGrid" class="grid grid-cols-1 gap-1.5 overflow-y-auto pr-0.5"></div>
+              <div id="squadModalGrid" class="grid grid-cols-1 gap-1.5 overflow-y-auto flex-1 min-h-0 pr-0.5"></div>
             </div>
           </div>
 
           <!-- 6. GAME OVER OVERLAY -->
-          <div id="gameOverOverlay" class="hidden absolute inset-0 flex items-center justify-center p-4"
+          <div id="gameOverOverlay" class="hidden absolute inset-0 flex items-center justify-center p-4 z-20"
             style="background:rgba(30,27,75,0.58); backdrop-filter:blur(4px);">
-            <div class="animate-pop comic-card w-full max-w-[295px] p-5 text-center">
+            <div class="animate-pop comic-card w-full max-w-[295px] p-5 text-center" style="background:var(--paper);">
               <div id="newBestBadge" class="hidden inline-block px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider mb-1"
                 style="background:#ffd83d; color:#1e1b4b; border:2px solid #1e1b4b;">★ New Best! ★</div>
               <div id="whistleBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider mb-1"
@@ -534,10 +767,20 @@
           </div>
         </div>
 
-        <p class="text-xs font-bold text-center mt-1.5 px-1" style="color:var(--muted-ink);">
-          Drag to aim · Release to drop
+        <p id="controlsHint" class="text-xs font-bold text-center mt-1.5 px-1" style="color:var(--muted-ink);">
+          Drag to aim · Release to drop · Drag up to cancel
         </p>
       </section>
+
+      <!-- Mobile Compact Evolution Chain Strip -->
+      <div class="lg:hidden comic-card w-full max-w-[446px] mx-auto px-2 py-1.5">
+        <div class="flex items-center justify-between px-1 mb-1">
+          <span class="text-[11px] font-black uppercase tracking-wide" style="color:var(--muted-ink);">Merge Chain</span>
+          <span id="mobileUnlockedCountEl" class="text-[11px] font-black px-2 py-0.5 rounded-full tabular-nums"
+            style="background:#ffe76e; color:#1e1b4b; border:1.5px solid #1e1b4b;">1 / 11</span>
+        </div>
+        <div id="mobileEvoStrip" class="evo-strip"></div>
+      </div>
 
       <!-- Desktop Side Panel -->
       <aside class="hidden lg:flex flex-col gap-3 min-w-0">
@@ -680,7 +923,7 @@
       // -------------------------------------------------------------
       const defaultSave = {
         best: 0,
-        bestTier: 4,
+        bestTier: 0,
         stageId: 'soccer',
         sfxOn: true,
         sfxVol: 90,
@@ -757,6 +1000,23 @@
       const guideToggle = document.getElementById('guideToggle');
       const physicsModeRow = document.getElementById('physicsModeRow');
       const resetBestBtn = document.getElementById('resetBestBtn');
+      const resetSquadBtn = document.getElementById('resetSquadBtn');
+      const menuBtn = document.getElementById('menuBtn');
+      const scorePill = document.getElementById('scorePill');
+      const playHudBar = document.getElementById('playHudBar');
+      const controlsHint = document.getElementById('controlsHint');
+      const comboText = document.getElementById('comboText');
+      const comboMeterFill = document.getElementById('comboMeterFill');
+      const dangerBarFill = document.getElementById('dangerBarFill');
+      const dangerCountdown = document.getElementById('dangerCountdown');
+      const cancelDropHint = document.getElementById('cancelDropHint');
+      const mobileEvoStrip = document.getElementById('mobileEvoStrip');
+      const mobileUnlockedCountEl = document.getElementById('mobileUnlockedCountEl');
+      const iphoneTip = document.getElementById('iphoneTip');
+      const menuRestartBtn = document.getElementById('menuRestartBtn');
+      const isIOSLike = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (iphoneTip && isIOSLike) iphoneTip.classList.remove('hidden');
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = WORLD_W * dpr;
@@ -1090,6 +1350,23 @@
         }
       }
 
+      let lastDangerTickAt = 0;
+      function playDangerTick(urgency = 0) {
+        const vol = sfxGainValue();
+        if (vol <= 0) return;
+        const nowMs = performance.now();
+        const gap = Math.max(180, 540 - urgency * 300);
+        if (nowMs - lastDangerTickAt < gap) return;
+        lastDangerTickAt = nowMs;
+        const freq = 520 + urgency * 380;
+        const ac = unlockAudio();
+        if (ac && ac.state === 'running') {
+          playTone(ac, 'square', freq, freq * 0.92, 0.045, 0.10 * vol);
+        } else {
+          playHtmlWav(getWavSfx('click', freq, 0.04), 0.18 * vol);
+        }
+      }
+
       function playMergeSfx(tier, comboCount) {
         const vol = sfxGainValue();
         if (vol <= 0) return;
@@ -1409,7 +1686,7 @@
         const eyeY = -r * 0.02;
         const eyeX = r * 0.255;
         // Ping pong has huge hyper eyes, Bowling has goofy asymmetric eyes!
-        const baseEyeR = tier === 0 ? Math.max(3.2, r * 0.17) : Math.max(2.6, r * 0.13);
+        const baseEyeR = tier === 0 ? Math.max(3.7, r * 0.21) : Math.max(2.6, r * 0.13);
 
         const needsBack = (tier === 6 || tier === 7 || tier === 8 || tier === 9);
         const faceInk = needsBack ? INK : inkCol;
@@ -1991,14 +2268,22 @@
       let balls = [], confetti = [], rings = [], popups = [];
       let nextId = 1, score = 0, aimX = WORLD_W / 2, currentTier = 0, nextTier = 1;
       let cooldown = 0, dangerTimer = 0, shakeTime = 0, shakeMag = 0;
-      let combo = 0, comboTimer = 0, highestThisRun = 0, heldKey = 0, accumulator = 0;
-      let isDraggingTouch = false, newBestThisRun = false;
+      let combo = 0, comboTimer = 0, highestThisRun = 0, accumulator = 0;
+      let leftHeld = false, rightHeld = false, dropBufferTimer = 0, dropsThisRun = 0;
+      let isDraggingTouch = false, touchCanceled = false, newBestThisRun = false;
+      let discoveryBanner = null, hasScrolledStageOnce = false;
+      let confirmRestart = false, confirmRestartTimer = null;
       let eventFocus = { x: WORLD_W / 2, y: WORLD_H / 2, timer: 0 };
 
-      function pickSpawnTier() {
-        const total = SPAWN_WEIGHTS.reduce((a, b) => a + b, 0);
+      function pickSpawnTier(drops = dropsThisRun) {
+        const weights = drops < 5
+          ? [42, 34, 24]
+          : drops < 10
+            ? [34, 30, 22, 14]
+            : SPAWN_WEIGHTS;
+        const total = weights.reduce((a, b) => a + b, 0);
         let r = Math.random() * total;
-        for (let i = 0; i < SPAWN_WEIGHTS.length; i++) { r -= SPAWN_WEIGHTS[i]; if (r <= 0) return i; }
+        for (let i = 0; i < weights.length; i++) { r -= weights[i]; if (r <= 0) return i; }
         return 0;
       }
       function clampAim(x, tier) {
@@ -2030,11 +2315,35 @@
             item.appendChild(c); item.appendChild(info); container.appendChild(item);
           });
         });
+        if (mobileEvoStrip) {
+          mobileEvoStrip.innerHTML = '';
+          TIERS.forEach((t, i) => {
+            const node = document.createElement('div');
+            node.className = 'evo-node';
+            node.dataset.tier = String(i);
+            const c = document.createElement('canvas'); c.width = 30; c.height = 30; c.className = 'w-7 h-7';
+            renderMiniBall(c, i);
+            const lbl = document.createElement('span');
+            lbl.className = 'text-[9px] font-black leading-none mt-0.5 whitespace-nowrap';
+            lbl.textContent = String(i + 1);
+            node.appendChild(c); node.appendChild(lbl);
+            node.title = `${i + 1}. ${t.name} (${t.vibe})`;
+            mobileEvoStrip.appendChild(node);
+            if (i < TIERS.length - 1) {
+              const arr = document.createElement('span');
+              arr.className = 'text-[10px] font-black shrink-0';
+              arr.style.color = 'var(--muted-ink)';
+              arr.textContent = '›';
+              mobileEvoStrip.appendChild(arr);
+            }
+          });
+        }
         refreshSquadUI();
       }
       function refreshSquadUI() {
-        const unlocked = Math.max(save.bestTier, highestThisRun);
+        const unlocked = Math.max(save.bestTier, screen === 'playing' || screen === 'paused' || screen === 'gameover' ? highestThisRun : 0);
         if (unlockedCountEl) unlockedCountEl.textContent = `${unlocked + 1} / ${TIERS.length}`;
+        if (mobileUnlockedCountEl) mobileUnlockedCountEl.textContent = `${unlocked + 1} / ${TIERS.length}`;
         if (squadModalCount) squadModalCount.textContent = `${unlocked + 1} / ${TIERS.length} discovered`;
         [evolutionGrid, squadModalGrid].forEach((container) => {
           if (!container) return;
@@ -2043,6 +2352,13 @@
             el.style.filter = i <= unlocked ? 'none' : 'grayscale(0.68)';
           });
         });
+        if (mobileEvoStrip) {
+          Array.from(mobileEvoStrip.querySelectorAll('.evo-node')).forEach((el) => {
+            const tier = Number(el.dataset.tier);
+            el.style.opacity = tier <= unlocked ? '1' : '0.4';
+            el.style.filter = tier <= unlocked ? 'none' : 'grayscale(0.75)';
+          });
+        }
       }
 
       function buildStagePickers() {
@@ -2074,7 +2390,20 @@
         refreshStageUI();
       }
       function refreshStageUI() {
-        Array.from(startStageRow.children).forEach((el) => el.classList.toggle('active', el.dataset.stage === save.stageId));
+        let activeChip = null;
+        Array.from(startStageRow.children).forEach((el) => {
+          const isAct = el.dataset.stage === save.stageId;
+          el.classList.toggle('active', isAct);
+          if (isAct) activeChip = el;
+        });
+        if (activeChip) {
+          const behavior = hasScrolledStageOnce ? 'smooth' : 'auto';
+          requestAnimationFrame(() => {
+            const targetLeft = activeChip.offsetLeft - (startStageRow.clientWidth - activeChip.offsetWidth) / 2;
+            startStageRow.scrollTo({ left: Math.max(0, targetLeft), behavior });
+          });
+          hasScrolledStageOnce = true;
+        }
         Array.from(stagesList.children).forEach((el) => {
           const active = el.dataset.stage === save.stageId;
           const badge = el.querySelector('.stage-check');
@@ -2092,22 +2421,29 @@
       // -------------------------------------------------------------
       // Ball Factory & Alive Personality Reactions
       // -------------------------------------------------------------
-      function spawnBall(tier, x, y, vx = 0, vy = 0, fromMerge = false) {
+      function spawnBall(tier, x, y, vx = 0, vy = 0, fromMerge = false, trackUnlock = (screen === 'playing')) {
         const r = TIERS[tier].r, m = r * r * 0.01;
         const b = {
           id: nextId++, tier, r, mass: m, invMass: 1 / m, inertia: 0.5 * m * r * r, invInertia: 1 / (0.5 * m * r * r),
           x: Math.max(WALL + r, Math.min(WORLD_W - WALL - r, x)), y: Math.min(FLOOR - r, y),
           vx, vy, angle: 0, angVel: fromMerge ? (Math.random() - 0.5) * 4 : (Math.random() - 0.5) * 1.1,
-          age: 0, squash: fromMerge ? 0.36 : 0.1, squashVel: 0, inDanger: false,
+          age: 0, hasHit: fromMerge, squash: fromMerge ? 0.36 : 0.1, squashVel: 0, inDanger: false,
           mood: fromMerge ? 'merge_cheer' : 'falling', moodTimer: fromMerge ? 0.8 : 0,
           lookX: 0, lookY: fromMerge ? -0.2 : 0.5, targetLookX: 0, targetLookY: 0,
           blinkTimer: tier === 0 ? 1.1 + Math.random() * 1.4 : 2.1 + Math.random() * 3.4,
           blinkDur: 0, breathePhase: Math.random() * Math.PI * 2, sweat: 0, faceTilt: 0,
         };
         balls.push(b);
-        if (tier > highestThisRun) {
-          highestThisRun = tier;
-          if (tier > save.bestTier) { save.bestTier = tier; persistSave(); }
+        if (trackUnlock) {
+          const prevBestTier = save.bestTier;
+          if (tier > highestThisRun) highestThisRun = tier;
+          if (tier > prevBestTier) {
+            save.bestTier = tier;
+            persistSave();
+            if (fromMerge) {
+              discoveryBanner = { tier, life: 0, maxLife: 2.4 };
+            }
+          }
           refreshSquadUI();
         }
         return b;
@@ -2116,26 +2452,47 @@
       function populateTitleDemoBalls() {
         balls = [];
         for (const [t, x, y, vx, vy] of [
-          [7,130,440,28,-90],[8,282,430,-24,-120],[6,206,370,12,-160],
-          [3,92,340,45,-60],[2,336,320,-35,-80],[4,210,260,0,-40],[0,152,240,20,-100],[1,268,220,-20,-90]
+          [7,130,290,28,-140],[8,282,275,-24,-170],[6,206,240,12,-210],
+          [3,88,230,45,-90],[2,334,210,-35,-110],[4,210,180,0,-70],[0,152,190,20,-130],[1,268,180,-20,-120]
         ]) {
-          const b = spawnBall(t, x, y, vx, vy, false); b.mood = 'idle'; b.moodTimer = 0;
+          const b = spawnBall(t, x, y, vx, vy, false, false); b.mood = 'idle'; b.moodTimer = 0;
         }
+      }
+
+      function resetRunVisuals() {
+        confetti = []; rings = []; popups = [];
+        combo = 0; comboTimer = 0; dangerTimer = 0; shakeTime = 0; shakeMag = 0;
+        dropBufferTimer = 0; touchCanceled = false; isDraggingTouch = false;
+        leftHeld = false; rightHeld = false; discoveryBanner = null;
+        dangerBar.classList.add('hidden');
+        if (dangerBarFill) dangerBarFill.style.width = '0%';
+        if (dangerCountdown) dangerCountdown.classList.add('hidden');
+        if (cancelDropHint) cancelDropHint.classList.add('hidden');
+        comboBadge.style.opacity = '0';
+        if (comboMeterFill) comboMeterFill.style.transform = 'scaleX(0)';
+      }
+
+      function returnToTitle() {
+        playUiClick(460);
+        screen = 'start'; modalStack = null;
+        score = 0; highestThisRun = 0; dropsThisRun = 0;
+        resetRunVisuals();
+        populateTitleDemoBalls();
+        updateScoreUI(); refreshSquadUI(); syncOverlays();
       }
 
       function startNewGame() {
         unlockAudio();
         playUiClick(640);
         if (save.musicOn) startMusic();
-        balls = []; confetti = []; rings = []; popups = [];
-        score = 0; combo = 0; comboTimer = 0; dangerTimer = 0; shakeTime = 0; shakeMag = 0;
+        balls = []; resetRunVisuals();
+        score = 0; dropsThisRun = 0;
         cooldown = 0.12; accumulator = 0; newBestThisRun = false; highestThisRun = 0;
-        currentTier = pickSpawnTier(); nextTier = pickSpawnTier();
+        currentTier = pickSpawnTier(0); nextTier = pickSpawnTier(1);
         if (currentTier > save.bestTier) { save.bestTier = currentTier; persistSave(); }
-        if (nextTier > save.bestTier) { save.bestTier = nextTier; persistSave(); }
+        if (currentTier > highestThisRun) highestThisRun = currentTier;
         aimX = clampAim(WORLD_W / 2, currentTier);
         screen = 'playing'; modalStack = null; syncOverlays();
-        dangerBar.classList.add('hidden'); comboBadge.style.opacity = '0';
         updateScoreUI(); updateNextUI(); refreshSquadUI();
       }
 
@@ -2234,24 +2591,49 @@
         }
       }
 
-      function dropCurrentBall() {
-        if (screen !== 'playing' || modalStack || cooldown > 0) return;
+      function dropCurrentBall(fromBuffer = false) {
+        if (screen !== 'playing' || modalStack) return;
+        if (cooldown > 0) {
+          if (!fromBuffer) dropBufferTimer = 0.14;
+          return;
+        }
+        dropBufferTimer = 0;
         unlockAudio();
         const x = clampAim(aimX, currentTier);
-        const nb = spawnBall(currentTier, x, DROP_Y, (Math.random() - 0.5) * 10, 65, false);
+        const nb = spawnBall(currentTier, x, DROP_Y, (Math.random() - 0.5) * 10, 65, false, true);
         nb.mood = currentTier === 9 ? 'merge_cheer' : 'falling';
         playDropSfx(currentTier);
-        currentTier = nextTier; nextTier = pickSpawnTier();
+        dropsThisRun++;
+        currentTier = nextTier;
+        nextTier = pickSpawnTier(dropsThisRun + 1);
         if (currentTier > save.bestTier) { save.bestTier = currentTier; persistSave(); }
-        if (nextTier > save.bestTier) { save.bestTier = nextTier; persistSave(); }
+        if (currentTier > highestThisRun) highestThisRun = currentTier;
         aimX = clampAim(aimX, currentTier); cooldown = DROP_COOLDOWN;
         updateNextUI(); refreshSquadUI();
+      }
+
+      function spawnPopup(x, y, text, color, size, maxLife) {
+        ctx.save();
+        ctx.font = `900 ${size}px "Arial Rounded MT Bold","Trebuchet MS",sans-serif`;
+        const halfW = ctx.measureText(text).width / 2;
+        ctx.restore();
+        const minX = WALL + halfW + 8;
+        const maxX = WORLD_W - WALL - halfW - 8;
+        const cx = minX <= maxX ? Math.max(minX, Math.min(maxX, x)) : WORLD_W / 2;
+        let cy = Math.max(36, Math.min(FLOOR - 22, y));
+        for (let pass = 0; pass < 4; pass++) {
+          const hit = popups.some((p) => Math.abs(p.x - cx) < 62 && Math.abs(p.y - cy) < size + 8);
+          if (!hit) break;
+          cy -= (size + 9);
+        }
+        cy = Math.max(30, cy);
+        popups.push({ x: cx, y: cy, text, color, life: 0, maxLife, size });
       }
 
       function enforceBounds(b, subStepIndex, doImpulse, modeCfg) {
         const left = WALL + b.r, right = WORLD_W - WALL - b.r, bottom = FLOOR - b.r;
         if (b.x < left) {
-          const spd = Math.abs(b.vx); b.x = left;
+          const spd = Math.abs(b.vx); b.x = left; b.hasHit = true;
           if (doImpulse && b.vx < 0) {
             b.vx = spd * (spd > 55 ? modeCfg.wallRest : 0);
             b.angVel += (b.vy / b.r - b.angVel) * 0.25;
@@ -2261,7 +2643,7 @@
             }
           }
         } else if (b.x > right) {
-          const spd = Math.abs(b.vx); b.x = right;
+          const spd = Math.abs(b.vx); b.x = right; b.hasHit = true;
           if (doImpulse && b.vx > 0) {
             b.vx = -spd * (spd > 55 ? modeCfg.wallRest : 0);
             b.angVel += (-b.vy / b.r - b.angVel) * 0.25;
@@ -2272,7 +2654,7 @@
           }
         }
         if (b.y > bottom) {
-          const spd = Math.abs(b.vy); b.y = bottom;
+          const spd = Math.abs(b.vy); b.y = bottom; b.hasHit = true;
           if (doImpulse && b.vy > 0) {
             b.vy = -spd * (spd > 58 ? modeCfg.restitution : 0);
             b.vx *= 0.968; b.angVel += (b.vx / b.r - b.angVel) * 0.35;
@@ -2287,10 +2669,23 @@
       function stepFixed(dt) {
         const modeCfg = PHYSICS_MODES[save.mode] || PHYSICS_MODES.classic;
         if (cooldown > 0) cooldown = Math.max(0, cooldown - dt);
+        if (dropBufferTimer > 0) {
+          dropBufferTimer = Math.max(0, dropBufferTimer - dt);
+          if (cooldown === 0 && screen === 'playing' && !modalStack) dropCurrentBall(true);
+        }
         if (crowdExcite > 0) crowdExcite = Math.max(0, crowdExcite - dt * 0.95);
-        if (comboTimer > 0) { comboTimer = Math.max(0, comboTimer - dt); if (comboTimer === 0) { combo = 0; comboBadge.style.opacity = '0'; } }
+        if (comboTimer > 0) {
+          comboTimer = Math.max(0, comboTimer - dt);
+          if (comboMeterFill) comboMeterFill.style.transform = `scaleX(${Math.max(0, comboTimer / COMBO_WINDOW)})`;
+          if (comboTimer === 0) { combo = 0; comboBadge.style.opacity = '0'; }
+        }
+        if (discoveryBanner) {
+          discoveryBanner.life += dt;
+          if (discoveryBanner.life >= discoveryBanner.maxLife) discoveryBanner = null;
+        }
         if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
-        if (heldKey !== 0 && screen === 'playing' && !modalStack) aimX = clampAim(aimX + heldKey * 290 * dt, currentTier);
+        const moveDir = (rightHeld ? 1 : 0) - (leftHeld ? 1 : 0);
+        if (moveDir !== 0 && screen === 'playing' && !modalStack) aimX = clampAim(aimX + moveDir * 290 * dt, currentTier);
 
         const isDemo = (screen === 'start'), subDt = dt / SUBSTEPS;
         for (let step = 0; step < SUBSTEPS; step++) {
@@ -2309,6 +2704,7 @@
               const b = balls[j];
               const dx = b.x - a.x, dy = b.y - a.y, minDist = a.r + b.r, distSq = dx * dx + dy * dy;
               if (distSq >= minDist * minDist) continue;
+              a.hasHit = true; b.hasHit = true;
               const dist = Math.sqrt(distSq) || 0.0001, nx = dx / dist, ny = dy / dist;
               const overlap = minDist - dist, invSum = a.invMass + b.invMass;
               const corr = Math.max(0, overlap - 0.04) * 0.72 / invSum;
@@ -2359,6 +2755,7 @@
               const b = balls[j];
               const dx = b.x - a.x, dy = b.y - a.y, minDist = a.r + b.r, distSq = dx * dx + dy * dy;
               if (distSq >= minDist * minDist) continue;
+              a.hasHit = true; b.hasHit = true;
               const dist = Math.sqrt(distSq) || 0.0001, nx = dx / dist, ny = dy / dist;
               const overlap = minDist - dist, invSum = a.invMass + b.invMass;
               const corr = Math.max(0, overlap - 0.02) * 0.65 / invSum;
@@ -2371,9 +2768,9 @@
 
         if (isDemo) {
           for (const b of balls) {
-            if (b.y >= FLOOR - b.r - 2 && Math.random() < 0.008) {
-              b.vy = -210 - Math.random() * 140; b.vx += (Math.random() - 0.5) * 90;
-              b.mood = 'merge_cheer'; b.moodTimer = 0.6; b.squash = 0.22;
+            if (b.y >= FLOOR - b.r - 2 && Math.random() < 0.011) {
+              b.vy = -380 - Math.random() * 190; b.vx += (Math.random() - 0.5) * 110;
+              b.mood = 'merge_cheer'; b.moodTimer = 0.65; b.squash = 0.24;
             }
           }
         } else {
@@ -2399,21 +2796,25 @@
                 const pts = 1000 * mult; score += pts;
                 spawnConfetti(mx, my, TIERS[a.tier].confetti, 42, 1.5);
                 rings.push({ x: mx, y: my, r: a.r * 0.4, maxR: a.r * 2.2, color: '#ffc928', life: 0, maxLife: 0.55 });
-                popups.push({ x: mx, y: my, text: `JACKPOT! +${pts}`, color: '#ffd83d', life: 0, maxLife: 1.35, size: 22 });
+                spawnPopup(mx, my, `JACKPOT! +${pts}`, '#ffd83d', 22, 1.35);
                 if (save.shake) { shakeTime = 0.3; shakeMag = 7; }
                 alertNeighbors(mx, my, 360, 'merge_cheer', 0.9, -1, -1);
                 playMergeSfx(a.tier, combo);
               } else {
                 const nt = a.tier + 1, info = TIERS[nt], pts = info.score * mult; score += pts;
-                const nb = spawnBall(nt, mx, my, (a.vx + b.vx) * 0.2, -145, true);
+                const nb = spawnBall(nt, mx, my, (a.vx + b.vx) * 0.2, -145, true, true);
                 spawnConfetti(mx, my, info.confetti, 14 + nt, 0.8 + nt * 0.06);
                 rings.push({ x: mx, y: my, r: info.r * 0.5, maxR: info.r * 1.48, color: info.color, life: 0, maxLife: 0.34 });
-                popups.push({ x: mx, y: my - info.r * 0.35, text: mult > 1 ? `+${pts} ×${mult}!` : `+${pts}`, color: '#fff8eb', life: 0, maxLife: 0.88, size: Math.min(20, 14 + Math.floor(nt / 3)) });
+                spawnPopup(mx, my - info.r * 0.35, mult > 1 ? `+${pts} ×${mult}!` : `+${pts}`, '#fff8eb', Math.min(20, 14 + Math.floor(nt / 3)), 0.88);
                 if (save.shake) { shakeTime = 0.08 + nt * 0.008; shakeMag = Math.min(5, 1.6 + nt * 0.3); }
                 alertNeighbors(mx, my, 210, 'merge_cheer', 0.65, nb.id, -1);
                 playMergeSfx(nt, combo);
               }
-              if (combo >= 2) { comboBadge.textContent = `×${Math.min(combo, 5)}!`; comboBadge.style.opacity = '1'; }
+              if (combo >= 2) {
+                if (comboText) comboText.textContent = `×${Math.min(combo, 5)}!`;
+                if (comboMeterFill) comboMeterFill.style.transform = 'scaleX(1)';
+                comboBadge.style.opacity = '1';
+              }
             }
             updateScoreUI();
           }
@@ -2432,8 +2833,27 @@
         updateBallExpressions(dt);
 
         if (!isDemo) {
-          if (anyDanger) { dangerTimer += dt; dangerBar.classList.remove('hidden'); if (dangerTimer >= 2.15 && screen === 'playing') triggerGameOver(); }
-          else { dangerTimer = Math.max(0, dangerTimer - dt * 2.5); if (dangerTimer < 0.15) dangerBar.classList.add('hidden'); }
+          if (anyDanger) {
+            dangerTimer += dt;
+            const ratio = Math.min(1, dangerTimer / 2.15);
+            dangerBar.classList.remove('hidden');
+            if (dangerBarFill) dangerBarFill.style.width = `${Math.round(ratio * 100)}%`;
+            if (dangerCountdown) {
+              const showNum = dangerTimer >= 0.2;
+              dangerCountdown.classList.toggle('hidden', !showNum);
+              if (showNum) dangerCountdown.textContent = `FOUL! ${Math.max(0.1, 2.15 - dangerTimer).toFixed(1)}s`;
+            }
+            if (dangerTimer >= 0.35 && screen === 'playing') playDangerTick(ratio);
+            if (dangerTimer >= 2.15 && screen === 'playing') triggerGameOver();
+          } else {
+            dangerTimer = Math.max(0, dangerTimer - dt * 2.5);
+            const ratio = Math.min(1, dangerTimer / 2.15);
+            if (dangerBarFill) dangerBarFill.style.width = `${Math.round(ratio * 100)}%`;
+            if (dangerTimer < 0.12) {
+              dangerBar.classList.add('hidden');
+              if (dangerCountdown) dangerCountdown.classList.add('hidden');
+            }
+          }
         }
         for (let i = confetti.length - 1; i >= 0; i--) { const p = confetti[i]; p.life += dt; if (p.life >= p.maxLife) confetti.splice(i, 1); else { p.vy += 520 * dt; p.vx *= 0.985; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vRot * dt; } }
         for (let i = rings.length - 1; i >= 0; i--) { rings[i].life += dt; if (rings[i].life >= rings[i].maxLife) rings.splice(i, 1); }
@@ -2451,6 +2871,7 @@
       function getAimDropTargetY(x, tier) {
         const r = TIERS[tier].r; let hitY = FLOOR - r;
         for (const b of balls) {
+          if (!b.hasHit && b.age < 1.2) continue;
           const dx = Math.abs(b.x - x), sumR = b.r + r;
           if (dx < sumR) { const cand = b.y - Math.sqrt(sumR * sumR - dx * dx); if (cand < hitY) hitY = cand; }
         }
@@ -2466,21 +2887,58 @@
         if (screen === 'playing' || screen === 'paused') {
           ctx.save();
           const ratio = Math.min(1, dangerTimer / 2.15);
-          ctx.strokeStyle = ratio > 0.08 ? '#ff2a55' : 'rgba(255,59,92,0.58)';
-          ctx.lineWidth = ratio > 0.08 ? 4 : 2.5; ctx.setLineDash([8, 7]);
+          const nearDanger = ratio > 0.06 || balls.some((b) => (b.hasHit || b.age > 0.8) && (b.y - b.r) < DANGER_Y + 62);
+          ctx.strokeStyle = ratio > 0.06 ? 'rgba(30,27,75,0.75)' : 'rgba(30,27,75,0.34)';
+          ctx.lineWidth = ratio > 0.06 ? 6.5 : 4.5; ctx.setLineDash([9, 7]);
           ctx.beginPath(); ctx.moveTo(WALL, DANGER_Y); ctx.lineTo(WORLD_W - WALL, DANGER_Y); ctx.stroke();
+          ctx.strokeStyle = ratio > 0.06 ? '#ff2a55' : 'rgba(255,77,114,0.86)';
+          ctx.lineWidth = ratio > 0.06 ? 3.5 : 2.5;
+          ctx.beginPath(); ctx.moveTo(WALL, DANGER_Y); ctx.lineTo(WORLD_W - WALL, DANGER_Y); ctx.stroke();
+          ctx.setLineDash([]);
+          if (nearDanger) {
+            const label = ratio > 0.06 ? 'FOUL!' : 'FOUL LINE';
+            ctx.font = '900 10px "Arial Rounded MT Bold","Trebuchet MS",sans-serif';
+            const tw = ctx.measureText(label).width;
+            const lx = WALL + 8, ly = DANGER_Y - 19;
+            ctx.fillStyle = ratio > 0.06 ? '#ff2a55' : 'rgba(255,250,240,0.9)';
+            ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
+            rrPath(ctx, lx, ly, tw + 12, 16, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = ratio > 0.06 ? '#fff' : '#be123c';
+            ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            ctx.fillText(label, lx + 6, ly + 8.5);
+          }
           ctx.restore();
         }
-        if (screen === 'playing' && !modalStack && cooldown <= 0.12) {
+        if (screen === 'playing' && !modalStack) {
           const x = clampAim(aimX, currentTier), targetY = getAimDropTargetY(x, currentTier), r = TIERS[currentTier].r;
-          if (save.guide) {
-            ctx.save(); ctx.strokeStyle = 'rgba(30,27,75,0.42)'; ctx.lineWidth = 2.5; ctx.setLineDash([6, 7]);
+          const cdNorm = Math.max(0, Math.min(1, cooldown / DROP_COOLDOWN));
+          const readyRatio = 1 - cdNorm;
+          if (save.guide && !touchCanceled) {
+            ctx.save();
+            ctx.globalAlpha = 0.5 + readyRatio * 0.5;
+            // Double-stroke dashed line readable on BOTH dark and bright arenas
+            ctx.lineCap = 'round';
+            ctx.setLineDash([7, 7]);
+            ctx.strokeStyle = 'rgba(15, 12, 46, 0.72)'; ctx.lineWidth = 5;
             ctx.beginPath(); ctx.moveTo(x, DROP_Y + r); ctx.lineTo(x, targetY); ctx.stroke();
-            ctx.setLineDash([]); ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.strokeStyle = 'rgba(255,216,61,0.85)';
-            ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, targetY, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)'; ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.moveTo(x, DROP_Y + r); ctx.lineTo(x, targetY); ctx.stroke();
+            // Double-ring landing preview
+            ctx.setLineDash([]);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+            ctx.beginPath(); ctx.arc(x, targetY, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = 'rgba(15, 12, 46, 0.76)'; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.arc(x, targetY, r, 0, Math.PI * 2); ctx.stroke();
+            ctx.strokeStyle = '#ffd83d'; ctx.lineWidth = 2.6;
+            ctx.beginPath(); ctx.arc(x, targetY, r, 0, Math.PI * 2); ctx.stroke();
+            ctx.restore();
           }
           const sp = spriteCache[currentTier];
-          ctx.save(); ctx.translate(x, DROP_Y + Math.sin(nowSec * 5) * 2.2);
+          const popScale = 0.56 + 0.44 * (1 - Math.pow(cdNorm, 2));
+          ctx.save();
+          ctx.translate(x, DROP_Y + Math.sin(nowSec * 5) * 2.2);
+          ctx.globalAlpha = touchCanceled ? 0.35 : (0.45 + 0.55 * readyRatio);
+          ctx.scale(popScale, popScale);
           ctx.drawImage(sp.canvas, -sp.size / 2, -sp.size / 2, sp.size, sp.size);
           drawPersonalityFace(ctx, currentTier, r, { mood: isDraggingTouch ? 'shock' : 'idle', lookX: 0, lookY: 0.78, blinking: false, nowSec });
           ctx.restore();
@@ -2521,6 +2979,23 @@
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineJoin = 'round';
           ctx.strokeText(pop.text, pop.x, pop.y); ctx.fillStyle = pop.color; ctx.fillText(pop.text, pop.x, pop.y); ctx.restore();
         }
+        if (discoveryBanner && screen === 'playing') {
+          const info = TIERS[discoveryBanner.tier];
+          const t = discoveryBanner.life / discoveryBanner.maxLife;
+          const alpha = t < 0.14 ? t / 0.14 : (t > 0.78 ? (1 - t) / 0.22 : 1);
+          const slide = t < 0.16 ? (1 - t / 0.16) * -14 : 0;
+          const label = `NEW! ${info.name.toUpperCase()} · ${info.vibe}`;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+          ctx.font = '900 13px "Arial Rounded MT Bold","Trebuchet MS",sans-serif';
+          const tw = Math.min(WORLD_W - 60, ctx.measureText(label).width + 32);
+          const bx = (WORLD_W - tw) / 2, by = 122 + slide;
+          ctx.fillStyle = '#ffd83d'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+          rrPath(ctx, bx, by, tw, 30, 15); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(label, WORLD_W / 2, by + 15.5, tw - 16);
+          ctx.restore();
+        }
         // Stage-themed bumper walls & neon accents
         ctx.fillStyle = st.wall; ctx.fillRect(0, 0, WALL, WORLD_H); ctx.fillRect(WORLD_W - WALL, 0, WALL, WORLD_H); ctx.fillRect(0, FLOOR, WORLD_W, WORLD_H - FLOOR);
         ctx.fillStyle = st.wallTrim; ctx.fillRect(WALL - 4, 0, 4, FLOOR); ctx.fillRect(WORLD_W - WALL, 0, 4, FLOOR); ctx.fillRect(WALL, FLOOR, WORLD_W - WALL * 2, 4);
@@ -2540,13 +3015,32 @@
       // -------------------------------------------------------------
       // UI / Overlays / Sliders / Inputs
       // -------------------------------------------------------------
+      function resetRestartConfirm() {
+        confirmRestart = false;
+        if (confirmRestartTimer) { clearTimeout(confirmRestartTimer); confirmRestartTimer = null; }
+        if (menuRestartBtn) {
+          menuRestartBtn.textContent = '↻ Restart Run';
+          menuRestartBtn.style.background = '#ffe76e';
+        }
+      }
+
       function syncOverlays() {
-        startOverlay.classList.toggle('hidden', screen !== 'start' || modalStack !== null);
+        const onStart = (screen === 'start');
+        if (menuBtn) menuBtn.classList.toggle('hidden', onStart);
+        if (scorePill) scorePill.classList.toggle('hidden', onStart);
+        if (playHudBar) playHudBar.classList.toggle('hidden', onStart);
+        if (controlsHint) controlsHint.classList.toggle('hidden', onStart);
+        startOverlay.classList.toggle('hidden', !onStart || modalStack !== null);
         menuOverlay.classList.toggle('hidden', screen !== 'paused' || modalStack !== null);
         gameOverOverlay.classList.toggle('hidden', screen !== 'gameover' || modalStack !== null);
         stagesOverlay.classList.toggle('hidden', modalStack !== 'stages');
         settingsOverlay.classList.toggle('hidden', modalStack !== 'settings');
         squadOverlay.classList.toggle('hidden', modalStack !== 'squad');
+        if (screen !== 'paused' || modalStack !== null) resetRestartConfirm();
+        if (screen !== 'playing' || modalStack !== null) {
+          leftHeld = false; rightHeld = false;
+          if (cancelDropHint) cancelDropHint.classList.add('hidden');
+        }
       }
       function openModal(name) {
         unlockAudio(); playUiClick(600);
@@ -2585,27 +3079,59 @@
         return rect.width ? ((clientX - rect.left) / rect.width) * WORLD_W : WORLD_W / 2;
       }
 
+      function isTouchCancelZone(clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return clientY < rect.top - 18;
+      }
+
       canvas.addEventListener('pointermove', (e) => {
         if (screen !== 'playing' || modalStack || (e.pointerType === 'touch' && !isDraggingTouch)) return;
         aimX = clampAim(pointerToWorldX(e.clientX), currentTier);
+        if (e.pointerType === 'touch' && isDraggingTouch) {
+          touchCanceled = isTouchCancelZone(e.clientY);
+          if (cancelDropHint) cancelDropHint.classList.toggle('hidden', !touchCanceled);
+        }
       });
       canvas.addEventListener('pointerdown', (e) => {
         unlockAudio();
         if (screen !== 'playing' || modalStack) return;
         e.preventDefault(); aimX = clampAim(pointerToWorldX(e.clientX), currentTier);
-        if (e.pointerType === 'touch') isDraggingTouch = true; else dropCurrentBall();
+        if (e.pointerType === 'touch') {
+          isDraggingTouch = true; touchCanceled = false;
+          if (cancelDropHint) cancelDropHint.classList.add('hidden');
+        } else dropCurrentBall();
       });
       canvas.addEventListener('pointerup', (e) => {
         if (screen !== 'playing' || modalStack) return;
-        if (e.pointerType === 'touch' && isDraggingTouch) { isDraggingTouch = false; aimX = clampAim(pointerToWorldX(e.clientX), currentTier); dropCurrentBall(); }
+        if (e.pointerType === 'touch' && isDraggingTouch) {
+          isDraggingTouch = false;
+          const canceled = touchCanceled || isTouchCancelZone(e.clientY);
+          touchCanceled = false;
+          if (cancelDropHint) cancelDropHint.classList.add('hidden');
+          if (!canceled) { aimX = clampAim(pointerToWorldX(e.clientX), currentTier); dropCurrentBall(); }
+        }
       });
-      canvas.addEventListener('pointercancel', () => { isDraggingTouch = false; });
+      canvas.addEventListener('pointercancel', () => {
+        isDraggingTouch = false; touchCanceled = false;
+        if (cancelDropHint) cancelDropHint.classList.add('hidden');
+      });
       canvas.addEventListener('touchmove', (e) => {
         if (screen !== 'playing' || modalStack || !e.touches || !e.touches[0]) return;
-        e.preventDefault(); aimX = clampAim(pointerToWorldX(e.touches[0].clientX), currentTier);
+        e.preventDefault();
+        aimX = clampAim(pointerToWorldX(e.touches[0].clientX), currentTier);
+        touchCanceled = isTouchCancelZone(e.touches[0].clientY);
+        if (cancelDropHint) cancelDropHint.classList.toggle('hidden', !touchCanceled);
       }, { passive: false });
       // Extra iOS gesture unlock on touchend anywhere on document!
       document.addEventListener('touchend', () => { if (!audioUnlocked) unlockAudio(); }, { passive: true });
+      window.addEventListener('blur', () => { leftHeld = false; rightHeld = false; });
+
+      function toggleMuteAll() {
+        unlockAudio();
+        const enable = (!save.sfxOn && !save.musicOn);
+        save.sfxOn = enable; save.musicOn = enable; persistSave(); syncSettingsUI();
+        if (enable) { playUiClick(660); startMusic(); } else stopMusic();
+      }
 
       window.addEventListener('keydown', (e) => {
         if (e.code === 'Escape') {
@@ -2614,31 +3140,35 @@
           else if (screen === 'paused') { screen = 'playing'; syncOverlays(); }
           return;
         }
+        if (e.code === 'KeyM' && !e.repeat) { toggleMuteAll(); return; }
+        if (e.code === 'KeyP' && !e.repeat && !modalStack) {
+          if (screen === 'playing') { screen = 'paused'; syncOverlays(); }
+          else if (screen === 'paused') { screen = 'playing'; syncOverlays(); }
+          return;
+        }
+        if (screen === 'start' && !modalStack && (e.code === 'Enter' || e.code === 'Space') && !e.repeat) {
+          e.preventDefault(); startNewGame(); return;
+        }
         if (screen !== 'playing' || modalStack) return;
-        if (e.code === 'ArrowLeft' || e.code === 'KeyA') heldKey = -1;
-        else if (e.code === 'ArrowRight' || e.code === 'KeyD') heldKey = 1;
-        else if (e.code === 'Space' || e.code === 'ArrowDown' || e.code === 'Enter') { e.preventDefault(); dropCurrentBall(); }
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') leftHeld = true;
+        else if (e.code === 'ArrowRight' || e.code === 'KeyD') rightHeld = true;
+        else if ((e.code === 'Space' || e.code === 'ArrowDown' || e.code === 'Enter') && !e.repeat) { e.preventDefault(); dropCurrentBall(); }
       });
       window.addEventListener('keyup', (e) => {
-        if ((e.code === 'ArrowLeft' || e.code === 'KeyA') && heldKey === -1) heldKey = 0;
-        if ((e.code === 'ArrowRight' || e.code === 'KeyD') && heldKey === 1) heldKey = 0;
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') leftHeld = false;
+        if (e.code === 'ArrowRight' || e.code === 'KeyD') rightHeld = false;
       });
 
       // Buttons
-      document.getElementById('menuBtn').addEventListener('click', () => {
+      menuBtn.addEventListener('click', () => {
         unlockAudio(); playUiClick(580);
-        if (screen === 'start') { openModal('settings'); return; }
         if (modalStack) { closeModals(); return; }
+        if (screen === 'start') return;
         screen = (screen === 'paused') ? 'playing' : 'paused'; syncOverlays();
       });
       document.getElementById('quickStageBtn').addEventListener('click', () => openModal('stages'));
       document.getElementById('settingsBtn').addEventListener('click', () => openModal('settings'));
-      document.getElementById('muteBtn').addEventListener('click', () => {
-        unlockAudio();
-        const enable = (!save.sfxOn && !save.musicOn);
-        save.sfxOn = enable; save.musicOn = enable; persistSave(); syncSettingsUI();
-        if (enable) { playUiClick(660); startMusic(); } else stopMusic();
-      });
+      document.getElementById('muteBtn').addEventListener('click', toggleMuteAll);
 
       document.getElementById('playBtn').addEventListener('click', startNewGame);
       document.getElementById('startAllStagesBtn').addEventListener('click', () => { modalStack = 'stages'; syncOverlays(); playUiClick(600); });
@@ -2647,19 +3177,36 @@
 
       document.getElementById('closeMenuBtn').addEventListener('click', () => { screen = 'playing'; syncOverlays(); playUiClick(480); });
       document.getElementById('resumeBtn').addEventListener('click', () => { screen = 'playing'; syncOverlays(); playUiClick(580); });
-      document.getElementById('menuRestartBtn').addEventListener('click', startNewGame);
+      menuRestartBtn.addEventListener('click', () => {
+        if (!confirmRestart) {
+          confirmRestart = true;
+          menuRestartBtn.textContent = '⚠ Tap again to restart';
+          menuRestartBtn.style.background = '#ff6b4a';
+          playUiClick(440);
+          confirmRestartTimer = setTimeout(resetRestartConfirm, 2600);
+          return;
+        }
+        resetRestartConfirm();
+        startNewGame();
+      });
       document.getElementById('menuStagesBtn').addEventListener('click', () => { modalStack = 'stages'; syncOverlays(); playUiClick(580); });
       document.getElementById('menuSquadBtn').addEventListener('click', () => { modalStack = 'squad'; syncOverlays(); playUiClick(580); });
       document.getElementById('menuSettingsBtn').addEventListener('click', () => { unlockAudio(); modalStack = 'settings'; syncOverlays(); updateAudioStatusUI(); playUiClick(580); });
-      document.getElementById('menuTitleBtn').addEventListener('click', () => { playUiClick(460); screen = 'start'; modalStack = null; populateTitleDemoBalls(); syncOverlays(); });
+      document.getElementById('menuTitleBtn').addEventListener('click', returnToTitle);
 
       document.getElementById('closeStagesBtn').addEventListener('click', closeModals);
       document.getElementById('closeSettingsBtn').addEventListener('click', closeModals);
       document.getElementById('closeSquadBtn').addEventListener('click', closeModals);
 
+      // Click outside modal card to dismiss
+      menuOverlay.addEventListener('click', (e) => { if (e.target === menuOverlay) { screen = 'playing'; syncOverlays(); playUiClick(480); } });
+      stagesOverlay.addEventListener('click', (e) => { if (e.target === stagesOverlay) closeModals(); });
+      settingsOverlay.addEventListener('click', (e) => { if (e.target === settingsOverlay) closeModals(); });
+      squadOverlay.addEventListener('click', (e) => { if (e.target === squadOverlay) closeModals(); });
+
       document.getElementById('playAgainBtn').addEventListener('click', startNewGame);
       document.getElementById('overStagesBtn').addEventListener('click', () => { modalStack = 'stages'; syncOverlays(); playUiClick(580); });
-      document.getElementById('overTitleBtn').addEventListener('click', () => { playUiClick(460); screen = 'start'; modalStack = null; populateTitleDemoBalls(); syncOverlays(); });
+      document.getElementById('overTitleBtn').addEventListener('click', returnToTitle);
 
       sfxToggle.addEventListener('click', () => { save.sfxOn = !save.sfxOn; persistSave(); syncSettingsUI(); if (save.sfxOn) { unlockAudio(); playUiClick(660); } });
       musicToggle.addEventListener('click', () => { save.musicOn = !save.musicOn; persistSave(); syncSettingsUI(); if (save.musicOn) { unlockAudio(); startMusic(); } else stopMusic(); });
@@ -2696,6 +3243,20 @@
         resetBestBtn.textContent = 'Reset!'; resetBestBtn.style.background = '#38e2a3';
         setTimeout(() => { resetBestBtn.textContent = 'Reset Best'; resetBestBtn.style.background = '#ffb3d1'; }, 1200);
       });
+
+      let confirmResetSquad = false;
+      if (resetSquadBtn) {
+        resetSquadBtn.addEventListener('click', () => {
+          if (!confirmResetSquad) {
+            confirmResetSquad = true; resetSquadBtn.textContent = 'Tap again'; resetSquadBtn.style.background = '#ff6b4a';
+            setTimeout(() => { confirmResetSquad = false; resetSquadBtn.textContent = 'Reset Squad'; resetSquadBtn.style.background = '#ffd3b6'; }, 2600);
+            return;
+          }
+          confirmResetSquad = false; save.bestTier = 0; highestThisRun = 0; persistSave(); refreshSquadUI();
+          resetSquadBtn.textContent = 'Reset!'; resetSquadBtn.style.background = '#38e2a3';
+          setTimeout(() => { resetSquadBtn.textContent = 'Reset Squad'; resetSquadBtn.style.background = '#ffd3b6'; }, 1200);
+        });
+      }
 
       let lastTime = performance.now();
       function loop(now) {

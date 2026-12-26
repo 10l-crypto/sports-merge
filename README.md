@@ -1,6 +1,8 @@
 # Sports Merge!
 
-A playful, cartoon, cel-shaded Suika/Watermelon-style merge game featuring **11 sports balls with distinct personalities**, **11 sport-themed animated stages**, a **fixed-timestep 2D circle physics engine**, and a **dual Web Audio + HTML5 PCM-WAV sound engine**—all in a single zero-build `index.html`.
+A playful, cartoon, cel-shaded Suika/Watermelon-style merge game featuring **11 sports balls with distinct personalities**, **11 sport-themed animated stages**, a **fixed-timestep 2D circle physics engine**, and a **dual Web Audio + HTML5 PCM-WAV sound engine**—all in a single zero-build, zero-dependency `index.html`.
+
+**Play Online:** https://10l-crypto.github.io/sports-merge/ *(works on iPhone, Android, iPad & desktop; on Safari tap Share → Add to Home Screen)*
 
 ---
 
@@ -110,7 +112,7 @@ Background elements react dynamically to merges and combos (fans jump higher, wa
 
 - **Physics engine**: Fixed-timestep accumulator (`1/60s`, 6 substeps per step), proper moment of inertia (`I = ½mr²`) for realistic torque and rolling spin, bounds enforced *after* collisions plus a 2-pass pure-position relaxation pass to eliminate stack sinking and jitter, micro-jitter sleep damping, deterministic post-step merging, and damped-spring squash-and-stretch on impacts and merges.
 - **Rendering**: DPR-scaled `<canvas>` (`420 × 560` logical playfield), offscreen-cached ball body sprites, upright dynamic face layer, universal `arcTo` rounded-rect helper (`rrPath`, no `ctx.roundRect` dependency for older iOS).
-- **Mobile & sandbox safety**: All `localStorage` calls wrapped in `try`/`catch` for opaque-origin WebViews, explicit `aspect-ratio: 420 / 560`, drag-to-aim / lift-to-drop touch handling, and no external JS dependencies other than the allowlisted Tailwind script.
+- **Mobile & sandbox safety**: All `localStorage` calls wrapped in `try`/`catch` for opaque-origin WebViews, explicit `aspect-ratio: 420 / 560`, drag-to-aim / lift-to-drop touch handling (with drag-up-to-cancel), `44×44px` mobile touch targets, PWA home-screen meta tags, and zero external CSS or JS dependencies (all styles inlined).
 
 ---
 
@@ -122,6 +124,11 @@ Background elements react dynamically to merges and combos (fans jump higher, wa
 4. **Alive Expressions, Menus, Stages & Settings**: Added gaze tracking, hit anticipation, sweat drops, dizzy spirals/stars, shock reactions, natural blinking, Start Screen, Pause Menu, Settings with accessible volume sliders and physics modes, and 5 initial animated stages with per-stage music.
 5. **11 Sport Stages, 11 Ball Personalities & Dual Audio Engine**: Expanded stages from 5 to 11 (one dedicated arena and song for every ball), gave every ball tier its own distinct personality/attitude/features, added a pure-JS PCM-WAV HTML5 `<audio>` fallback alongside compressed Web Audio with live status diagnostics in Settings, and removed `ctx.roundRect` in favor of universal `arcTo`.
 6. **GitHub Export**: Organized as a standalone project (`index.html` + this `README.md`) and pushed to [`10l-crypto/sports-merge`](https://github.com/10l-crypto/sports-merge).
+7. **Playtest Polish, Zero-Dependency Standalone Build & GitHub Pages**:
+   - Fixed demo-ball `bestTier` unlock leak, mid-air aim-guide raycast jump, Settings modal scrolling header, wall-clipping/overlapping score popups, Title Screen stale HUD chrome, and multi-key arrow handling.
+   - Added stage-proof double-stroke aim guide, `FOUL LINE` label + filling danger progress meter & countdown, combo decay bar, smooth drop-cooldown preview pop-in, first-time ball discovery banner, gentle early-game spawn ramp, `140ms` drop input buffer, 2-tap `Restart Run` & `Reset Squad` confirms, click-outside modal dismissal, auto-centered stage picker, `Enter`/`Space`/`P`/`M` shortcuts, and touch drag-up-to-cancel.
+   - Upgraded mobile (`390×844`) with `44×44px` header buttons and a bottom horizontal `Merge Chain` strip.
+   - Inlined all CSS utilities into `index.html` (removing the external Tailwind script), added home-screen meta tags + inline SVG icon, and published on GitHub Pages.
 
 ---
 
