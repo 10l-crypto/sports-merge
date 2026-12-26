@@ -104,6 +104,9 @@
     .pt-0\.5 { padding-top: 0.125rem; }
     .pt-1 { padding-top: 0.25rem; }
     .pt-1\.5 { padding-top: 0.375rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
     .pb-0\.5 { padding-bottom: 0.125rem; }
     .pb-1 { padding-bottom: 0.25rem; }
     .pb-2 { padding-bottom: 0.5rem; }
@@ -385,47 +388,20 @@
       transform-origin: left center;
     }
 
-    .evo-strip {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      padding: 4px 6px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .evo-strip::-webkit-scrollbar { display: none; }
-    .evo-node {
-      flex: 0 0 auto;
+    .game-shell {
+      max-width: 466px;
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: 8px 8px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 3px 4px;
-      border-radius: 10px;
-      border: 2px solid var(--ink);
-      background: var(--paper-2);
-      min-width: 40px;
-      transition: opacity 0.2s ease, filter 0.2s ease;
-    }
-
-    .stage-chip {
-      flex: 0 0 44px;
-      height: 44px;
-      border: 2.5px solid var(--ink);
-      border-radius: 13px;
-      box-shadow: 0 2.5px 0 var(--shadow-col);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
       justify-content: center;
     }
-    .stage-chip.active {
-      transform: translateY(-2px) scale(1.06);
-      box-shadow: 0 4.5px 0 var(--shadow-col);
-      outline: 3px solid #ffd83d;
+    @media (min-width: 640px) {
+      .game-shell { padding: 14px 16px 20px; }
     }
-
+    /* Keep toggle-btn styling intact */
     .toggle-btn {
       width: 50px;
       height: 28px;
@@ -451,337 +427,303 @@
     .toggle-btn[aria-checked="false"] { background: #cbd5e1; }
     .toggle-btn[aria-checked="true"] .knob { transform: translateX(21px); }
 
-    .game-shell {
-      max-width: 870px;
-      margin: 0 auto;
-      padding: 8px 8px 14px;
-    }
-    @media (min-width: 640px) {
-      .game-shell { padding: 14px 16px 20px; }
+    .play-badges {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 10;
     }
   </style>
 </head>
 <body class="antialiased">
-  <div class="game-shell flex flex-col gap-2.5 sm:gap-3">
-    <!-- Compact HUD Header -->
-    <header class="comic-card px-2 py-1.5 sm:px-3.5 sm:py-2.5 flex items-center justify-between gap-1.5 sm:gap-2">
-      <div class="flex items-center gap-1 sm:gap-2 min-w-0">
-        <button id="menuBtn" type="button" title="Menu / Pause" aria-label="Open menu"
-          class="comic-btn w-11 h-11 flex items-center justify-center shrink-0" style="background:#ffd83d; color:#1e1b4b;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
-            <line x1="4" y1="6" x2="20" y2="6"/>
-            <line x1="4" y1="12" x2="20" y2="12"/>
-            <line x1="4" y1="18" x2="20" y2="18"/>
-          </svg>
-        </button>
-        <div id="scorePill" class="comic-pill px-2 py-0.5 text-center min-w-[58px] sm:min-w-[74px]" style="background:#ffe76e;">
-          <div class="text-[10px] sm:text-xs font-extrabold uppercase leading-none" style="color:#5c4400;">Score</div>
-          <div id="scoreEl" class="text-[13px] sm:text-base font-black tabular-nums leading-tight" style="color:#1e1b4b;">0</div>
+  <div class="game-shell">
+    <section class="comic-card w-full max-w-[446px] mx-auto p-2 sm:p-2.5">
+      <!-- Compact in-card HUD (hidden on Title Screen) -->
+      <div id="playHudBar" class="hidden flex items-center justify-between gap-1.5 pb-2">
+        <div class="flex items-center gap-1 sm:gap-1.5 min-w-0">
+          <button id="menuBtn" type="button" title="Menu / Pause" aria-label="Open menu"
+            class="comic-btn w-11 h-11 flex items-center justify-center shrink-0" style="background:#ffd83d; color:#1e1b4b;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+              <line x1="4" y1="6" x2="20" y2="6"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="18" x2="20" y2="18"/>
+            </svg>
+          </button>
+          <div class="comic-pill px-2 py-0.5 text-center min-w-[58px] sm:min-w-[74px]" style="background:#ffe76e;">
+            <div class="text-[10px] sm:text-xs font-extrabold uppercase leading-none" style="color:#5c4400;">Score</div>
+            <div id="scoreEl" class="text-[13px] sm:text-base font-black tabular-nums leading-tight" style="color:#1e1b4b;">0</div>
+          </div>
+          <div class="comic-pill px-2 py-0.5 text-center min-w-[58px] sm:min-w-[74px]" style="background:#9df5d0;">
+            <div class="text-[10px] sm:text-xs font-extrabold uppercase leading-none" style="color:#0a5239;">Best</div>
+            <div id="bestEl" class="text-[13px] sm:text-base font-black tabular-nums leading-tight" style="color:#1e1b4b;">0</div>
+          </div>
         </div>
-        <div class="comic-pill px-2 py-0.5 text-center min-w-[58px] sm:min-w-[74px]" style="background:#9df5d0;">
-          <div class="text-[10px] sm:text-xs font-extrabold uppercase leading-none" style="color:#0a5239;">Best</div>
-          <div id="bestEl" class="text-[13px] sm:text-base font-black tabular-nums leading-tight" style="color:#1e1b4b;">0</div>
-        </div>
-      </div>
 
-      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <button id="quickStageBtn" type="button" title="Choose sport stage" aria-label="Choose sport stage"
-          class="comic-btn h-11 min-w-[44px] px-2.5 flex items-center justify-center gap-1.5 text-xs font-black" style="background:#a5d8ff; color:#1e1b4b;">
-          <span id="stageEmojiEl" aria-hidden="true">⚽</span>
-          <span id="stageShortEl" class="hidden sm:inline">Pitch</span>
-        </button>
-        <button id="muteBtn" type="button" title="Toggle audio" aria-label="Toggle audio"
-          class="comic-btn w-11 h-11 flex items-center justify-center" style="background:#c4b5fd; color:#1e1b4b;">
-          <svg id="soundOnIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-          </svg>
-          <svg id="soundOffIcon" class="hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-            <line x1="23" y1="9" x2="17" y2="15"/>
-            <line x1="17" y1="9" x2="23" y2="15"/>
-          </svg>
-        </button>
-        <button id="settingsBtn" type="button" title="Settings" aria-label="Settings"
-          class="comic-btn w-11 h-11 flex items-center justify-center" style="background:#ffb3d1; color:#1e1b4b;">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Main Layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,446px)_minmax(0,1fr)] gap-3 items-start">
-      <section class="comic-card w-full max-w-[446px] mx-auto p-2 sm:p-2.5">
-        <div id="playHudBar" class="flex items-center justify-between gap-2 px-1 pb-2">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full"
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <div id="nextPill" class="inline-flex items-center gap-1 px-2 py-1 rounded-full"
             style="background:var(--paper-2); border:2px solid var(--ink);">
-            <span class="text-xs font-extrabold uppercase tracking-wide" style="color:var(--muted-ink);">Next</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-wide" style="color:var(--muted-ink);">Next</span>
             <canvas id="nextPreview" width="32" height="32" class="w-6 h-6 shrink-0"></canvas>
-            <span id="nextNameEl" class="text-xs font-black">Golf</span>
           </div>
-
-          <div class="flex items-center gap-1.5">
-            <span id="modeBadge" class="hidden px-2 py-0.5 rounded-full text-xs font-black uppercase"
-              style="background:#ffd83d; color:#1e1b4b; border:2px solid #1e1b4b;">Bouncy</span>
-            <div id="comboBadge" class="opacity-0 transition-opacity duration-150 px-2.5 py-0.5 rounded-xl text-xs font-black tabular-nums min-w-[44px] text-center"
-              style="background:#ff5ca8; color:#fff; border:2px solid #1e1b4b; box-shadow:0 2px 0 #1e1b4b;">
-              <span id="comboText">×2!</span>
-              <span class="combo-meter"><span id="comboMeterFill" class="combo-meter-fill"></span></span>
-            </div>
-          </div>
+          <button id="muteBtn" type="button" title="Toggle sound effects" aria-label="Toggle sound effects"
+            class="comic-btn w-11 h-11 flex items-center justify-center shrink-0" style="background:#c4b5fd; color:#1e1b4b;">
+            <svg id="soundOnIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            <svg id="soundOffIcon" class="hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/>
+              <line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+          </button>
         </div>
-
-        <div class="tank-frame">
-          <canvas id="gameCanvas"></canvas>
-          <div id="dangerBar" class="hidden pointer-events-none absolute top-0 left-0 right-0 z-10">
-            <div class="w-full h-2.5" style="background:rgba(30,27,75,0.52); border-bottom:2px solid #1e1b4b;">
-              <div id="dangerBarFill" class="h-full danger-pulse" style="width:0%; background:linear-gradient(90deg,#fb923c,#ff2a55); transition:width 60ms linear;"></div>
-            </div>
-            <div id="dangerCountdown" class="hidden mx-auto mt-1.5 w-fit px-2.5 py-0.5 rounded-full text-xs font-black tabular-nums"
-              style="background:#ff2a55; color:#fff; border:2px solid #1e1b4b; box-shadow:0 2px 0 #1e1b4b;">
-              FOUL! 2.0s
-            </div>
-          </div>
-          <div id="cancelDropHint" class="hidden pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 z-10 px-2.5 py-0.5 rounded-full text-xs font-black"
-            style="background:#1e1b4b; color:#fff8eb; border:2px solid #ffd83d; box-shadow:0 2px 0 rgba(30,27,75,0.6);">
-            Release to cancel
-          </div>
-
-          <!-- 1. START SCREEN -->
-          <div id="startOverlay" class="absolute inset-0 flex flex-col items-center justify-between p-3 text-center"
-            style="background: linear-gradient(180deg, rgba(30,27,75,0.06) 0%, rgba(30,27,75,0.0) 44%, rgba(30,27,75,0.34) 100%);">
-            <div class="pt-1.5 sm:pt-3 animate-float">
-              <div class="inline-block px-3 py-0.5 rounded-full text-xs font-black uppercase tracking-wider mb-1"
-                style="background:#ffd83d; color:#1e1b4b; border:2.5px solid #1e1b4b; box-shadow:0 2.5px 0 #1e1b4b;">
-                11 Sport Worlds!
-              </div>
-              <h1 class="title-sticker text-4xl sm:text-5xl font-black leading-[0.93]">
-                SPORTS<br/>MERGE!
-              </h1>
-            </div>
-
-            <div class="w-full max-w-[340px] flex flex-col gap-1.5 pb-0.5">
-              <div class="comic-card p-1.5 sm:p-2" style="background:rgba(255,250,240,0.94);">
-                <div class="flex items-center justify-between px-1 mb-0.5">
-                  <span class="text-xs font-extrabold uppercase tracking-wide" style="color:var(--muted-ink);">Stage (swipe →)</span>
-                  <button id="startAllStagesBtn" type="button" class="text-xs font-black underline" style="color:#3b48f5;">View all 11</button>
-                </div>
-                <div id="startStageRow" class="stage-strip"></div>
-                <div id="startStageLabel" class="text-xs font-black">⚽ Soccer Pitch</div>
-              </div>
-
-              <button id="playBtn" type="button"
-                class="comic-btn-lg w-full py-2.5 sm:py-3 px-6 text-xl font-black tracking-wide"
-                style="background:#38e2a3; color:#1e1b4b;">
-                ▶ PLAY!
-              </button>
-
-              <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
-                <button id="startSquadBtn" type="button"
-                  class="comic-btn py-2 px-3 text-xs font-black flex items-center justify-center gap-1"
-                  style="background:#ffe76e; color:#1e1b4b;">
-                  🏆 Ball Squad
-                </button>
-                <button id="startSettingsBtn" type="button"
-                  class="comic-btn py-2 px-3 text-xs font-black flex items-center justify-center gap-1"
-                  style="background:#a5d8ff; color:#1e1b4b;">
-                  🔊 Audio &amp; Settings
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 2. PAUSE MENU -->
-          <div id="menuOverlay" class="hidden absolute inset-0 flex items-center justify-center p-4 z-20"
-            style="background:rgba(30,27,75,0.52); backdrop-filter:blur(4px);">
-            <div class="animate-pop comic-card w-full max-w-[290px] p-4 text-center flex flex-col gap-2" style="background:var(--paper);">
-              <div class="flex items-center justify-between mb-1">
-                <h2 class="text-xl font-black">Paused</h2>
-                <button id="closeMenuBtn" type="button" aria-label="Resume game"
-                  class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black"
-                  style="background:#ffb3d1; color:#1e1b4b;">✕</button>
-              </div>
-              <button id="resumeBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black" style="background:#38e2a3;">▶ Resume</button>
-              <button id="menuRestartBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black" style="background:#ffe76e;">↻ Restart Run</button>
-              <button id="menuStagesBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black" style="background:#a5d8ff;">🏟️ 11 Sport Stages</button>
-              <button id="menuSquadBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black" style="background:#ffd3b6;">🏆 Ball Squad</button>
-              <button id="menuSettingsBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black" style="background:#c4b5fd;">⚙️ Settings &amp; Audio</button>
-              <button id="menuTitleBtn" type="button" class="comic-btn w-full py-2 text-xs font-black" style="background:#ffefd4;">🏠 Title Screen</button>
-            </div>
-          </div>
-
-          <!-- 3. 11 SPORT STAGES OVERLAY -->
-          <div id="stagesOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2.5 z-20"
-            style="background:rgba(30,27,75,0.58); backdrop-filter:blur(4px);">
-            <div class="animate-pop comic-card w-full max-w-[356px] max-h-[94%] overflow-hidden flex flex-col p-3 gap-2" style="background:var(--paper);">
-              <div class="flex items-center justify-between shrink-0 pb-1" style="border-bottom:2px dashed rgba(30,27,75,0.16);">
-                <div>
-                  <h2 class="text-lg font-black leading-none">11 Sport Stages</h2>
-                  <div class="text-xs font-bold mt-0.5" style="color:var(--muted-ink);">One custom arena for every ball</div>
-                </div>
-                <button id="closeStagesBtn" type="button" aria-label="Close stages"
-                  class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black shrink-0"
-                  style="background:#ffb3d1; color:#1e1b4b;">✕</button>
-              </div>
-              <div id="stagesList" class="grid grid-cols-1 gap-1.5 overflow-y-auto flex-1 min-h-0 pr-0.5"></div>
-            </div>
-          </div>
-
-          <!-- 4. SETTINGS & AUDIO DIAGNOSTICS OVERLAY -->
-          <div id="settingsOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2.5 z-20"
-            style="background:rgba(30,27,75,0.58); backdrop-filter:blur(4px);">
-            <div class="animate-pop comic-card w-full max-w-[356px] max-h-[94%] overflow-hidden flex flex-col p-3 gap-2" style="background:var(--paper);">
-              <div class="flex items-center justify-between shrink-0 pb-1" style="border-bottom:2px dashed rgba(30,27,75,0.16);">
-                <h2 class="text-lg font-black leading-none">Settings &amp; Audio</h2>
-                <button id="closeSettingsBtn" type="button" aria-label="Close settings"
-                  class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black shrink-0"
-                  style="background:#ffb3d1; color:#1e1b4b;">✕</button>
-              </div>
-
-              <div class="overflow-y-auto flex-1 min-h-0 pr-0.5 pb-1 flex flex-col gap-2">
-                <!-- Live Audio Status Banner -->
-                <div class="px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 text-xs font-bold"
-                  style="background:#eef6ff; border:2px solid var(--ink);">
-                  <span id="audioStatusEl" class="truncate">Audio: tap Test below</span>
-                  <span id="audioModeEl" class="px-2 py-0.5 rounded-full font-black shrink-0" style="background:#ffe76e; border:1.5px solid #1e1b4b;">Dual</span>
-                </div>
-
-                <!-- SFX Controls -->
-                <div class="p-2.5 rounded-xl flex flex-col gap-1.5" style="background:var(--paper-2); border:2px solid var(--ink);">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-black">Sport Sound Effects</span>
-                    <div class="flex items-center gap-2">
-                      <button id="testSoundBtn" type="button" class="comic-btn py-0.5 px-2.5 text-xs font-black" style="background:#ffe76e;">🔊 Test</button>
-                      <button id="sfxToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle sound effects" class="toggle-btn"><span class="knob"></span></button>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <input id="sfxVolSlider" type="range" min="0" max="100" value="90" aria-label="Sound effects volume" class="comic-slider flex-1" />
-                    <span id="sfxVolLabel" class="text-xs font-black tabular-nums w-9 text-right">90%</span>
-                  </div>
-                  <div class="text-[11px] font-bold leading-snug" style="color:var(--muted-ink);">
-                    Tests bounce + merge foley for your active sport stage.
-                  </div>
-                </div>
-
-                <!-- Gameplay Feel -->
-                <div class="p-2 rounded-xl flex flex-col gap-1.5" style="background:var(--paper-2); border:2px solid var(--ink);">
-                  <div class="text-xs font-black">Physics Feel</div>
-                  <div class="grid grid-cols-3 gap-1.5" id="physicsModeRow">
-                    <button type="button" data-mode="classic" class="comic-btn py-1.5 text-xs font-black">Classic</button>
-                    <button type="button" data-mode="bouncy" class="comic-btn py-1.5 text-xs font-black">Bouncy</button>
-                    <button type="button" data-mode="floaty" class="comic-btn py-1.5 text-xs font-black">Floaty</button>
-                  </div>
-                  <div class="flex items-center justify-between pt-0.5">
-                    <span class="text-xs font-black">Screen Shake</span>
-                    <button id="shakeToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle screen shake" class="toggle-btn"><span class="knob"></span></button>
-                  </div>
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-black">Aim Guide Line</span>
-                    <button id="guideToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle aim guide line" class="toggle-btn"><span class="knob"></span></button>
-                  </div>
-                </div>
-
-                <div id="iphoneTip" class="hidden text-xs font-bold leading-snug px-1" style="color:var(--muted-ink);">
-                  iPhone tip: flip off the Silent switch &amp; turn up Media volume if audio stays quiet in the app preview.
-                </div>
-
-                <div class="grid grid-cols-2 gap-1.5 pt-1" style="border-top:2px dashed rgba(30,27,75,0.2);">
-                  <button id="resetBestBtn" type="button" class="comic-btn py-1.5 px-2 text-xs font-black" style="background:#ffb3d1;">Reset Best</button>
-                  <button id="resetSquadBtn" type="button" class="comic-btn py-1.5 px-2 text-xs font-black" style="background:#ffd3b6;">Reset Squad</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 5. BALL SQUAD MODAL (with personalities!) -->
-          <div id="squadOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2.5 z-20"
-            style="background:rgba(30,27,75,0.58); backdrop-filter:blur(4px);">
-            <div class="animate-pop comic-card w-full max-w-[356px] max-h-[94%] overflow-hidden flex flex-col p-3 gap-2" style="background:var(--paper);">
-              <div class="flex items-center justify-between shrink-0 pb-1" style="border-bottom:2px dashed rgba(30,27,75,0.16);">
-                <div>
-                  <h2 class="text-lg font-black leading-none">Ball Squad</h2>
-                  <div id="squadModalCount" class="text-xs font-bold mt-0.5" style="color:var(--muted-ink);">1 / 11 discovered</div>
-                </div>
-                <button id="closeSquadBtn" type="button" aria-label="Close ball squad"
-                  class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black shrink-0"
-                  style="background:#ffb3d1; color:#1e1b4b;">✕</button>
-              </div>
-              <div id="squadModalGrid" class="grid grid-cols-1 gap-1.5 overflow-y-auto flex-1 min-h-0 pr-0.5"></div>
-            </div>
-          </div>
-
-          <!-- 6. GAME OVER OVERLAY -->
-          <div id="gameOverOverlay" class="hidden absolute inset-0 flex items-center justify-center p-4 z-20"
-            style="background:rgba(30,27,75,0.58); backdrop-filter:blur(4px);">
-            <div class="animate-pop comic-card w-full max-w-[295px] p-5 text-center" style="background:var(--paper);">
-              <div id="newBestBadge" class="hidden inline-block px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider mb-1"
-                style="background:#ffd83d; color:#1e1b4b; border:2px solid #1e1b4b;">★ New Best! ★</div>
-              <div id="whistleBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider mb-1"
-                style="background:#ff6b4a; color:#fff; border:2px solid #1e1b4b;">Whistle!</div>
-              <h2 class="text-2xl font-black tracking-tight">Out of Bounds!</h2>
-
-              <div class="grid grid-cols-2 gap-2.5 my-3.5">
-                <div class="comic-pill p-2.5" style="background:#ffe76e;">
-                  <div class="text-xs font-extrabold uppercase" style="color:#5c4400;">Score</div>
-                  <div id="finalScoreEl" class="text-xl font-black tabular-nums">0</div>
-                </div>
-                <div class="comic-pill p-2.5" style="background:#9df5d0;">
-                  <div class="text-xs font-extrabold uppercase" style="color:#0a5239;">Best</div>
-                  <div id="finalBestEl" class="text-xl font-black tabular-nums">0</div>
-                </div>
-              </div>
-
-              <div class="flex items-center justify-center gap-2 text-xs font-bold mb-3.5 px-3 py-2 rounded-xl"
-                style="background:#ffefd4; border:2px solid #1e1b4b;">
-                <span>Top ball:</span>
-                <canvas id="topBallPreview" width="32" height="32" class="w-6 h-6 shrink-0"></canvas>
-                <span id="topBallNameEl" class="font-black">Ping Pong</span>
-              </div>
-
-              <button id="playAgainBtn" type="button" class="comic-btn-lg w-full py-2.5 px-4 font-black text-base mb-2"
-                style="background:#38e2a3; color:#1e1b4b;">
-                Play Again!
-              </button>
-              <div class="grid grid-cols-2 gap-2">
-                <button id="overStagesBtn" type="button" class="comic-btn py-2 text-xs font-black" style="background:#a5d8ff;">🏟️ Stages</button>
-                <button id="overTitleBtn" type="button" class="comic-btn py-2 text-xs font-black" style="background:#ffefd4;">🏠 Title</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <p id="controlsHint" class="text-xs font-bold text-center mt-1.5 px-1" style="color:var(--muted-ink);">
-          Drag to aim · Release to drop · Drag up to cancel
-        </p>
-      </section>
-
-      <!-- Mobile Compact Evolution Chain Strip -->
-      <div class="lg:hidden comic-card w-full max-w-[446px] mx-auto px-2 py-1.5">
-        <div class="flex items-center justify-between px-1 mb-1">
-          <span class="text-[11px] font-black uppercase tracking-wide" style="color:var(--muted-ink);">Merge Chain</span>
-          <span id="mobileUnlockedCountEl" class="text-[11px] font-black px-2 py-0.5 rounded-full tabular-nums"
-            style="background:#ffe76e; color:#1e1b4b; border:1.5px solid #1e1b4b;">1 / 11</span>
-        </div>
-        <div id="mobileEvoStrip" class="evo-strip"></div>
       </div>
 
-      <!-- Desktop Side Panel -->
-      <aside class="hidden lg:flex flex-col gap-3 min-w-0">
-        <div class="comic-card p-4">
-          <div class="flex items-center justify-between mb-2.5">
-            <h2 class="text-sm font-black uppercase tracking-wide">Ball Squad &amp; Vibes</h2>
-            <span id="unlockedCountEl" class="text-xs font-extrabold px-2 py-0.5 rounded-full tabular-nums"
-              style="background:#ffe76e; color:#1e1b4b; border:2px solid #1e1b4b;">1 / 11</span>
+      <div class="tank-frame">
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="dangerBar" class="hidden pointer-events-none absolute top-0 left-0 right-0 z-10">
+          <div class="w-full h-2.5" style="background:rgba(30,27,75,0.52); border-bottom:2px solid #1e1b4b;">
+            <div id="dangerBarFill" class="h-full danger-pulse" style="width:0%; background:linear-gradient(90deg,#fb923c,#ff2a55); transition:width 60ms linear;"></div>
           </div>
-          <div id="evolutionGrid" class="grid grid-cols-1 gap-1.5 max-h-[540px] overflow-y-auto pr-0.5"></div>
+          <div id="dangerCountdown" class="hidden mx-auto mt-1.5 w-fit px-2.5 py-0.5 rounded-full text-xs font-black tabular-nums"
+            style="background:#ff2a55; color:#fff; border:2px solid #1e1b4b; box-shadow:0 2px 0 #1e1b4b;">
+            FOUL! 2.0s
+          </div>
         </div>
-      </aside>
-    </div>
+
+        <div id="floatingPlayBadges" class="hidden play-badges">
+          <span id="modeBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black uppercase"
+            style="background:#ffd83d; color:#1e1b4b; border:2px solid #1e1b4b; box-shadow:0 2px 0 #1e1b4b;">Bouncy</span>
+          <span></span>
+          <div id="comboBadge" class="opacity-0 transition-opacity duration-150 px-2.5 py-0.5 rounded-xl text-xs font-black tabular-nums min-w-[44px] text-center"
+            style="background:#ff5ca8; color:#fff; border:2px solid #1e1b4b; box-shadow:0 2px 0 #1e1b4b;">
+            <span id="comboText">×2!</span>
+            <span class="combo-meter"><span id="comboMeterFill" class="combo-meter-fill"></span></span>
+          </div>
+        </div>
+
+        <div id="cancelDropHint" class="hidden pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 z-10 px-2.5 py-0.5 rounded-full text-xs font-black"
+          style="background:#1e1b4b; color:#fff8eb; border:2px solid #ffd83d; box-shadow:0 2px 0 rgba(30,27,75,0.6);">
+          Release to cancel
+        </div>
+
+        <!-- 1. START SCREEN -->
+        <div id="startOverlay" class="absolute inset-0 flex flex-col items-center justify-between p-4 text-center"
+          style="background: linear-gradient(180deg, rgba(30,27,75,0.05) 0%, rgba(30,27,75,0.0) 50%, rgba(30,27,75,0.30) 100%);">
+          <div class="pt-3 animate-float flex flex-col items-center gap-1.5">
+            <div class="inline-block px-3 py-0.5 rounded-full text-xs font-black uppercase tracking-wider"
+              style="background:#ffd83d; color:#1e1b4b; border:2.5px solid #1e1b4b; box-shadow:0 2.5px 0 #1e1b4b;">
+              11 Sport Worlds!
+            </div>
+            <h1 class="title-sticker text-4xl sm:text-5xl font-black leading-[0.93]">
+              SPORTS<br/>MERGE!
+            </h1>
+            <div id="startBestPill" class="hidden px-3 py-0.5 rounded-full text-xs font-black tabular-nums"
+              style="background:#9df5d0; color:#1e1b4b; border:2px solid #1e1b4b; box-shadow:0 2px 0 #1e1b4b;">
+              🏆 Best: 0
+            </div>
+          </div>
+
+          <div class="w-full max-w-[295px] flex flex-col gap-2.5 pb-1">
+            <button id="endlessBtn" type="button"
+              class="comic-btn-lg w-full py-3 px-6 text-xl font-black tracking-wide"
+              style="background:#38e2a3; color:#1e1b4b;">
+              ♾️ Endless Play
+            </button>
+
+            <button id="storyBtn" type="button"
+              class="comic-btn w-full py-2.5 px-5 text-sm font-black flex items-center justify-center gap-2"
+              style="background:#ffe76e; color:#1e1b4b;">
+              <span>📖 Story Mode</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase"
+                style="background:#fffaf0; color:#5c4400; border:1.5px solid #1e1b4b;">TBD</span>
+            </button>
+
+            <button id="startSettingsBtn" type="button"
+              class="comic-btn w-full py-2.5 px-4 text-xs font-black flex items-center justify-center gap-1.5"
+              style="background:#a5d8ff; color:#1e1b4b;">
+              🔊 Audio &amp; Settings
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. PAUSE MENU -->
+        <div id="menuOverlay" class="hidden absolute inset-0 flex items-center justify-center p-4 z-20"
+          style="background:rgba(30,27,75,0.52); backdrop-filter:blur(4px);">
+          <div class="animate-pop comic-card w-full max-w-[290px] p-4 text-center flex flex-col gap-2" style="background:var(--paper);">
+            <div class="flex items-center justify-between mb-1">
+              <h2 class="text-xl font-black">Paused</h2>
+              <button id="closeMenuBtn" type="button" aria-label="Resume game"
+                class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black"
+                style="background:#ffb3d1; color:#1e1b4b;">✕</button>
+            </div>
+            <button id="resumeBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black" style="background:#38e2a3;">▶ Resume</button>
+            <button id="menuRestartBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black" style="background:#ffe76e;">↻ Restart Run</button>
+            <button id="menuStagesBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black" style="background:#a5d8ff;">🏟️ Switch Stage</button>
+            <button id="menuSettingsBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black" style="background:#c4b5fd;">🔊 Audio &amp; Settings</button>
+            <button id="menuTitleBtn" type="button" class="comic-btn w-full py-2 text-xs font-black" style="background:#ffefd4;">🏠 Title Screen</button>
+          </div>
+        </div>
+
+        <!-- 3. STAGE SELECT OVERLAY (Endless Play & Switch Stage) -->
+        <div id="stagesOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2.5 z-20"
+          style="background:rgba(30,27,75,0.58); backdrop-filter:blur(4px);">
+          <div class="animate-pop comic-card w-full max-w-[356px] max-h-[94%] overflow-hidden flex flex-col p-3 gap-2" style="background:var(--paper);">
+            <div class="flex items-center justify-between shrink-0 pb-1" style="border-bottom:2px dashed rgba(30,27,75,0.16);">
+              <div>
+                <h2 id="stagesTitleEl" class="text-lg font-black leading-none">Endless Play — Pick a Stage</h2>
+                <div id="stagesSubtitleEl" class="text-xs font-bold mt-0.5" style="color:var(--muted-ink);">Choose one of 11 arenas to start</div>
+              </div>
+              <button id="closeStagesBtn" type="button" aria-label="Close stages"
+                class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black shrink-0"
+                style="background:#ffb3d1; color:#1e1b4b;">✕</button>
+            </div>
+            <div id="stagesList" class="grid grid-cols-1 gap-1.5 overflow-y-auto flex-1 min-h-0 pr-0.5"></div>
+          </div>
+        </div>
+
+        <!-- 4. SETTINGS & AUDIO OVERLAY -->
+        <div id="settingsOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2.5 z-20"
+          style="background:rgba(30,27,75,0.58); backdrop-filter:blur(4px);">
+          <div class="animate-pop comic-card w-full max-w-[356px] max-h-[94%] overflow-hidden flex flex-col p-3 gap-2" style="background:var(--paper);">
+            <div class="flex items-center justify-between shrink-0 pb-1" style="border-bottom:2px dashed rgba(30,27,75,0.16);">
+              <h2 class="text-lg font-black leading-none">Audio &amp; Settings</h2>
+              <button id="closeSettingsBtn" type="button" aria-label="Close settings"
+                class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black shrink-0"
+                style="background:#ffb3d1; color:#1e1b4b;">✕</button>
+            </div>
+
+            <div class="overflow-y-auto flex-1 min-h-0 pr-0.5 pb-1 flex flex-col gap-2">
+              <!-- Live Audio Status Banner -->
+              <div class="px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 text-xs font-bold"
+                style="background:#eef6ff; border:2px solid var(--ink);">
+                <span id="audioStatusEl" class="truncate">Audio: tap Test below</span>
+                <span id="audioModeEl" class="px-2 py-0.5 rounded-full font-black shrink-0" style="background:#ffe76e; border:1.5px solid #1e1b4b;">Dual</span>
+              </div>
+
+              <!-- SFX Controls -->
+              <div class="p-2.5 rounded-xl flex flex-col gap-1.5" style="background:var(--paper-2); border:2px solid var(--ink);">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-black">Sport Sound Effects</span>
+                  <div class="flex items-center gap-2">
+                    <button id="testSoundBtn" type="button" class="comic-btn py-0.5 px-2.5 text-xs font-black" style="background:#ffe76e;">🔊 Test</button>
+                    <button id="sfxToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle sound effects" class="toggle-btn"><span class="knob"></span></button>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="sfxVolSlider" type="range" min="0" max="100" value="90" aria-label="Sound effects volume" class="comic-slider flex-1" />
+                  <span id="sfxVolLabel" class="text-xs font-black tabular-nums w-9 text-right">90%</span>
+                </div>
+                <div class="text-[11px] font-bold leading-snug" style="color:var(--muted-ink);">
+                  Tests bounce + merge foley for your active sport stage.
+                </div>
+              </div>
+
+              <!-- Gameplay Feel -->
+              <div class="p-2 rounded-xl flex flex-col gap-1.5" style="background:var(--paper-2); border:2px solid var(--ink);">
+                <div class="text-xs font-black">Physics Feel</div>
+                <div class="grid grid-cols-3 gap-1.5" id="physicsModeRow">
+                  <button type="button" data-mode="classic" class="comic-btn py-1.5 text-xs font-black">Classic</button>
+                  <button type="button" data-mode="bouncy" class="comic-btn py-1.5 text-xs font-black">Bouncy</button>
+                  <button type="button" data-mode="floaty" class="comic-btn py-1.5 text-xs font-black">Floaty</button>
+                </div>
+                <div class="flex items-center justify-between pt-0.5">
+                  <span class="text-xs font-black">Screen Shake</span>
+                  <button id="shakeToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle screen shake" class="toggle-btn"><span class="knob"></span></button>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-black">Aim Guide Line</span>
+                  <button id="guideToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle aim guide line" class="toggle-btn"><span class="knob"></span></button>
+                </div>
+              </div>
+
+              <div id="iphoneTip" class="hidden text-xs font-bold leading-snug px-1" style="color:var(--muted-ink);">
+                iPhone tip: flip off the Silent switch &amp; turn up Media volume if audio stays quiet in the app preview.
+              </div>
+
+              <div class="flex items-center justify-between pt-1.5" style="border-top:2px dashed rgba(30,27,75,0.2);">
+                <span class="text-xs font-bold" style="color:var(--muted-ink);">Saved best score</span>
+                <button id="resetBestBtn" type="button" class="comic-btn py-1.5 px-3 text-xs font-black" style="background:#ffb3d1;">Reset Best</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. STORY MODE (TBD) OVERLAY -->
+        <div id="storyOverlay" class="hidden absolute inset-0 flex items-center justify-center p-4 z-20"
+          style="background:rgba(30,27,75,0.58); backdrop-filter:blur(4px);">
+          <div class="animate-pop comic-card w-full max-w-[295px] p-5 text-center flex flex-col gap-2.5" style="background:var(--paper);">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-black uppercase"
+                style="background:#ffe76e; color:#5c4400; border:2px solid #1e1b4b;">TBD</span>
+              <button id="closeStoryBtn" type="button" aria-label="Close story mode"
+                class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black"
+                style="background:#ffb3d1; color:#1e1b4b;">✕</button>
+            </div>
+            <div class="text-4xl leading-none">📖</div>
+            <h2 class="text-2xl font-black tracking-tight">Story Mode</h2>
+            <p class="text-xs font-bold leading-snug" style="color:var(--muted-ink);">
+              A sport-by-sport campaign with fun challenges is coming soon! Jump into Endless Play in the meantime.
+            </p>
+            <button id="storyPlayEndlessBtn" type="button" class="comic-btn-lg w-full py-2.5 px-4 font-black text-base"
+              style="background:#38e2a3; color:#1e1b4b;">
+              ♾️ Play Endless
+            </button>
+          </div>
+        </div>
+
+        <!-- 6. GAME OVER OVERLAY -->
+        <div id="gameOverOverlay" class="hidden absolute inset-0 flex items-center justify-center p-4 z-20"
+          style="background:rgba(30,27,75,0.58); backdrop-filter:blur(4px);">
+          <div class="animate-pop comic-card w-full max-w-[295px] p-5 text-center" style="background:var(--paper);">
+            <div id="newBestBadge" class="hidden inline-block px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider mb-1"
+              style="background:#ffd83d; color:#1e1b4b; border:2px solid #1e1b4b;">★ New Best! ★</div>
+            <div id="whistleBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider mb-1"
+              style="background:#ff6b4a; color:#fff; border:2px solid #1e1b4b;">Whistle!</div>
+            <h2 class="text-2xl font-black tracking-tight">Out of Bounds!</h2>
+
+            <div class="grid grid-cols-2 gap-2.5 my-3.5">
+              <div class="comic-pill p-2.5" style="background:#ffe76e;">
+                <div class="text-xs font-extrabold uppercase" style="color:#5c4400;">Score</div>
+                <div id="finalScoreEl" class="text-xl font-black tabular-nums">0</div>
+              </div>
+              <div class="comic-pill p-2.5" style="background:#9df5d0;">
+                <div class="text-xs font-extrabold uppercase" style="color:#0a5239;">Best</div>
+                <div id="finalBestEl" class="text-xl font-black tabular-nums">0</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-2 text-xs font-bold mb-3.5 px-3 py-2 rounded-xl"
+              style="background:#ffefd4; border:2px solid #1e1b4b;">
+              <span>Top ball:</span>
+              <canvas id="topBallPreview" width="32" height="32" class="w-6 h-6 shrink-0"></canvas>
+              <span id="topBallNameEl" class="font-black">Ping Pong</span>
+            </div>
+
+            <button id="playAgainBtn" type="button" class="comic-btn-lg w-full py-2.5 px-4 font-black text-base mb-2"
+              style="background:#38e2a3; color:#1e1b4b;">
+              Play Again!
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="overStagesBtn" type="button" class="comic-btn py-2 text-xs font-black" style="background:#a5d8ff;">🏟️ Stages</button>
+              <button id="overTitleBtn" type="button" class="comic-btn py-2 text-xs font-black" style="background:#ffefd4;">🏠 Title</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p id="controlsHint" class="hidden text-xs font-bold text-center mt-1.5 px-1" style="color:var(--muted-ink);">
+        Drag to aim · Release to drop · Drag up to cancel
+      </p>
+    </section>
   </div>
 
   <script>
@@ -935,24 +877,22 @@
       const ctx = canvas.getContext('2d');
       const scoreEl = document.getElementById('scoreEl');
       const bestEl = document.getElementById('bestEl');
-      const stageEmojiEl = document.getElementById('stageEmojiEl');
-      const stageShortEl = document.getElementById('stageShortEl');
       const nextPreview = document.getElementById('nextPreview');
-      const nextNameEl = document.getElementById('nextNameEl');
+      const nextPill = document.getElementById('nextPill');
       const modeBadge = document.getElementById('modeBadge');
       const comboBadge = document.getElementById('comboBadge');
+      const floatingPlayBadges = document.getElementById('floatingPlayBadges');
       const dangerBar = document.getElementById('dangerBar');
 
       const startOverlay = document.getElementById('startOverlay');
-      const startStageRow = document.getElementById('startStageRow');
-      const startStageLabel = document.getElementById('startStageLabel');
+      const startBestPill = document.getElementById('startBestPill');
       const menuOverlay = document.getElementById('menuOverlay');
       const stagesOverlay = document.getElementById('stagesOverlay');
+      const stagesTitleEl = document.getElementById('stagesTitleEl');
+      const stagesSubtitleEl = document.getElementById('stagesSubtitleEl');
       const stagesList = document.getElementById('stagesList');
       const settingsOverlay = document.getElementById('settingsOverlay');
-      const squadOverlay = document.getElementById('squadOverlay');
-      const squadModalGrid = document.getElementById('squadModalGrid');
-      const squadModalCount = document.getElementById('squadModalCount');
+      const storyOverlay = document.getElementById('storyOverlay');
       const gameOverOverlay = document.getElementById('gameOverOverlay');
       const newBestBadge = document.getElementById('newBestBadge');
       const whistleBadge = document.getElementById('whistleBadge');
@@ -960,8 +900,6 @@
       const finalBestEl = document.getElementById('finalBestEl');
       const topBallPreview = document.getElementById('topBallPreview');
       const topBallNameEl = document.getElementById('topBallNameEl');
-      const evolutionGrid = document.getElementById('evolutionGrid');
-      const unlockedCountEl = document.getElementById('unlockedCountEl');
 
       const soundOnIcon = document.getElementById('soundOnIcon');
       const soundOffIcon = document.getElementById('soundOffIcon');
@@ -974,9 +912,7 @@
       const guideToggle = document.getElementById('guideToggle');
       const physicsModeRow = document.getElementById('physicsModeRow');
       const resetBestBtn = document.getElementById('resetBestBtn');
-      const resetSquadBtn = document.getElementById('resetSquadBtn');
       const menuBtn = document.getElementById('menuBtn');
-      const scorePill = document.getElementById('scorePill');
       const playHudBar = document.getElementById('playHudBar');
       const controlsHint = document.getElementById('controlsHint');
       const comboText = document.getElementById('comboText');
@@ -984,10 +920,9 @@
       const dangerBarFill = document.getElementById('dangerBarFill');
       const dangerCountdown = document.getElementById('dangerCountdown');
       const cancelDropHint = document.getElementById('cancelDropHint');
-      const mobileEvoStrip = document.getElementById('mobileEvoStrip');
-      const mobileUnlockedCountEl = document.getElementById('mobileUnlockedCountEl');
       const iphoneTip = document.getElementById('iphoneTip');
       const menuRestartBtn = document.getElementById('menuRestartBtn');
+      let stagePickerMode = 'start'; // 'start' | 'pause' | 'gameover'
       const isIOSLike = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       if (iphoneTip && isIOSLike) iphoneTip.classList.remove('hidden');
@@ -1026,238 +961,143 @@
         const st = getCurrentStage();
         document.documentElement.style.setProperty('--bg-a', st.bgA);
         document.documentElement.style.setProperty('--bg-b', st.bgB);
-        stageEmojiEl.textContent = st.emoji;
-        stageShortEl.textContent = st.short;
-        startStageLabel.textContent = `${st.emoji} ${st.name}`;
         const frame = document.querySelector('.tank-frame');
         if (frame) frame.style.background = st.tankBg;
         refreshStageUI();
       }
 
       // -------------------------------------------------------------
-      // SPORT FOLEY SFX ENGINE (No background music)
-      // Dual backend: layered Web Audio physical modeling + multi-harmonic
-      // PCM-WAV HTML5 <audio> fallback for iPhone / WKWebView resilience!
+      // REAL-SAMPLE SPORT SFX ENGINE (No background music)
+      // Loads 24 real recorded CC0/royalty-free MP3 samples from ./sfx/
+      // into Web Audio AudioBuffers for zero-latency pitch-shifted mixing
+      // (with HTML5 <audio> fallback while decoding or if WebAudio is paused).
       // -------------------------------------------------------------
+      const SFX_FILES = {
+        pingpong_bounce:   './sfx/pingpong_bounce.mp3',
+        pingpong_merge:    './sfx/pingpong_merge.mp3',
+        golf_bounce:       './sfx/golf_bounce.mp3',
+        golf_merge:        './sfx/golf_merge.mp3',
+        tennis_bounce:     './sfx/tennis_bounce.mp3',
+        tennis_merge:      './sfx/tennis_merge.mp3',
+        baseball_bounce:   './sfx/baseball_bounce.mp3',
+        baseball_merge:    './sfx/baseball_merge.mp3',
+        billiard_bounce:   './sfx/billiard_bounce.mp3',
+        billiard_merge:    './sfx/billiard_merge.mp3',
+        bowling_bounce:    './sfx/bowling_bounce.mp3',
+        bowling_merge:     './sfx/bowling_merge.mp3',
+        volleyball_bounce: './sfx/volleyball_bounce.mp3',
+        volleyball_merge:  './sfx/volleyball_merge.mp3',
+        soccer_bounce:     './sfx/soccer_bounce.mp3',
+        soccer_merge:      './sfx/soccer_merge.mp3',
+        basketball_bounce: './sfx/basketball_bounce.mp3',
+        basketball_merge:  './sfx/basketball_merge.mp3',
+        beachball_bounce:  './sfx/beachball_bounce.mp3',
+        beachball_merge:   './sfx/beachball_merge.mp3',
+        goldcup_bounce:    './sfx/goldcup_bounce.mp3',
+        goldcup_merge:     './sfx/goldcup_merge.mp3',
+        whistle:           './sfx/whistle.mp3',
+        crowd:             './sfx/crowd.mp3',
+      };
+      const TIER_SLUG = [
+        'pingpong', 'golf', 'tennis', 'baseball', 'billiard',
+        'bowling', 'volleyball', 'soccer', 'basketball', 'beachball', 'goldcup',
+      ];
+      const SFX_KEYS = Object.keys(SFX_FILES);
+
       let audioCtx = null;
       let masterGain = null;
       let compressor = null;
-      let noiseBuffer = null;
       let audioUnlocked = false;
+      const rawSfxBytes = {};
+      const sfxBuffers = {};
+      let preloadStarted = false;
       let lastBounceByTier = new Array(TIERS.length).fill(0);
       let lastWallBounceAt = 0;
-
-      // Pure-JS 16-bit PCM WAV data URI builder (zero external files!)
-      function buildWavDataUri(samples, sampleRate) {
-        const len = samples.length;
-        const buf = new ArrayBuffer(44 + len * 2);
-        const view = new DataView(buf);
-        const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
-        writeStr(0, 'RIFF');
-        view.setUint32(4, 36 + len * 2, true);
-        writeStr(8, 'WAVE');
-        writeStr(12, 'fmt ');
-        view.setUint32(16, 16, true);
-        view.setUint16(20, 1, true); // PCM
-        view.setUint16(22, 1, true); // mono
-        view.setUint32(24, sampleRate, true);
-        view.setUint32(28, sampleRate * 2, true);
-        view.setUint16(32, 2, true);
-        view.setUint16(34, 16, true);
-        writeStr(36, 'data');
-        view.setUint32(40, len * 2, true);
-        for (let i = 0; i < len; i++) {
-          const s = Math.max(-1, Math.min(1, samples[i]));
-          view.setInt16(44 + i * 2, s < 0 ? s * 32768 : s * 32767, true);
-        }
-        const bytes = new Uint8Array(buf);
-        let binary = '';
-        const chunk = 0x8000;
-        for (let i = 0; i < bytes.length; i += chunk) {
-          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
-        }
-        return 'data:audio/wav;base64,' + btoa(binary);
-      }
-
-      // Sport-specific multi-layer PCM WAV fallback (when Web Audio is suspended)
-      const wavSfxCache = {};
-      function getWavSportSfx(kind, tier = 0) {
-        const key = `${kind}_${tier}`;
-        if (wavSfxCache[key]) return wavSfxCache[key];
-        const sr = 16000;
-        const dur = kind === 'merge' ? 0.34 : (kind === 'whistle' ? 0.45 : (kind === 'drop' ? 0.11 : (tier === 10 ? 0.28 : 0.12)));
-        const len = Math.floor(sr * dur);
-        const out = new Float32Array(len);
-        let seed = 1337 + tier * 97;
-        const rand = () => { seed = (seed * 16807) % 2147483647; return (seed / 1073741823.5) - 1; };
-        let ph1 = 0, ph2 = 0, ph3 = 0;
-
-        for (let i = 0; i < len; i++) {
-          const sec = i / sr;
-          const t = i / len;
-          let s = 0;
-
-          if (kind === 'click') {
-            const f = 540 + (tier % 5) * 45;
-            ph1 += (Math.PI * 2 * f) / sr;
-            s = Math.sin(ph1) * Math.exp(-sec * 38) * 0.65;
-          } else if (kind === 'whistle') {
-            const vib = 2380 + Math.sin(sec * Math.PI * 2 * 30) * 145;
-            ph1 += (Math.PI * 2 * vib) / sr;
-            const env = sec < 0.02 ? sec / 0.02 : (sec < 0.32 ? 1 : Math.max(0, 1 - (sec - 0.32) / 0.13));
-            s = (Math.sin(ph1) * 0.55 + rand() * 0.12) * env;
-          } else if (kind === 'drop') {
-            const f = Math.max(120, 680 - tier * 42) * (1 - 0.45 * t);
-            ph1 += (Math.PI * 2 * f) / sr;
-            s = (Math.sin(ph1) * 0.35 + rand() * 0.28 * Math.exp(-sec * 42)) * Math.exp(-sec * 22);
-          } else if (kind === 'merge') {
-            if (tier === 0) {
-              // Double table tennis tock-tick
-              const hit = sec < 0.08 ? sec : (sec - 0.085);
-              if (hit >= 0) {
-                ph1 += (Math.PI * 2 * 1680) / sr; ph2 += (Math.PI * 2 * 2820) / sr;
-                s = (Math.sin(ph1) * 0.5 + Math.sin(ph2) * 0.3 + rand() * 0.25 * Math.exp(-hit * 140)) * Math.exp(-hit * 52);
-              }
-            } else if (tier === 1) {
-              // Golf crisp click + cup rattle
-              ph1 += (Math.PI * 2 * 2900) / sr; ph2 += (Math.PI * 2 * 1240) / sr;
-              s = (Math.sin(ph1) * 0.48 + rand() * 0.32) * Math.exp(-sec * 65);
-              if (sec > 0.12) s += Math.sin(ph2 * 0.7) * Math.exp(-(sec - 0.12) * 30) * 0.35;
-            } else if (tier === 3) {
-              // Baseball wood bat crack
-              ph1 += (Math.PI * 2 * 1650) / sr; ph2 += (Math.PI * 2 * 490) / sr;
-              s = (Math.sin(ph1) * 0.45 + Math.sin(ph2) * 0.35 + rand() * 0.45 * Math.exp(-sec * 80)) * Math.exp(-sec * 28);
-            } else if (tier === 4) {
-              // Billiard break clack cluster
-              for (const off of [0, 0.055, 0.11]) {
-                const h = sec - off;
-                if (h >= 0) {
-                  const f = off === 0 ? 2500 : (off < 0.09 ? 3100 : 2750);
-                  s += (Math.sin(h * Math.PI * 2 * f) * 0.45 + Math.sin(h * Math.PI * 2 * f * 1.48) * 0.25) * Math.exp(-h * 58);
-                }
-              }
-            } else if (tier === 5) {
-              // Bowling strike thud + pin clatter
-              ph1 += (Math.PI * 2 * (95 - 35 * t)) / sr;
-              s = Math.sin(ph1) * Math.exp(-sec * 16) * 0.65;
-              for (const off of [0.06, 0.10, 0.135, 0.18, 0.22]) {
-                const h = sec - off;
-                if (h >= 0) s += (Math.sin(h * Math.PI * 2 * (1200 + off * 3200)) * 0.28 + rand() * 0.2) * Math.exp(-h * 45);
-              }
-            } else if (tier === 10) {
-              // Trophy brass bell triad
-              const f = 523;
-              ph1 += (Math.PI * 2 * f) / sr; ph2 += (Math.PI * 2 * f * 1.5) / sr; ph3 += (Math.PI * 2 * f * 2) / sr;
-              s = (Math.sin(ph1) * 0.4 + Math.sin(ph2) * 0.3 + Math.sin(ph3) * 0.25) * Math.exp(-sec * 5.5);
-            } else {
-              // Sport pop + rising chord
-              const f = 220 + (10 - tier) * 35;
-              ph1 += (Math.PI * 2 * f * (1 - 0.35 * t)) / sr;
-              ph2 += (Math.PI * 2 * (tier >= 7 ? 523 : 659)) / sr;
-              s = Math.sin(ph1) * Math.exp(-sec * 22) * 0.48 + Math.sin(ph2) * Math.exp(-Math.max(0, sec - 0.05) * 14) * (sec > 0.05 ? 0.34 : 0) + rand() * 0.22 * Math.exp(-sec * 50);
-            }
-          } else {
-            // Bounce per sport!
-            if (tier === 0) {
-              ph1 += (Math.PI * 2 * 1640) / sr; ph2 += (Math.PI * 2 * 2820) / sr;
-              s = (Math.sin(ph1) * 0.52 + Math.sin(ph2) * 0.34 + rand() * 0.35 * Math.exp(-sec * 180)) * Math.exp(-sec * 58);
-            } else if (tier === 1) {
-              ph1 += (Math.PI * 2 * 3300) / sr; ph2 += (Math.PI * 2 * 1950) / sr;
-              s = (Math.sin(ph1) * 0.48 + Math.sin(ph2) * 0.32 + rand() * 0.42 * Math.exp(-sec * 220)) * Math.exp(-sec * 78);
-            } else if (tier === 2) {
-              ph1 += (Math.PI * 2 * (235 - 110 * t)) / sr;
-              s = (Math.sin(ph1) * 0.58 + rand() * 0.28 * Math.exp(-sec * 55)) * Math.exp(-sec * 28);
-            } else if (tier === 3) {
-              ph1 += (Math.PI * 2 * (300 - 190 * t)) / sr;
-              s = (Math.sin(ph1) * 0.62 + rand() * 0.32 * Math.exp(-sec * 75)) * Math.exp(-sec * 36);
-            } else if (tier === 4) {
-              ph1 += (Math.PI * 2 * 2440) / sr; ph2 += (Math.PI * 2 * 3630) / sr; ph3 += (Math.PI * 2 * 4890) / sr;
-              s = (Math.sin(ph1) * 0.42 + Math.sin(ph2) * 0.30 + Math.sin(ph3) * 0.18 + rand() * 0.3 * Math.exp(-sec * 240)) * Math.exp(-sec * 42);
-            } else if (tier === 5) {
-              ph1 += (Math.PI * 2 * (96 - 48 * t)) / sr; ph2 += (Math.PI * 2 * 220) / sr;
-              s = (Math.sin(ph1) * 0.72 + Math.sin(ph2) * 0.22 + rand() * 0.18 * Math.exp(-sec * 45)) * Math.exp(-sec * 14);
-            } else if (tier === 6) {
-              ph1 += (Math.PI * 2 * (340 - 165 * t)) / sr; ph2 += (Math.PI * 2 * 560) / sr;
-              s = (Math.sin(ph1) * 0.5 + Math.sin(ph2) * 0.22 + rand() * 0.32 * Math.exp(-sec * 70)) * Math.exp(-sec * 24);
-            } else if (tier === 7) {
-              ph1 += (Math.PI * 2 * (195 - 115 * t)) / sr;
-              s = (Math.sin(ph1) * 0.72 + rand() * 0.22 * Math.exp(-sec * 50)) * Math.exp(-sec * 19);
-            } else if (tier === 8) {
-              ph1 += (Math.PI * 2 * (245 - 125 * t)) / sr; ph2 += (Math.PI * 2 * (520 - 160 * t)) / sr;
-              s = (Math.sin(ph1) * 0.65 + Math.sin(ph2) * 0.24 + rand() * 0.18 * Math.exp(-sec * 110)) * Math.exp(-sec * 15);
-            } else if (tier === 9) {
-              const wobble = 140 + Math.sin(sec * Math.PI * 2 * 10) * 80;
-              ph1 += (Math.PI * 2 * wobble) / sr;
-              s = (Math.sin(ph1) * 0.62 + rand() * 0.14 * Math.exp(-sec * 65)) * Math.exp(-sec * 16);
-            } else {
-              ph1 += (Math.PI * 2 * 880) / sr; ph2 += (Math.PI * 2 * 1760) / sr; ph3 += (Math.PI * 2 * 2655) / sr;
-              s = (Math.sin(ph1) * 0.42 + Math.sin(ph2) * 0.3 + Math.sin(ph3) * 0.18) * Math.exp(-sec * 9);
-            }
-          }
-          out[i] = Math.max(-1, Math.min(1, s));
-        }
-        const uri = buildWavDataUri(out, sr);
-        wavSfxCache[key] = uri;
-        return uri;
-      }
-
-      function playHtmlWav(uri, vol) {
-        try {
-          if (typeof Audio === 'undefined' || vol <= 0.01) return;
-          const el = new Audio(uri);
-          el.volume = Math.max(0, Math.min(1, vol));
-          const p = el.play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
-        } catch (_) {}
-      }
+      let lastDangerTickAt = 0;
 
       function updateAudioStatusUI() {
         if (!audioStatusEl) return;
-        const waState = audioCtx ? audioCtx.state : 'uninit';
-        if (waState === 'running') {
-          audioStatusEl.textContent = 'Audio: Active (WebAudio Foley)';
-          audioModeEl.textContent = 'ON';
+        const decoded = Object.keys(sfxBuffers).length;
+        const fetched = Object.keys(rawSfxBytes).length;
+        const total = SFX_KEYS.length;
+        if (audioCtx && audioCtx.state === 'running' && decoded > 0) {
+          audioStatusEl.textContent = `Real SFX loaded (${decoded}/${total})`;
+          audioModeEl.textContent = decoded === total ? 'ON' : '...';
           audioModeEl.style.background = '#38e2a3';
-        } else {
-          audioStatusEl.textContent = `Audio: ${waState} (tap Test SFX)`;
+        } else if (fetched > 0) {
+          audioStatusEl.textContent = `Samples ready (${fetched}/${total}) — tap Test`;
           audioModeEl.textContent = 'TAP';
+          audioModeEl.style.background = '#ffe76e';
+        } else {
+          audioStatusEl.textContent = 'Loading real sport samples...';
+          audioModeEl.textContent = '...';
           audioModeEl.style.background = '#ffe76e';
         }
       }
 
+      function decodeSampleIfReady(key) {
+        if (!audioCtx || sfxBuffers[key] || !rawSfxBytes[key]) return;
+        try {
+          const copy = rawSfxBytes[key].slice(0);
+          const p = audioCtx.decodeAudioData(copy, (buf) => {
+            sfxBuffers[key] = buf;
+            updateAudioStatusUI();
+          }, () => {});
+          if (p && typeof p.then === 'function') {
+            p.then((buf) => {
+              if (buf && !sfxBuffers[key]) { sfxBuffers[key] = buf; updateAudioStatusUI(); }
+            }).catch(() => {});
+          }
+        } catch (_) {}
+      }
+
+      function preloadSfx() {
+        if (preloadStarted) return;
+        preloadStarted = true;
+        SFX_KEYS.forEach((key) => {
+          fetch(SFX_FILES[key])
+            .then((r) => (r.ok ? r.arrayBuffer() : null))
+            .then((ab) => {
+              if (!ab) return;
+              rawSfxBytes[key] = ab;
+              decodeSampleIfReady(key);
+              updateAudioStatusUI();
+            })
+            .catch(() => {});
+        });
+      }
+
+      function decodeAllReadySamples() {
+        SFX_KEYS.forEach(decodeSampleIfReady);
+      }
+
       function unlockAudio() {
-        // Flip iOS 17+ audio session to 'playback' so silent switch doesn't mute Web Audio!
         try {
           if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
             navigator.audioSession.type = 'playback';
           }
         } catch (_) {}
-
         try {
           if (!audioCtx) {
             const AC = window.AudioContext || window.webkitAudioContext;
             if (AC) {
               audioCtx = new AC();
               masterGain = audioCtx.createGain();
-              masterGain.gain.setValueAtTime(0.95, audioCtx.currentTime);
+              masterGain.gain.setValueAtTime(1.0, audioCtx.currentTime);
               if (audioCtx.createDynamicsCompressor) {
                 compressor = audioCtx.createDynamicsCompressor();
-                compressor.threshold.setValueAtTime(-10, audioCtx.currentTime);
-                compressor.ratio.setValueAtTime(4.5, audioCtx.currentTime);
+                compressor.threshold.setValueAtTime(-8, audioCtx.currentTime);
+                compressor.ratio.setValueAtTime(3.5, audioCtx.currentTime);
                 compressor.attack.setValueAtTime(0.002, audioCtx.currentTime);
                 masterGain.connect(compressor);
                 compressor.connect(audioCtx.destination);
               } else {
                 masterGain.connect(audioCtx.destination);
               }
-              const len = Math.floor(audioCtx.sampleRate * 0.65);
-              noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-              const data = noiseBuffer.getChannelData(0);
-              for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
             }
           }
           if (audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume().then(updateAudioStatusUI).catch(() => {});
+            audioCtx.resume().then(() => { decodeAllReadySamples(); updateAudioStatusUI(); }).catch(() => {});
           }
           if (!audioUnlocked && audioCtx) {
             const b = audioCtx.createBuffer(1, 1, 22050);
@@ -1267,340 +1107,131 @@
             src.start(0);
             audioUnlocked = true;
           }
+          decodeAllReadySamples();
         } catch (_) {}
+        preloadSfx();
         updateAudioStatusUI();
         return audioCtx;
       }
 
       function sfxGainValue() { return save.sfxOn ? (save.sfxVol / 100) : 0; }
 
-      function playTone(ac, type, freq, endFreq, dur, vol, delay = 0) {
-        if (!ac || !masterGain || vol <= 0.001) return;
+      function playSample(key, vol = 0.85, rate = 1.0, delay = 0, lowpassHz = 0) {
+        const gainAmt = vol * sfxGainValue();
+        if (gainAmt <= 0.005 || !SFX_FILES[key]) return;
+        const ac = unlockAudio();
+        const buf = sfxBuffers[key];
+        if (ac && ac.state === 'running' && buf) {
+          try {
+            const src = ac.createBufferSource();
+            src.buffer = buf;
+            src.playbackRate.setValueAtTime(Math.max(0.5, Math.min(2.0, rate)), ac.currentTime + delay);
+            const g = ac.createGain();
+            g.gain.setValueAtTime(Math.max(0, Math.min(1.4, gainAmt)), ac.currentTime + delay);
+            if (lowpassHz > 0) {
+              const flt = ac.createBiquadFilter();
+              flt.type = 'lowpass';
+              flt.frequency.setValueAtTime(lowpassHz, ac.currentTime + delay);
+              src.connect(flt); flt.connect(g);
+            } else {
+              src.connect(g);
+            }
+            g.connect(masterGain);
+            src.start(ac.currentTime + delay);
+            return;
+          } catch (_) {}
+        }
+        // HTML5 <audio> fallback (works even if AudioContext decode hasn't finished yet)
         try {
-          const t = ac.currentTime + delay;
-          const osc = ac.createOscillator();
-          const g = ac.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(Math.max(25, freq), t);
-          if (endFreq && endFreq !== freq) {
-            osc.frequency.exponentialRampToValueAtTime(Math.max(25, endFreq), t + dur);
+          if (typeof Audio !== 'undefined') {
+            const fire = () => {
+              const el = new Audio(SFX_FILES[key]);
+              el.volume = Math.max(0, Math.min(1, gainAmt));
+              try { el.playbackRate = Math.max(0.5, Math.min(2.0, rate)); } catch (_) {}
+              const p = el.play();
+              if (p && typeof p.catch === 'function') p.catch(() => {});
+            };
+            if (delay > 0.005) setTimeout(fire, Math.round(delay * 1000));
+            else fire();
           }
-          g.gain.setValueAtTime(0.0001, t);
-          g.gain.linearRampToValueAtTime(vol, t + Math.min(0.004, dur * 0.2));
-          g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-          osc.connect(g); g.connect(masterGain);
-          osc.start(t); osc.stop(t + dur + 0.02);
-        } catch (_) {}
-      }
-
-      function playNoise(ac, dur, vol, filterFreq, q = 1, delay = 0, filterType = 'bandpass', endFreq = 0) {
-        if (!ac || !masterGain || !noiseBuffer || vol <= 0.001) return;
-        try {
-          const t = ac.currentTime + delay;
-          const src = ac.createBufferSource();
-          src.buffer = noiseBuffer;
-          const flt = ac.createBiquadFilter();
-          flt.type = filterType;
-          flt.frequency.setValueAtTime(Math.max(60, filterFreq), t);
-          if (endFreq > 0) flt.frequency.exponentialRampToValueAtTime(Math.max(60, endFreq), t + dur);
-          flt.Q.setValueAtTime(q, t);
-          const g = ac.createGain();
-          g.gain.setValueAtTime(0.0001, t);
-          g.gain.linearRampToValueAtTime(vol, t + Math.min(0.004, dur * 0.18));
-          g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-          src.connect(flt); flt.connect(g); g.connect(masterGain);
-          src.start(t, Math.random() * 0.12); src.stop(t + dur + 0.025);
         } catch (_) {}
       }
 
       function playUiClick(pitch = 620) {
-        const vol = sfxGainValue();
-        if (vol <= 0) return;
-        const ac = unlockAudio();
-        if (ac && ac.state === 'running') {
-          playTone(ac, 'triangle', pitch, pitch * 1.18, 0.055, 0.24 * vol);
-          playNoise(ac, 0.018, 0.08 * vol, 2600, 2.2);
-        } else {
-          playHtmlWav(getWavSportSfx('click', Math.round(pitch) % 10), 0.34 * vol);
-        }
+        // Soft, crisp muted tap from real ping-pong / golf click sample
+        const r = 0.85 + Math.max(0, Math.min(0.4, (pitch - 440) / 800));
+        playSample('golf_bounce', 0.22, r, 0, 2600);
       }
 
-      // Layered acoustic release sound tailored to the released ball!
+      // Release sound: light, slightly muffled pitch-shifted tap of that exact ball!
       function playDropSfx(tier) {
-        const vol = sfxGainValue();
-        if (vol <= 0) return;
-        const ac = unlockAudio();
-        if (!ac || ac.state !== 'running') {
-          playHtmlWav(getWavSportSfx('drop', tier), 0.45 * vol);
-          return;
-        }
-        const j = 0.95 + Math.random() * 0.10;
-        if (tier === 0) {
-          // Ping Pong paddle flick + crisp celluloid tic
-          playNoise(ac, 0.045, 0.22 * vol, 2400 * j, 1.3, 0, 'bandpass', 4200);
-          playTone(ac, 'triangle', 1480 * j, 980 * j, 0.024, 0.18 * vol);
-        } else if (tier === 1) {
-          // Golf tee-flick swoosh + tiny click
-          playNoise(ac, 0.055, 0.24 * vol, 1800 * j, 1.2, 0, 'bandpass', 3600);
-          playTone(ac, 'sine', 2400 * j, 1800 * j, 0.018, 0.14 * vol);
-        } else if (tier === 2) {
-          // Tennis fuzzy toss whoosh
-          playNoise(ac, 0.075, 0.22 * vol, 980 * j, 0.9, 0, 'bandpass', 1650);
-          playTone(ac, 'sine', 340 * j, 220 * j, 0.05, 0.18 * vol);
-        } else if (tier === 3) {
-          // Baseball leather hand release
-          playNoise(ac, 0.08, 0.26 * vol, 720 * j, 0.9, 0, 'bandpass', 1250);
-          playTone(ac, 'triangle', 260 * j, 145 * j, 0.06, 0.22 * vol);
-        } else {
-          // 8-Ball slick baize zip + subtle cue tip click
-          playNoise(ac, 0.065, 0.20 * vol, 1600 * j, 1.6, 0, 'bandpass', 720);
-          playTone(ac, 'sine', 2280 * j, 2100 * j, 0.022, 0.18 * vol);
-        }
+        const slug = TIER_SLUG[Math.max(0, Math.min(TIER_SLUG.length - 1, tier))];
+        const rate = 1.12 + (Math.random() - 0.5) * 0.08;
+        playSample(`${slug}_bounce`, 0.30, rate, 0, 2400);
       }
 
-      // Authentic layered sport bounce foley!
-      // surface: 'floor' | 'wall' | 'ball'
-      function synthSportBounce(ac, tier, v, surface, delay = 0) {
-        const isWall = surface === 'wall';
-        const p = (0.94 + Math.random() * 0.12) * (isWall ? 1.09 : 1.0);
-        const bodyScale = isWall ? 0.85 : 1.0;
-
-        if (tier === 0) {
-          // PING PONG: unmistakable hollow celluloid *tock-tick*!
-          playNoise(ac, 0.009, 0.44 * v, 4300 * p, 2.2, delay, 'highpass');
-          playTone(ac, 'triangle', 1620 * p, 1480 * p, 0.028 * bodyScale, 0.36 * v, delay);
-          playTone(ac, 'sine', 2780 * p, 2560 * p, 0.022 * bodyScale, 0.28 * v, delay);
-          playNoise(ac, 0.022, 0.18 * v, 1950 * p, 4.5, delay);
-        } else if (tier === 1) {
-          // GOLF: ultra-crisp hard urethane *CLACK*!
-          playNoise(ac, 0.007, 0.50 * v, 4800 * p, 2.0, delay, 'highpass');
-          playTone(ac, 'triangle', 3450 * p, 2400 * p, 0.018, 0.30 * v, delay);
-          playTone(ac, 'sine', 1940 * p, 1320 * p, 0.024, 0.28 * v, delay);
-          playNoise(ac, 0.016, 0.24 * v, 2850 * p, 3.2, delay);
-        } else if (tier === 2) {
-          // TENNIS: pressurized fuzzy rubber *THWOP-POP*!
-          playTone(ac, 'sine', 240 * p, 118 * p, 0.072 * bodyScale, 0.46 * v, delay);
-          playTone(ac, 'triangle', 495 * p, 285 * p, 0.036, 0.18 * v, delay);
-          playNoise(ac, 0.042, 0.28 * v, 1150 * p, 1.5, delay);
-          playNoise(ac, 0.014, 0.16 * v, 2500 * p, 1.8, delay);
-        } else if (tier === 3) {
-          // BASEBALL: dense leather/cork dry *THWACK* (zero rubbery ring!)
-          playTone(ac, 'triangle', 310 * p, 90 * p, 0.048, 0.50 * v, delay);
-          playNoise(ac, 0.024, 0.40 * v, 1650 * p, 1.3, delay);
-          playNoise(ac, 0.010, 0.28 * v, 3200 * p, 1.6, delay);
-        } else if (tier === 4) {
-          // 8-BALL: glassy phenolic ivory *CLINK-CLACK*!
-          playNoise(ac, 0.006, 0.48 * v, 5400 * p, 2.2, delay, 'highpass');
-          playTone(ac, 'sine', 2420 * p, 2380 * p, 0.062, 0.34 * v, delay);
-          playTone(ac, 'sine', 3610 * p, 3540 * p, 0.048, 0.24 * v, delay);
-          playTone(ac, 'triangle', 4890 * p, 4760 * p, 0.030, 0.15 * v, delay);
-        } else if (tier === 5) {
-          // BOWLING: heavy lane *THUNK* + maple wood knock!
-          playTone(ac, 'sine', 96 * p, 42 * p, 0.16 * bodyScale, 0.68 * v, delay);
-          playTone(ac, 'triangle', 205 * p, 108 * p, 0.075, 0.30 * v, delay);
-          playNoise(ac, 0.055, 0.26 * v, 320 * p, 1.8, delay);
-          playNoise(ac, 0.012, 0.22 * v, 1750 * p, 2.6, delay);
-        } else if (tier === 6) {
-          // VOLLEYBALL: taut stitched-leather *BAP-BOOP*!
-          playTone(ac, 'sine', 345 * p, 162 * p, 0.088 * bodyScale, 0.48 * v, delay);
-          playTone(ac, 'triangle', 580 * p, 310 * p, 0.044, 0.22 * v, delay);
-          playNoise(ac, 0.022, 0.38 * v, 2300 * p, 1.4, delay);
-        } else if (tier === 7) {
-          // SOCCER: classic inflated panel *BOOF-THUD*!
-          playTone(ac, 'sine', 198 * p, 72 * p, 0.125 * bodyScale, 0.62 * v, delay);
-          playTone(ac, 'triangle', 320 * p, 138 * p, 0.055, 0.22 * v, delay);
-          playNoise(ac, 0.038, 0.28 * v, 820 * p, 1.3, delay);
-        } else if (tier === 8) {
-          // BASKETBALL: iconic hollow rubber dribble *BOING-THUMP*!
-          playTone(ac, 'sine', 248 * p, 118 * p, 0.145 * bodyScale, 0.62 * v, delay);
-          playTone(ac, 'triangle', 540 * p, 350 * p, 0.075, 0.24 * v, delay);
-          playNoise(ac, 0.014, 0.28 * v, 2900 * p, 1.8, delay);
-        } else if (tier === 9) {
-          // BEACH BALL: bouncy hollow vinyl *BWOMP-BOOP*!
-          playTone(ac, 'sine', 142 * p, 255 * p, 0.062, 0.38 * v, delay);
-          playTone(ac, 'sine', 255 * p, 108 * p, 0.115 * bodyScale, 0.42 * v, delay + 0.045);
-          playNoise(ac, 0.024, 0.18 * v, 1100 * p, 1.2, delay);
-        } else {
-          // GOLD CUP: resonant brass trophy *DING*!
-          playNoise(ac, 0.009, 0.28 * v, 4400 * p, 2.5, delay, 'highpass');
-          playTone(ac, 'sine', 880 * p, 876 * p, 0.34, 0.34 * v, delay);
-          playTone(ac, 'sine', 1762 * p, 1754 * p, 0.26, 0.22 * v, delay);
-          playTone(ac, 'triangle', 2650 * p, 2635 * p, 0.18, 0.14 * v, delay);
-        }
-      }
-
+      // Floor / Wall / Ball-vs-Ball real recorded sport impact!
       function playBallBounceSfx(tier, intensity, surface = 'floor', tierB = -1) {
         const vol = sfxGainValue();
         if (vol <= 0 || intensity < 0.06) return;
         const nowMs = performance.now();
-        const cooldownMs = (tier === 0 || tier === 1 || tier === 4) ? 32 : 52;
+        const cooldownMs = (tier === 0 || tier === 1 || tier === 4) ? 35 : 55;
         if (surface === 'wall') {
-          if (nowMs - lastWallBounceAt < 34) return;
+          if (nowMs - lastWallBounceAt < 38) return;
           lastWallBounceAt = nowMs;
         } else if (nowMs - lastBounceByTier[tier] < cooldownMs) {
           return;
         }
         lastBounceByTier[tier] = nowMs;
 
-        const ac = unlockAudio();
-        const v = Math.min(1, 0.22 + intensity * 0.78) * vol;
-        if (!ac || ac.state !== 'running') {
-          playHtmlWav(getWavSportSfx('bounce', tier), 0.44 * v);
-          return;
-        }
-        synthSportBounce(ac, tier, v, surface, 0);
-        // When two different sport balls collide, blend the second ball's material tap!
+        const slug = TIER_SLUG[Math.max(0, Math.min(TIER_SLUG.length - 1, tier))];
+        const v = Math.min(1.0, 0.24 + intensity * 0.76);
+        const jitter = 0.95 + Math.random() * 0.10;
+        const wallShift = surface === 'wall' ? 1.07 : 1.0;
+        playSample(`${slug}_bounce`, v, jitter * wallShift, 0);
+
+        // When two different sports collide, blend the second ball's real sample!
         if (surface === 'ball' && tierB >= 0 && tierB !== tier) {
-          synthSportBounce(ac, tierB, v * 0.62, 'ball', 0.005);
+          const slugB = TIER_SLUG[Math.max(0, Math.min(TIER_SLUG.length - 1, tierB))];
+          playSample(`${slugB}_bounce`, v * 0.58, (0.96 + Math.random() * 0.08), 0.008);
         }
       }
 
       function playHardBonkSqueak() {
-        const vol = sfxGainValue();
-        if (vol <= 0) return;
-        const ac = unlockAudio();
-        if (ac && ac.state === 'running') {
-          playTone(ac, 'sine', 780, 520, 0.055, 0.16 * vol);
-          playTone(ac, 'sine', 520, 880, 0.055, 0.14 * vol, 0.045);
-        }
+        // Real subtle muffled impact punch on big dizzy bonks
+        playSample('beachball_bounce', 0.38, 1.35, 0.01);
       }
 
-      let lastDangerTickAt = 0;
       function playDangerTick(urgency = 0) {
-        const vol = sfxGainValue();
-        if (vol <= 0) return;
         const nowMs = performance.now();
-        const gap = Math.max(190, 560 - urgency * 300);
+        const gap = Math.max(200, 560 - urgency * 300);
         if (nowMs - lastDangerTickAt < gap) return;
         lastDangerTickAt = nowMs;
-        const freq = 580 + urgency * 340;
-        const ac = unlockAudio();
-        if (ac && ac.state === 'running') {
-          playTone(ac, 'triangle', freq, freq * 0.96, 0.05, 0.12 * vol);
-          playTone(ac, 'triangle', freq * 1.25, freq * 1.2, 0.04, 0.07 * vol, 0.055);
-        } else {
-          playHtmlWav(getWavSportSfx('click', 4), 0.18 * vol);
-        }
+        playSample('goldcup_bounce', 0.16 + urgency * 0.12, 1.15 + urgency * 0.35, 0);
       }
 
-      // Signature sport transformation sound when two balls merge INTO `tier`!
+      // Signature real sport recording for the ball formed by the merge!
       function playMergeSfx(tier, comboCount, isJackpot = false) {
-        const vol = sfxGainValue();
-        if (vol <= 0) return;
-        const ac = unlockAudio();
-        if (!ac || ac.state !== 'running') {
-          playHtmlWav(getWavSportSfx('merge', tier), Math.min(0.85, 0.62 * vol));
-          return;
-        }
-        const pitchBoost = 1 + Math.min(comboCount - 1, 5) * 0.045;
-
+        const slug = TIER_SLUG[Math.max(0, Math.min(TIER_SLUG.length - 1, tier))];
+        const rate = 1.0 + Math.min(comboCount - 1, 5) * 0.035;
         if (isJackpot) {
-          // GOLD CUP + GOLD CUP SUPERNOVA FANFARE!
-          [523, 659, 784, 1046, 1319].forEach((f, i) => {
-            playTone(ac, 'triangle', f, f * 1.01, 0.55, 0.30 * vol, i * 0.065);
-            playTone(ac, 'sine', f * 2, f * 1.99, 0.42, 0.16 * vol, i * 0.065);
-          });
-          playNoise(ac, 0.9, 0.28 * vol, 1250, 0.65, 0.06);
-          playNoise(ac, 0.65, 0.20 * vol, 2400, 0.85, 0.18);
+          playSample('goldcup_merge', 1.0, 1.0, 0);
+          playSample('goldcup_bounce', 0.75, 1.25, 0.18);
+          playSample('crowd', 0.85, 1.0, 0.08);
           return;
         }
-
-        if (tier === 0) {
-          // Ping Pong quick rally
-          synthSportBounce(ac, 0, 0.72 * vol, 'floor', 0);
-          synthSportBounce(ac, 0, 0.58 * vol, 'wall', 0.085);
-        } else if (tier === 1) {
-          // Golf crisp driver *PING-CLACK* + happy cup *plop-rattle*!
-          synthSportBounce(ac, 1, 0.85 * vol, 'floor', 0);
-          playTone(ac, 'sine', 1280 * pitchBoost, 1180 * pitchBoost, 0.075, 0.22 * vol, 0.005);
-          playTone(ac, 'triangle', 740 * pitchBoost, 520 * pitchBoost, 0.055, 0.24 * vol, 0.12);
-          playTone(ac, 'triangle', 1050 * pitchBoost, 860 * pitchBoost, 0.045, 0.18 * vol, 0.175);
-        } else if (tier === 2) {
-          // Tennis racket *THWACK!* (string-bed ping + fuzzy pop)
-          synthSportBounce(ac, 2, 0.88 * vol, 'floor', 0);
-          playTone(ac, 'triangle', 420 * pitchBoost, 580 * pitchBoost, 0.11, 0.26 * vol, 0.01);
-          playNoise(ac, 0.065, 0.36 * vol, 1850 * pitchBoost, 1.5, 0);
-          playTone(ac, 'sine', 659 * pitchBoost, 665 * pitchBoost, 0.14, 0.20 * vol, 0.055);
-        } else if (tier === 3) {
-          // Baseball classic wooden bat **CRACK!!** + brief crowd roar
-          playNoise(ac, 0.018, 0.58 * vol, 2600, 1.4, 0);
-          playTone(ac, 'triangle', 1750 * pitchBoost, 820, 0.052, 0.42 * vol, 0);
-          playTone(ac, 'triangle', 495 * pitchBoost, 340, 0.09, 0.38 * vol, 0);
-          playNoise(ac, 0.32, 0.22 * vol, 1100, 0.75, 0.045);
-        } else if (tier === 4) {
-          // 8-Ball billiard **BREAK!** (cue crack + scattering ivory clacks!)
-          playNoise(ac, 0.012, 0.55 * vol, 4800, 1.8, 0, 'highpass');
-          [0, 0.048, 0.092, 0.145].forEach((d, idx) => {
-            synthSportBounce(ac, 4, (0.85 - idx * 0.14) * vol, idx % 2 === 0 ? 'ball' : 'wall', d);
-          });
-        } else if (tier === 5) {
-          // Bowling **STRIKE!!** (heavy roll impact + crashing wooden pins!)
-          synthSportBounce(ac, 5, 0.95 * vol, 'floor', 0);
-          [0.055, 0.088, 0.118, 0.155, 0.195, 0.24].forEach((d, idx) => {
-            const pf = 920 + ((idx * 370) % 1400);
-            playNoise(ac, 0.055, (0.34 - idx * 0.03) * vol, pf, 2.2, d);
-            playTone(ac, 'triangle', pf * 0.9, pf * 0.62, 0.065, 0.22 * vol, d);
-          });
-        } else if (tier === 6) {
-          // Volleyball crisp **SPIKE!** (palm slap + sunny ring!)
-          playNoise(ac, 0.032, 0.48 * vol, 2600, 1.2, 0);
-          synthSportBounce(ac, 6, 0.85 * vol, 'floor', 0);
-          playTone(ac, 'sine', 523 * pitchBoost, 784 * pitchBoost, 0.16, 0.24 * vol, 0.045);
-          playTone(ac, 'sine', 784 * pitchBoost, 1046 * pitchBoost, 0.18, 0.20 * vol, 0.095);
-        } else if (tier === 7) {
-          // Soccer **KICK & NET SWISH** + mini crowd swell!
-          synthSportBounce(ac, 7, 0.95 * vol, 'floor', 0);
-          playNoise(ac, 0.13, 0.24 * vol, 1400, 1.1, 0.05, 'bandpass', 2900);
-          playNoise(ac, 0.34, 0.22 * vol, 950, 0.7, 0.08);
-          playTone(ac, 'triangle', 392 * pitchBoost, 523 * pitchBoost, 0.16, 0.22 * vol, 0.08);
-        } else if (tier === 8) {
-          // Basketball rim clink + crisp nylon **SWISHHH!!**
-          synthSportBounce(ac, 8, 0.82 * vol, 'floor', 0);
-          playTone(ac, 'sine', 1120, 980, 0.05, 0.18 * vol, 0.045);
-          playNoise(ac, 0.22, 0.42 * vol, 2100, 1.4, 0.065, 'bandpass', 5200);
-          playNoise(ac, 0.30, 0.20 * vol, 1100, 0.75, 0.14);
-        } else if (tier === 9) {
-          // Beach Ball bouncy **BOING + TROPICAL SPLASH!**
-          synthSportBounce(ac, 9, 0.90 * vol, 'floor', 0);
-          playNoise(ac, 0.22, 0.30 * vol, 3200, 0.8, 0.05, 'bandpass', 1100);
-          [587, 740, 880].forEach((f, i) => playTone(ac, 'sine', f * pitchBoost, f * pitchBoost, 0.18, 0.20 * vol, 0.06 + i * 0.045));
-        } else {
-          // GOLD CUP: trophy gong + champion fanfare + crowd cheer!
-          synthSportBounce(ac, 10, 0.95 * vol, 'floor', 0);
-          [523, 659, 784, 1046].forEach((f, i) => playTone(ac, 'triangle', f * pitchBoost, f * pitchBoost * 1.01, 0.36, 0.24 * vol, 0.04 + i * 0.055));
-          playNoise(ac, 0.48, 0.24 * vol, 1200, 0.7, 0.08);
-        }
-
-        // Extra celebratory crowd burst on chain combos!
-        if (comboCount >= 2) {
-          playNoise(ac, 0.28, Math.min(0.24, 0.09 + comboCount * 0.03) * vol, 1300, 0.75, 0.05);
-          playTone(ac, 'sine', 440 * pitchBoost * 1.5, 440 * pitchBoost * 1.5, 0.12, 0.14 * vol, 0.04);
+        playSample(`${slug}_merge`, 0.95, rate, 0);
+        if (comboCount >= 2 || tier >= 7) {
+          playSample('crowd', Math.min(0.65, 0.25 + comboCount * 0.09), 1.0, 0.08);
         }
       }
 
       function playWhistleGameOverSfx() {
-        const vol = sfxGainValue();
-        if (vol <= 0) return;
-        const ac = unlockAudio();
-        if (!ac || ac.state !== 'running') {
-          playHtmlWav(getWavSportSfx('whistle', 0), 0.50 * vol);
-          return;
-        }
-        // Crisp pea-whistle (modulated dual sine + airy breath noise) + warm arena buzzer tail!
-        const t = ac.currentTime;
-        const osc = ac.createOscillator(), lfo = ac.createOscillator(), lfoG = ac.createGain(), g = ac.createGain();
-        osc.type = 'sine'; osc.frequency.setValueAtTime(2480, t); osc.frequency.linearRampToValueAtTime(2320, t + 0.42);
-        lfo.frequency.setValueAtTime(30, t); lfoG.gain.setValueAtTime(115, t);
-        lfo.connect(lfoG); lfoG.connect(osc.frequency);
-        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.26 * vol, t + 0.02);
-        g.gain.setValueAtTime(0.24 * vol, t + 0.34); g.gain.exponentialRampToValueAtTime(0.001, t + 0.50);
-        osc.connect(g); g.connect(masterGain);
-        osc.start(t); lfo.start(t); osc.stop(t + 0.52); lfo.stop(t + 0.52);
-        playNoise(ac, 0.46, 0.14 * vol, 2600, 1.5, 0.01);
-        // Short arena horn buzzer tail
-        playTone(ac, 'sawtooth', 165, 152, 0.34, 0.10 * vol, 0.46);
-        playNoise(ac, 0.42, 0.14 * vol, 620, 0.65, 0.42);
+        playSample('whistle', 0.92, 1.0, 0);
       }
+
+      // Start fetching real samples immediately so they're decoded and ready!
+      preloadSfx();
 
       // -------------------------------------------------------------
       // Cel-Shaded Sports Ball Art + 11 Unique Personalities!
@@ -2406,84 +2037,40 @@
         scoreEl.textContent = score.toLocaleString();
         if (score > save.best) { save.best = score; newBestThisRun = true; persistSave(); }
         bestEl.textContent = save.best.toLocaleString();
+        if (startBestPill) {
+          startBestPill.classList.toggle('hidden', save.best <= 0);
+          startBestPill.textContent = `🏆 Best: ${save.best.toLocaleString()}`;
+        }
       }
       function updateNextUI() {
         renderMiniBall(nextPreview, nextTier);
-        nextNameEl.textContent = TIERS[nextTier].name;
+        if (nextPill) nextPill.title = `Next: ${TIERS[nextTier].name}`;
       }
 
-      function buildSquadLists() {
-        [evolutionGrid, squadModalGrid].forEach((container) => {
-          if (!container) return;
-          container.innerHTML = '';
-          TIERS.forEach((t, i) => {
-            const item = document.createElement('div');
-            item.className = 'flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl transition-opacity duration-200';
-            item.style.background = 'var(--paper-2)'; item.style.border = '2px solid var(--ink)';
-            const c = document.createElement('canvas'); c.width = 36; c.height = 36; c.className = 'w-8 h-8 shrink-0';
-            renderMiniBall(c, i);
-            const info = document.createElement('div'); info.className = 'min-w-0 flex-1 leading-tight';
-            info.innerHTML = `<div class="text-xs font-black truncate">${i + 1}. ${t.name}</div><div class="text-xs font-bold truncate" style="color:var(--muted-ink);">${t.vibe} · ${t.score} pts</div>`;
-            item.appendChild(c); item.appendChild(info); container.appendChild(item);
-          });
-        });
-        if (mobileEvoStrip) {
-          mobileEvoStrip.innerHTML = '';
-          TIERS.forEach((t, i) => {
-            const node = document.createElement('div');
-            node.className = 'evo-node';
-            node.dataset.tier = String(i);
-            const c = document.createElement('canvas'); c.width = 30; c.height = 30; c.className = 'w-7 h-7';
-            renderMiniBall(c, i);
-            const lbl = document.createElement('span');
-            lbl.className = 'text-[9px] font-black leading-none mt-0.5 whitespace-nowrap';
-            lbl.textContent = String(i + 1);
-            node.appendChild(c); node.appendChild(lbl);
-            node.title = `${i + 1}. ${t.name} (${t.vibe})`;
-            mobileEvoStrip.appendChild(node);
-            if (i < TIERS.length - 1) {
-              const arr = document.createElement('span');
-              arr.className = 'text-[10px] font-black shrink-0';
-              arr.style.color = 'var(--muted-ink)';
-              arr.textContent = '›';
-              mobileEvoStrip.appendChild(arr);
-            }
-          });
+      function openStagePicker(mode) {
+        stagePickerMode = mode;
+        if (stagesTitleEl && stagesSubtitleEl) {
+          if (mode === 'pause') {
+            stagesTitleEl.textContent = 'Switch Stage';
+            stagesSubtitleEl.textContent = 'Change arena & keep playing';
+          } else if (mode === 'gameover') {
+            stagesTitleEl.textContent = 'Pick Next Stage';
+            stagesSubtitleEl.textContent = 'Choose an arena to start a new run';
+          } else {
+            stagesTitleEl.textContent = 'Endless Play';
+            stagesSubtitleEl.textContent = 'Pick one of 11 arenas to start';
+          }
         }
-        refreshSquadUI();
-      }
-      function refreshSquadUI() {
-        const unlocked = Math.max(save.bestTier, screen === 'playing' || screen === 'paused' || screen === 'gameover' ? highestThisRun : 0);
-        if (unlockedCountEl) unlockedCountEl.textContent = `${unlocked + 1} / ${TIERS.length}`;
-        if (mobileUnlockedCountEl) mobileUnlockedCountEl.textContent = `${unlocked + 1} / ${TIERS.length}`;
-        if (squadModalCount) squadModalCount.textContent = `${unlocked + 1} / ${TIERS.length} discovered`;
-        [evolutionGrid, squadModalGrid].forEach((container) => {
-          if (!container) return;
-          Array.from(container.children).forEach((el, i) => {
-            el.style.opacity = i <= unlocked ? '1' : '0.45';
-            el.style.filter = i <= unlocked ? 'none' : 'grayscale(0.68)';
-          });
-        });
-        if (mobileEvoStrip) {
-          Array.from(mobileEvoStrip.querySelectorAll('.evo-node')).forEach((el) => {
-            const tier = Number(el.dataset.tier);
-            el.style.opacity = tier <= unlocked ? '1' : '0.4';
-            el.style.filter = tier <= unlocked ? 'none' : 'grayscale(0.75)';
-          });
-        }
+        refreshStageUI();
+        modalStack = 'stages';
+        syncOverlays();
+        unlockAudio();
+        playUiClick(600);
       }
 
       function buildStagePickers() {
-        startStageRow.innerHTML = '';
         stagesList.innerHTML = '';
         STAGES.forEach((st) => {
-          const chip = document.createElement('button');
-          chip.type = 'button'; chip.dataset.stage = st.id;
-          chip.className = 'stage-chip text-xl'; chip.style.background = st.swatch;
-          chip.title = st.name; chip.setAttribute('aria-label', st.name); chip.textContent = st.emoji;
-          chip.addEventListener('click', () => selectStage(st.id));
-          startStageRow.appendChild(chip);
-
           const row = document.createElement('button');
           row.type = 'button'; row.dataset.stage = st.id;
           row.className = 'comic-btn p-2 flex items-center gap-2.5 text-left w-full';
@@ -2494,32 +2081,28 @@
               <div class="text-xs font-black truncate">${st.name}</div>
               <div class="text-xs font-bold leading-snug" style="color:var(--muted-ink);">${st.desc}</div>
             </div>
-            <span class="stage-check text-xs font-black px-2 py-0.5 rounded-full hidden shrink-0" style="background:#38e2a3; border:2px solid #1e1b4b;">ON</span>
+            <span class="stage-check text-xs font-black px-2 py-0.5 rounded-full hidden shrink-0" style="background:#38e2a3; border:2px solid #1e1b4b;">${stagePickerMode === 'pause' ? 'ON' : 'PLAY'}</span>
           `;
-          row.addEventListener('click', () => { selectStage(st.id); closeModals(); });
+          row.addEventListener('click', () => {
+            selectStage(st.id);
+            if (stagePickerMode === 'start' || stagePickerMode === 'gameover') {
+              startNewGame();
+            } else {
+              closeModals();
+            }
+          });
           stagesList.appendChild(row);
         });
         refreshStageUI();
       }
       function refreshStageUI() {
-        let activeChip = null;
-        Array.from(startStageRow.children).forEach((el) => {
-          const isAct = el.dataset.stage === save.stageId;
-          el.classList.toggle('active', isAct);
-          if (isAct) activeChip = el;
-        });
-        if (activeChip) {
-          const behavior = hasScrolledStageOnce ? 'smooth' : 'auto';
-          requestAnimationFrame(() => {
-            const targetLeft = activeChip.offsetLeft - (startStageRow.clientWidth - activeChip.offsetWidth) / 2;
-            startStageRow.scrollTo({ left: Math.max(0, targetLeft), behavior });
-          });
-          hasScrolledStageOnce = true;
-        }
         Array.from(stagesList.children).forEach((el) => {
           const active = el.dataset.stage === save.stageId;
           const badge = el.querySelector('.stage-check');
-          if (badge) badge.classList.toggle('hidden', !active);
+          if (badge) {
+            badge.textContent = stagePickerMode === 'pause' ? 'ON' : 'LAST';
+            badge.classList.toggle('hidden', !active);
+          }
           el.style.background = active ? '#ffe76e' : 'var(--paper-2)';
         });
       }
@@ -2557,7 +2140,6 @@
               discoveryBanner = { tier, life: 0, maxLife: 2.4 };
             }
           }
-          refreshSquadUI();
         }
         return b;
       }
@@ -2591,7 +2173,7 @@
         score = 0; highestThisRun = 0; dropsThisRun = 0;
         resetRunVisuals();
         populateTitleDemoBalls();
-        updateScoreUI(); refreshSquadUI(); syncOverlays();
+        updateScoreUI(); syncOverlays();
       }
 
       function startNewGame() {
@@ -2605,7 +2187,7 @@
         if (currentTier > highestThisRun) highestThisRun = currentTier;
         aimX = clampAim(WORLD_W / 2, currentTier);
         screen = 'playing'; modalStack = null; syncOverlays();
-        updateScoreUI(); updateNextUI(); refreshSquadUI();
+        updateScoreUI(); updateNextUI();
       }
 
       function setBallMood(b, mood, dur) {
@@ -2721,7 +2303,7 @@
         if (currentTier > save.bestTier) { save.bestTier = currentTier; persistSave(); }
         if (currentTier > highestThisRun) highestThisRun = currentTier;
         aimX = clampAim(aimX, currentTier); cooldown = DROP_COOLDOWN;
-        updateNextUI(); refreshSquadUI();
+        updateNextUI();
       }
 
       function spawnPopup(x, y, text, color, size, maxLife) {
@@ -3163,16 +2745,15 @@
 
       function syncOverlays() {
         const onStart = (screen === 'start');
-        if (menuBtn) menuBtn.classList.toggle('hidden', onStart);
-        if (scorePill) scorePill.classList.toggle('hidden', onStart);
         if (playHudBar) playHudBar.classList.toggle('hidden', onStart);
+        if (floatingPlayBadges) floatingPlayBadges.classList.toggle('hidden', onStart);
         if (controlsHint) controlsHint.classList.toggle('hidden', onStart);
         startOverlay.classList.toggle('hidden', !onStart || modalStack !== null);
         menuOverlay.classList.toggle('hidden', screen !== 'paused' || modalStack !== null);
         gameOverOverlay.classList.toggle('hidden', screen !== 'gameover' || modalStack !== null);
         stagesOverlay.classList.toggle('hidden', modalStack !== 'stages');
         settingsOverlay.classList.toggle('hidden', modalStack !== 'settings');
-        squadOverlay.classList.toggle('hidden', modalStack !== 'squad');
+        if (storyOverlay) storyOverlay.classList.toggle('hidden', modalStack !== 'story');
         if (screen !== 'paused' || modalStack !== null) resetRestartConfirm();
         if (screen !== 'playing' || modalStack !== null) {
           leftHeld = false; rightHeld = false;
@@ -3282,7 +2863,7 @@
           return;
         }
         if (screen === 'start' && !modalStack && (e.code === 'Enter' || e.code === 'Space') && !e.repeat) {
-          e.preventDefault(); startNewGame(); return;
+          e.preventDefault(); openStagePicker('start'); return;
         }
         if (screen !== 'playing' || modalStack) return;
         if (e.code === 'ArrowLeft' || e.code === 'KeyA') leftHeld = true;
@@ -3301,13 +2882,10 @@
         if (screen === 'start') return;
         screen = (screen === 'paused') ? 'playing' : 'paused'; syncOverlays();
       });
-      document.getElementById('quickStageBtn').addEventListener('click', () => openModal('stages'));
-      document.getElementById('settingsBtn').addEventListener('click', () => openModal('settings'));
       document.getElementById('muteBtn').addEventListener('click', toggleMuteAll);
 
-      document.getElementById('playBtn').addEventListener('click', startNewGame);
-      document.getElementById('startAllStagesBtn').addEventListener('click', () => { modalStack = 'stages'; syncOverlays(); playUiClick(600); });
-      document.getElementById('startSquadBtn').addEventListener('click', () => { modalStack = 'squad'; syncOverlays(); playUiClick(600); });
+      document.getElementById('endlessBtn').addEventListener('click', () => openStagePicker('start'));
+      document.getElementById('storyBtn').addEventListener('click', () => { unlockAudio(); modalStack = 'story'; syncOverlays(); playUiClick(560); });
       document.getElementById('startSettingsBtn').addEventListener('click', () => { unlockAudio(); modalStack = 'settings'; syncOverlays(); updateAudioStatusUI(); playUiClick(600); });
 
       document.getElementById('closeMenuBtn').addEventListener('click', () => { screen = 'playing'; syncOverlays(); playUiClick(480); });
@@ -3324,23 +2902,23 @@
         resetRestartConfirm();
         startNewGame();
       });
-      document.getElementById('menuStagesBtn').addEventListener('click', () => { modalStack = 'stages'; syncOverlays(); playUiClick(580); });
-      document.getElementById('menuSquadBtn').addEventListener('click', () => { modalStack = 'squad'; syncOverlays(); playUiClick(580); });
+      document.getElementById('menuStagesBtn').addEventListener('click', () => openStagePicker('pause'));
       document.getElementById('menuSettingsBtn').addEventListener('click', () => { unlockAudio(); modalStack = 'settings'; syncOverlays(); updateAudioStatusUI(); playUiClick(580); });
       document.getElementById('menuTitleBtn').addEventListener('click', returnToTitle);
 
       document.getElementById('closeStagesBtn').addEventListener('click', closeModals);
       document.getElementById('closeSettingsBtn').addEventListener('click', closeModals);
-      document.getElementById('closeSquadBtn').addEventListener('click', closeModals);
+      document.getElementById('closeStoryBtn').addEventListener('click', closeModals);
+      document.getElementById('storyPlayEndlessBtn').addEventListener('click', () => openStagePicker('start'));
 
       // Click outside modal card to dismiss
       menuOverlay.addEventListener('click', (e) => { if (e.target === menuOverlay) { screen = 'playing'; syncOverlays(); playUiClick(480); } });
       stagesOverlay.addEventListener('click', (e) => { if (e.target === stagesOverlay) closeModals(); });
       settingsOverlay.addEventListener('click', (e) => { if (e.target === settingsOverlay) closeModals(); });
-      squadOverlay.addEventListener('click', (e) => { if (e.target === squadOverlay) closeModals(); });
+      storyOverlay.addEventListener('click', (e) => { if (e.target === storyOverlay) closeModals(); });
 
       document.getElementById('playAgainBtn').addEventListener('click', startNewGame);
-      document.getElementById('overStagesBtn').addEventListener('click', () => { modalStack = 'stages'; syncOverlays(); playUiClick(580); });
+      document.getElementById('overStagesBtn').addEventListener('click', () => openStagePicker('gameover'));
       document.getElementById('overTitleBtn').addEventListener('click', returnToTitle);
 
       sfxToggle.addEventListener('click', () => { save.sfxOn = !save.sfxOn; persistSave(); syncSettingsUI(); if (save.sfxOn) { unlockAudio(); playUiClick(660); } });
@@ -3373,20 +2951,6 @@
         setTimeout(() => { resetBestBtn.textContent = 'Reset Best'; resetBestBtn.style.background = '#ffb3d1'; }, 1200);
       });
 
-      let confirmResetSquad = false;
-      if (resetSquadBtn) {
-        resetSquadBtn.addEventListener('click', () => {
-          if (!confirmResetSquad) {
-            confirmResetSquad = true; resetSquadBtn.textContent = 'Tap again'; resetSquadBtn.style.background = '#ff6b4a';
-            setTimeout(() => { confirmResetSquad = false; resetSquadBtn.textContent = 'Reset Squad'; resetSquadBtn.style.background = '#ffd3b6'; }, 2600);
-            return;
-          }
-          confirmResetSquad = false; save.bestTier = 0; highestThisRun = 0; persistSave(); refreshSquadUI();
-          resetSquadBtn.textContent = 'Reset!'; resetSquadBtn.style.background = '#38e2a3';
-          setTimeout(() => { resetSquadBtn.textContent = 'Reset Squad'; resetSquadBtn.style.background = '#ffd3b6'; }, 1200);
-        });
-      }
-
       let lastTime = performance.now();
       function loop(now) {
         const frameDt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
@@ -3400,7 +2964,6 @@
       }
 
       buildStagePickers();
-      buildSquadLists();
       applyStagePalette();
       syncSettingsUI();
       updateScoreUI();

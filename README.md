@@ -88,27 +88,27 @@ Background elements react dynamically to merges and combos (fans jump higher, wa
 
 ## Menus, Modes & Settings
 
-- **Start Screen**: Live animated stage with hopping mascot balls, floating title badge, horizontal swipeable stage picker (plus **View all 11** modal), **PLAY!**, **Ball Squad**, and **Audio & Settings**.
-- **Compact Mobile HUD**: Menu/Pause, Score, Best, Stage shortcut, Mute toggle, and Settings button.
-- **Pause Menu & Game Over**: Resume, Restart, 11 Sport Stages, Ball Squad discovery tracker, Settings, Title Screen, and `★ NEW BEST! ★` / `Whistle!` Game Over summary.
+- **Clean Start Screen**: Single centered game card with animated hopping mascot balls, floating title badge, best score badge (once set), **`Endless Play`** (opens the 11-stage picker to start), **`Story Mode (TBD)`** placeholder, and **`Audio & Settings`**.
+- **Compact In-Card HUD** (shown only during active play): Pause/Menu, Score, Best, Next mini-ball, Mute toggle, plus floating corner badges for Physics Mode and active Combo meter.
+- **Pause Menu & Game Over**: Resume, Restart (2-tap confirm), Switch Stage, Audio & Settings, Title Screen, and `★ NEW BEST! ★` / `Whistle!` Game Over summary.
 - **Settings** (persisted via `localStorage`):
-  - **Sound Effects** toggle, accessible volume slider, and `Test` button (previews bounce + merge foley for your active sport stage)
-  - Live **Audio Status** readout (`WebAudio` / `WAV` / `TAP`)
+  - **Sport Sound Effects** toggle, accessible volume slider, and `Test` button (previews real bounce + merge recordings for your active sport stage)
+  - Live **Real SFX** loading status readout (`24/24`)
   - **Physics Feel**: `Classic`, `Bouncy`, or `Floaty`
   - **Screen Shake** and **Aim Guide Line** toggles
   - Safe 2-tap **Reset Best** button
 
 ---
 
-## Audio Engine (Sport-Specific Foley SFX)
+## Audio Engine (24 Real Recorded Sports Samples)
 
-Background music was intentionally removed in favor of crisp, velocity-scaled **sport-specific sound effects** across all 11 balls (with no external audio files):
+Background music is removed in favor of **24 trimmed, normalized real audio samples** stored locally in `sfx/` (~160 KB total, loaded into Web Audio `AudioBuffer`s for zero-latency pitch-shifted playback with HTML5 `<audio>` fallback):
 
-- **Release foley**: Distinct flick/whoosh per starting ball (paddle flick, tee flick, felt toss, leather release, baize zip).
-- **Floor, wall & ball collisions**: Multi-layered physical synthesis captured across *all* physics substeps with per-tier throttles, subtle pitch variation, crisper wall acoustics, and dual-material blending when two different sports collide:
-  - Ping Pong hollow celluloid *tock-tick*, Golf hard urethane *clack*, Tennis fuzzy rubber *thwop*, Baseball dry leather *thwack*, 8-Ball glassy phenolic *clink*, Bowling deep lane *thunk*, Volleyball taut *bap*, Soccer inflated *boof*, Basketball hollow dribble *boing-thump*, Beach Ball vinyl *bwomp*, and Gold Cup resonant brass *ding*.
-- **Sport-matched merge transformations**: Merging into a ball plays that sport's signature sound—golf drive + cup rattle, tennis racket thwack, baseball bat crack + crowd swell, billiard break cluster, bowling strike + crashing pins, volleyball spike, soccer kick + net swish, basketball rim + nylon swish, beach ball boing + splash, and Gold Cup trophy fanfare (plus supernova jackpot cheer!).
-- **iPhone / WKWebView resilience**: Sets `navigator.audioSession.type = 'playback'` when supported, compresses Web Audio through a `DynamicsCompressorNode`, and includes a pure-JS **16 kHz sport-specific PCM-WAV fallback** (`data:audio/wav`) for HTML5 `<audio>` playback when Web Audio is suspended.
+- **Every ball has its own bounce AND merge sample**: Ping Pong, Golf, Tennis, Baseball (glove catch / bat crack), 8-Ball (billiard clack / break shot), Bowling (roll / strike pins), Volleyball, Soccer, Basketball (dribble / net swish), Beach Ball, and Gold Cup (brass bell / achievement chime), plus real **referee whistle** and **crowd cheer**.
+- **Credits / Licenses**:
+  - **CC0 (Public Domain)** via Freesound: ping pong (`628637`), golf hit (`21877`), tennis bounce & hit (`445534`, `710041`), baseball glove & bat (`816984`, `860786`), billiard clack & break (`539854`, `732672`), bowling roll & strike (`128969`, `766871`), volleyball outdoor hit (`497968`), soccer kick (`555042`), basketball bounce & swish (`505628`, `518048`), plastic beach ball (`117111`), brass bell (`531031`).
+  - **Mixkit Free SFX License**: golf bounce (`2075`), soccer bounce (`2108`), achievement bell (`600`), referee whistle (`615`), crowd cheer (`459`).
+  - **CC BY 4.0** via BudgetPixel AI: volleyball gym floor impact (`517aa69d`) and beach ball bop (`c4c87de3`).
 
 ---
 
@@ -137,6 +137,10 @@ Background music was intentionally removed in favor of crisp, velocity-scaled **
    - Removed background music engine, stage melodies, and Stage Music UI controls.
    - Fixed the substep audio bug (previously skipped 5 of 6 physics substeps) by collecting impacts across all substeps and triggering the loudest distinct floor/wall/ball events with per-tier throttles.
    - Upgraded release, floor/wall bounce, ball-vs-ball collision, merge transformation, and 16 kHz WAV fallback sounds to layered sport-specific foley across all 11 sports.
+9. **Streamlined Single-Card UI & 24 Real Sports Audio Samples**:
+   - Removed the top header bar, Start Screen stage strip, `Ball Squad` buttons/modal, `Ball Squad & Vibes` sidebar, and mobile `Merge Chain` strip; centered the single game card.
+   - Added `Endless Play` (opens the 11-stage picker to start) and `Story Mode (TBD)` placeholder; moved compact play HUD (`Menu`, `Score`, `Best`, `Next`, `Mute`) inside the card during gameplay.
+   - Replaced synthesized ball sounds with 24 real trimmed & normalized CC0 / Mixkit / CC BY 4.0 MP3 samples in `sfx/` (~160 KB total) decoded into Web Audio `AudioBuffer`s.
 
 ---
 
@@ -145,5 +149,6 @@ Background music was intentionally removed in favor of crisp, velocity-scaled **
 ```text
 sports-merge/
 ├── index.html   # Complete self-contained Sports Merge! game
-└── README.md    # Documentation & full build history
+├── sfx/         # 24 trimmed real recorded sports MP3 samples (~160 KB)
+└── README.md    # Documentation, credits & full build history
 ```
