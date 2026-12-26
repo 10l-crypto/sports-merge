@@ -106,7 +106,8 @@ Background music is removed in favor of **24 trimmed, normalized real audio samp
 
 - **Every ball has its own bounce AND merge sample**: Ping Pong, Golf, Tennis, Baseball (glove catch / bat crack), 8-Ball (billiard clack / break shot), Bowling (roll / strike pins), Volleyball, Soccer, Basketball (dribble / net swish), Beach Ball, and Gold Cup (brass bell / achievement chime), plus real **referee whistle** and **crowd cheer**.
 - **Credits / Licenses**:
-  - **CC0 (Public Domain)** via Freesound: ping pong (`628637`), golf hit (`21877`), tennis bounce & hit (`445534`, `710041`), baseball glove & bat (`816984`, `860786`), billiard clack & break (`539854`, `732672`), bowling roll & strike (`128969`, `766871`), volleyball outdoor hit (`497968`), soccer kick (`555042`), basketball bounce & swish (`505628`, `518048`), plastic beach ball (`117111`), brass bell (`531031`).
+  - **CC0 (Public Domain)** via Freesound: ping pong (`628637`), golf cup drop (`593482`), tennis racket hit (`418547`), baseball glove (`816984`), billiard clack & break (`539854`, `732672`), bowling roll & strike (`128969`, `766871`), volleyball outdoor hit (`497968`), basketball bounce & swish (`505628`, `518048`), rubber ball bounce (`423778`), water splash (`867460`), goal cheer (`512261`), brass bell (`531031`).
+  - **Orange Free Sounds**: crisp tennis ball hit & wooden baseball bat crack.
   - **Mixkit Free SFX License**: golf bounce (`2075`), soccer bounce (`2108`), achievement bell (`600`), referee whistle (`615`), crowd cheer (`459`).
   - **CC BY 4.0** via BudgetPixel AI: volleyball gym floor impact (`517aa69d`) and beach ball bop (`c4c87de3`).
 
@@ -141,6 +142,9 @@ Background music is removed in favor of **24 trimmed, normalized real audio samp
    - Removed the top header bar, Start Screen stage strip, `Ball Squad` buttons/modal, `Ball Squad & Vibes` sidebar, and mobile `Merge Chain` strip; centered the single game card.
    - Added `Endless Play` (opens the 11-stage picker to start) and `Story Mode (TBD)` placeholder; moved compact play HUD (`Menu`, `Score`, `Best`, `Next`, `Mute`) inside the card during gameplay.
    - Replaced synthesized ball sounds with 24 real trimmed & normalized CC0 / Mixkit / CC BY 4.0 MP3 samples in `sfx/` (~160 KB total) decoded into Web Audio `AudioBuffer`s.
+10. **Physics Spin Fix & Upgraded Sport Merge SFX**:
+    - Fixed the double sign bug in ball-vs-ball tangential friction (`rvt` had `+` instead of `-` for spin, and `b.angVel` used `+=` instead of `-=`), which injected rotational energy into stacked piles; added `MAX_ANG_VEL` clamp, stronger angular damping, and resting spin sleep so stacked balls settle cleanly.
+    - Replaced muffled tennis bounce/merge clips and muddy merge impacts with crisp unmistakable sport recordings (tennis ball pop & racket hit, golf cup drop, wood bat crack, high-passed volleyball spike, soccer kick + goal cheer, beach ball water splash), and removed the extra random hard-bonk sound.
 
 ---
 

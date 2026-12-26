@@ -740,6 +740,7 @@
       const FIXED_DT = 1 / 60;
       const SUBSTEPS = 6;
       const MAX_SPEED = 1080;
+      const MAX_ANG_VEL = 10;
       const DROP_COOLDOWN = 0.36;
       const COMBO_WINDOW = 1.45;
       const SAVE_KEY = 'sports_merge_save_v4';
@@ -1167,7 +1168,7 @@
       function playDropSfx(tier) {
         const slug = TIER_SLUG[Math.max(0, Math.min(TIER_SLUG.length - 1, tier))];
         const rate = 1.12 + (Math.random() - 0.5) * 0.08;
-        playSample(`${slug}_bounce`, 0.30, rate, 0, 2400);
+        playSample(`${slug}_bounce`, 0.20, rate, 0, 2200);
       }
 
       // Floor / Wall / Ball-vs-Ball real recorded sport impact!
@@ -1198,8 +1199,7 @@
       }
 
       function playHardBonkSqueak() {
-        // Real subtle muffled impact punch on big dizzy bonks
-        playSample('beachball_bounce', 0.38, 1.35, 0.01);
+        // Intentionally silent: hard impacts already play the real sport ball collision sample.
       }
 
       function playDangerTick(urgency = 0) {
@@ -1213,16 +1213,16 @@
       // Signature real sport recording for the ball formed by the merge!
       function playMergeSfx(tier, comboCount, isJackpot = false) {
         const slug = TIER_SLUG[Math.max(0, Math.min(TIER_SLUG.length - 1, tier))];
-        const rate = 1.0 + Math.min(comboCount - 1, 5) * 0.035;
+        const rate = 1.0 + Math.min(comboCount - 1, 5) * 0.03;
         if (isJackpot) {
-          playSample('goldcup_merge', 1.0, 1.0, 0);
-          playSample('goldcup_bounce', 0.75, 1.25, 0.18);
-          playSample('crowd', 0.85, 1.0, 0.08);
+          playSample('goldcup_merge', 0.95, 1.0, 0);
+          playSample('goldcup_bounce', 0.68, 1.25, 0.18);
+          playSample('crowd', 0.80, 1.0, 0.08);
           return;
         }
-        playSample(`${slug}_merge`, 0.95, rate, 0);
-        if (comboCount >= 2 || tier >= 7) {
-          playSample('crowd', Math.min(0.65, 0.25 + comboCount * 0.09), 1.0, 0.08);
+        playSample(`${slug}_merge`, 0.84, rate, 0);
+        if (comboCount >= 2) {
+          playSample('crowd', Math.min(0.48, 0.20 + comboCount * 0.07), 1.0, 0.08);
         }
       }
 
@@ -2395,9 +2395,10 @@
             b.vy += modeCfg.gravity * subDt;
             b.vx = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, b.vx));
             b.vy = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, b.vy));
+            b.angVel = Math.max(-MAX_ANG_VEL, Math.min(MAX_ANG_VEL, b.angVel));
             b.x += b.vx * subDt; b.y += b.vy * subDt; b.angle += b.angVel * subDt;
             const drag = Math.pow(0.992, subDt * 60);
-            b.vx *= drag; b.vy *= drag; b.angVel *= Math.pow(0.975, subDt * 60);
+            b.vx *= drag; b.vy *= drag; b.angVel *= Math.pow(0.94, subDt * 60);
           }
 
           for (let i = 0; i < balls.length; i++) {
@@ -2419,12 +2420,16 @@
                 a.vx -= jImp * nx * a.invMass; a.vy -= jImp * ny * a.invMass;
                 b.vx += jImp * nx * b.invMass; b.vy += jImp * ny * b.invMass;
                 const tx = -ny, ty = nx;
-                const rvt = rvx * tx + rvy * ty + (a.angVel * a.r + b.angVel * b.r);
+                // Proper 2D rigid-body contact velocity & torque signs (n: A->B, t = (-ny, nx)):
+                // v_contact_B - v_contact_A = (vB - vA) - (wA*rA + wB*rB) * t
+                const rvt = rvx * tx + rvy * ty - (a.angVel * a.r + b.angVel * b.r);
                 const effInvTang = invSum + a.r * a.r * a.invInertia + b.r * b.r * b.invInertia;
-                const jt = Math.max(-jImp * 0.32, Math.min(jImp * 0.32, -rvt / effInvTang));
+                const jt = (impact > 12 || Math.abs(rvt) > 6)
+                  ? Math.max(-jImp * 0.22, Math.min(jImp * 0.22, -rvt / effInvTang))
+                  : 0;
                 a.vx -= jt * tx * a.invMass; a.vy -= jt * ty * a.invMass;
                 b.vx += jt * tx * b.invMass; b.vy += jt * ty * b.invMass;
-                a.angVel -= jt * a.r * a.invInertia; b.angVel += jt * b.r * b.invInertia;
+                a.angVel -= jt * a.r * a.invInertia; b.angVel -= jt * b.r * b.invInertia;
                 const minImpact = (Math.min(a.tier, b.tier) <= 1 || a.tier === 4 || b.tier === 4) ? 62 : 78;
                 if (impact > minImpact && !isDemo && frameImpacts) {
                   frameImpacts.push({ tierA: a.tier, tierB: b.tier, surface: 'ball', speed: impact });
@@ -2545,7 +2550,9 @@
           b.squashVel += (-220 * b.squash - 16 * b.squashVel) * dt;
           b.squash += b.squashVel * dt;
           if (Math.abs(b.squash) < 0.003 && Math.abs(b.squashVel) < 0.01) { b.squash = 0; b.squashVel = 0; }
-          if (Math.hypot(b.vx, b.vy) < 10 && b.y >= FLOOR - b.r - 1.5) { b.vx *= 0.82; b.vy = 0; b.angVel *= 0.82; }
+          if (Math.hypot(b.vx, b.vy) < 10 && b.y >= FLOOR - b.r - 1.5) { b.vx *= 0.82; b.vy = 0; b.angVel *= 0.78; }
+          else if (b.hasHit && Math.hypot(b.vx, b.vy) < 12) { b.angVel *= 0.82; }
+          if (Math.abs(b.angVel) < 0.04) b.angVel = 0;
           b.inDanger = !isDemo && b.age > 1.2 && (b.y - b.r) < DANGER_Y;
           if (b.inDanger) anyDanger = true;
         }
