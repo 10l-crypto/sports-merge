@@ -1,6 +1,6 @@
 # Sports Merge!
 
-A playful, **Midnight Neon Anime** cel-shaded Suika/Watermelon-style merge game featuring **11 sports balls with distinct personalities**, **11 anime + cel-shaded 3D-parallax stages** (including a reactive Bowling Alley LED video wall), a **fixed-timestep 2D circle physics engine**, and **25 real recorded sports SFX & ambience samples**.
+A playful, **Midnight Neon Anime** cel-shaded Suika/Watermelon-style merge game featuring **11 sports balls with distinct personalities**, **11 anime + cel-shaded 3D-parallax stages** (including a reactive Bowling Alley LED video wall and bespoke sport-themed foul boundary lines), a **fixed-timestep 2D circle physics engine**, and **38 real recorded contextual sports SFX & ambience samples**.
 
 **Play Online:** https://10l-crypto.github.io/sports-merge/ *(works on iPhone, Android, iPad & desktop; on Safari tap Share → Add to Home Screen)*
 
@@ -42,7 +42,7 @@ Each ball is rendered with crisp cel-shaded two-tone art, chunky dark-navy ink o
 
 | # | Ball | Personality | Points | Signature Look / Trait |
 | :-: | --- | --- | :-: | --- |
-| 1 | **Ping Pong** | Hyper Rookie | 2 | Wide eyes, fast breathing & quick blinks, open laugh |
+| 1 | **Ping Pong** | Hyper Rookie | 2 | Matte 3-star orange ball, wide eyes, fast blinks, open laugh |
 | 2 | **Golf** | Chill Gentleman | 4 | Serene lidded eyes, dainty handlebar mustache, stays calm |
 | 3 | **Tennis** | Fierce Ace | 8 | Focused athletic brows, competitive grit-teeth smirk |
 | 4 | **Baseball** | Cheeky Slugger | 16 | Playful wink, peeking tongue, `X X` eyes when dizzy |
@@ -52,9 +52,9 @@ Each ball is rendered with crisp cel-shaded two-tone art, chunky dark-navy ink o
 | 8 | **Soccer** | Fierce Captain | 256 | Sharp competitive brows, grit-teeth anticipation |
 | 9 | **Basketball** | Showtime Star | 512 | Swagger wink, raised eyebrow, crooked smirk |
 | 10 | **Beach Ball** | Silly Party | 750 | Big open party grin, laughs while falling |
-| 11 | **Gold Cup** | Royal Legend | 1,000 | Sparkle-star eyes & floating golden mini-crown |
+| 11 | **Golden Ball** | Trophy Legend | 1,000 | *Ballon d'Or* laurel sphere, sparkle-star eyes & floating crown |
 
-> Merge two **Gold Cups** together for a **+1,000 × combo** jackpot confetti supernova!
+> Merge two **Golden Balls** together for a **+1,000 × combo** jackpot confetti supernova! Rebalanced radii **`[13, 17, 22, 27, 34, 41, 49, 58, 68, 79, 91]`** match classic *Suika Game* crevice ratios (`6.6%–46.0%` of the `396px` arena width). Alternative ball skins (Variants B & C for every tier) are stored in the renderer ready for future cosmetic unlocks.
 
 ### Alive Facial Reactions
 - **Gaze tracking**: White sclera + moving pupils look toward incoming fast balls, the hovering ball you're aiming, or recent impacts/merges.
@@ -80,9 +80,9 @@ Every ball has its own illustrated anime + cel-shaded arena stored in `stages/` 
 | ⚽ **Soccer Pitch** | Soccer | Sunlit anime stadium, goal net, sweeping sunbeams & green turf |
 | 🏀 **Hardwood Court** | Basketball | Arched arena rafters, angled spotlights, hoop & gleaming maple |
 | 🏖️ **Summer Boardwalk** | Beach Ball | Tropical pier, bunting flags, umbrella & sparkling cyan lagoon |
-| 🏆 **Champion Arena** | Gold Cup | Grand night colosseum, sweeping spotlights & gold confetti motes |
+| 🏆 **Champion Arena** | Golden Ball | Grand night colosseum, sweeping spotlights & gold confetti motes |
 
-Background lighting and sparkles react dynamically to merges and combos; the Bowling Alley LED wall rotates through 4 idle scenes and immediately hijacks the screen for `MERGE!`, `STRIKE!`, `COMBO ×N!`, `NEW BALL!`, `JACKPOT!`, `⚠ FOUL LINE!`, and `GAME OVER`.
+Every stage also features its own **bespoke sport-themed top foul boundary line** (`NET CORD`, `OB ROPE`, `NET TAPE`, `HOME RUN LINE`, `HEAD STRING`, `FOUL LASER`, `NET ANTENNA`, `TOUCHLINE`, `SHOT CLOCK`, `SWIM ROPE`, and `FINISH RIBBON`). Background lighting and sparkles react dynamically to merges and combos; the Bowling Alley LED wall rotates through 4 idle scenes and immediately hijacks the screen for `MERGE!`, `STRIKE!`, `COMBO ×N!`, `NEW BALL!`, `JACKPOT!`, `⚠ FOUL LINE!`, and `GAME OVER`.
 
 ---
 
@@ -96,20 +96,22 @@ Styled in the **Midnight Neon Anime** theme (`#0B0D21` / `#141736` dark card fra
 - **Settings** (persisted via `localStorage`):
   - **Sport Sound Effects** toggle, accessible volume slider, and `Test` button (previews real bounce + merge recordings for your active sport stage)
   - **Stage Ambience** toggle and volume slider (cozy looping venue audio on Bowling Alley)
-  - Live **Real SFX** loading status readout (`24/24`)
+  - Live **Real SFX** loading status readout (`37/37`)
   - **Physics Feel**: `Classic`, `Bouncy`, or `Floaty`
-  - **Screen Shake** and **Aim Guide Line** toggles
+  - **Screen Shake** toggle
+  - **Drop Line**: `Animated` (laser + gliding chevrons), `Shadow` (subtle contact drop beam), or `Off`
+  - **Landing Spot**: `Animated` (rotating 4-arc target reticle), `Shadow` (soft grounded shadow), or `Off`
   - Safe 2-tap **Reset Best** button
 
 ---
 
-## Audio Engine (25 Real Recorded Sports & Venue Samples)
+## Audio Engine (38 Real Recorded Sports & Venue Samples)
 
-Background music is removed in favor of **24 trimmed, normalized real SFX samples** (`~160 KB` total) plus **1 seamless looping venue ambience track** (`sfx/amb_bowling.mp3`, `106 KB`) stored locally in `sfx/`:
+Background music is removed in favor of **37 trimmed, normalized contextual SFX samples** (`~167 KB` total) plus **1 seamless looping venue ambience track** (`sfx/amb_bowling.mp3`, `~106 KB`) stored locally in `sfx/`:
 
-- **Every ball has its own bounce AND merge sample**: Ping Pong, Golf, Tennis, Baseball (glove catch / bat crack), 8-Ball (billiard clack / break shot), Bowling (roll / strike pins), Volleyball, Soccer, Basketball (dribble / net swish), Beach Ball, and Gold Cup (brass bell / achievement chime), plus real **referee whistle**, **crowd cheer**, and **bowling alley ambience**.
+- **Every ball has three distinct contextual samples** — **bounce**, **power shot** (dominant hits when `tierDiff >= 2`, hard floor slams), and **merge** — across all 11 sports: Ping Pong, Golf (driver crack / cup drop), Tennis (racket pop / net cord smack / serve grunt + smash), Baseball (glove / bat crack), 8-Ball (clack / break), Bowling (roll / single-pin knock / strike), Volleyball (bump / spike), Soccer (kick / goalpost ring / goal cheer), Basketball (dribble / sneaker squeak + swish), Beach Ball (bop / water splash), and Golden Ball (brass bell / achievement chime), plus **referee whistle**, **crowd cheer**, **clutch-save applause**, and **bowling alley ambience**.
 - **Credits / Licenses**:
-  - **CC0 (Public Domain)** via Freesound: ping pong (`628637`), golf cup drop (`593482`), tennis racket hit (`418547`), baseball glove (`816984`), billiard clack & break (`539854`, `732672`), bowling roll & strike (`128969`, `766871`), bowling alley ambience (`398078`), volleyball outdoor hit (`497968`), basketball bounce & swish (`505628`, `518048`), rubber ball bounce (`423778`), water splash (`867460`), goal cheer (`512261`), brass bell (`531031`).
+  - **CC0 (Public Domain)** via Freesound: ping pong (`628637`, `721342`), golf (`593482`, `618282`), tennis (`418547`, `710041`, `412863`, `439340`, `803251`, `788265`), baseball (`816984`, `860786`), billiard clack & break (`539854`, `732672`), bowling (`128969`, `499788`, `766871`, `398078`), volleyball (`497968`, `816991`), soccer (`449870`, `816823`), basketball (`505628`, `518048`, `381410`, `190558`), rubber ball bounce (`423778`), water splashes (`867460`, `398039`), goal cheer (`512261`), applause (`588385`), brass bell (`531031`).
   - **Orange Free Sounds**: crisp tennis ball hit & wooden baseball bat crack.
   - **Mixkit Free SFX License**: golf bounce (`2075`), soccer bounce (`2108`), achievement bell (`600`), referee whistle (`615`), crowd cheer (`459`).
   - **CC BY 4.0** via BudgetPixel AI: volleyball gym floor impact (`517aa69d`) and beach ball bop (`c4c87de3`).
@@ -152,6 +154,12 @@ Background music is removed in favor of **24 trimmed, normalized real SFX sample
     - Redesigned all 6 screens in **Midnight Neon Anime** (designed in Stitch, inlined with zero Tailwind CDN).
     - Added 11 anime + cel-shaded `840×1120` stage backgrounds in `stages/`, live **3D parallax camera tilt + depth motes + grounded contact shadows**, dynamic reactive overlays on every stage, and a pixel-aligned **Bowling Alley dot-matrix LED video wall** paired with looping CC0 alley ambience (`sfx/amb_bowling.mp3`) and a **Stage Ambience** control in Settings.
     - Code audit & polish fixes: decoupled **upright cel lighting** from rotated sprites, rebuilt **8-Ball** (obsidian gloss + 2.5D rolling vector `"8"`), **Bowling** (ruby marble + 2.5D rolling crown finger holes), **Soccer** (open-center hexagon), **Basketball** (curved globe ribs), **Baseball** (V-chevron stitches), **Golf** (rim dimples), **Beach Ball** (offset cap), and **Gold Cup** (handles + star gem), removed rectangular face stickers on tiers 6–9, flattened mass curve (`r^1.35`) & reduced merge upward kick to tame popcorn launches, deduplicated `touchmove`/`PointerEvent` handlers, added `visibilitychange` auto-pause + `AudioContext` suspend/stop cleanup, active stage auto-scroll, `Enter`/`Space` Game Over restart, and dynamic DPR resize handling.
+12. **Contextual 37-SFX System, Animated Guides, Sport Foul Lines, Rebalanced Sizes & Ball Art Refinement**:
+    - Replaced `tennis_bounce.mp3` with a real crisp tennis racket hit and added 13 new Freesound CC0 contextual audio samples (`tennis_net`, `applause`, plus `*_power.mp3` for all 11 sports including tennis serve grunt + smash, bowling pin knock, soccer goalpost ring, basketball squeak + swish, driver crack, and water splash), bringing total audio to **37 SFX + 1 ambience (`38` MP3s)**.
+    - Added dominant-collision power triggers (`tierDiff >= 2`), tennis wall-net cord hits, clutch-save applause (`>= 1.05s` near foul line), and 3-stage `Test` SFX preview (`bounce` → `power` → `merge`).
+    - Upgraded aiming visuals with an **animated laser drop line** (2 gliding chevrons) and rotating **4-arc target reticle**, plus **Drop Line** (`Animated` / `Shadow` / `Off`) and **Landing Spot** (`Animated` / `Shadow` / `Off`) controls in Settings.
+    - Replaced the generic red top foul line with **11 bespoke sport-themed boundary lines** (`NET CORD`, `OB ROPE`, `NET TAPE`, `HOME RUN LINE`, `HEAD STRING`, `FOUL LASER`, `NET ANTENNA`, `TOUCHLINE`, `SHOT CLOCK`, `SWIM ROPE`, `FINISH RIBBON`).
+    - Rebuilt **Ping Pong** as a **matte celluloid 3-star orange ball**, renamed **Gold Cup → Golden Ball** (*Ballon d'Or* laurel trophy sphere), kept **Variant A** default with **Variants B & C** coded in `drawBallBase()` for future cosmetic skins, and rebalanced radii to **`[13, 17, 22, 27, 34, 41, 49, 58, 68, 79, 91]`**.
 
 ---
 
@@ -160,7 +168,7 @@ Background music is removed in favor of **24 trimmed, normalized real SFX sample
 ```text
 sports-merge/
 ├── index.html   # Complete self-contained Sports Merge! game
-├── sfx/         # 24 trimmed sport SFX + looping bowling alley ambience (~266 KB)
+├── sfx/         # 37 contextual sport SFX + looping bowling alley ambience (~273 KB)
 ├── stages/      # 11 anime + cel-shaded 840×1120 stage backgrounds (~1.48 MB)
 └── README.md    # Documentation, credits & full build history
 ```

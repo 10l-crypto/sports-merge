@@ -656,7 +656,7 @@
                   <span id="sfxVolLabel" class="mono-num text-xs font-black w-9 text-right" style="color:#00E5FF;">90%</span>
                 </div>
                 <div class="text-[11px] font-bold leading-snug" style="color:var(--muted-ink);">
-                  Tests bounce + merge foley for your active sport stage.
+                  Tests bounce, power action &amp; merge audio for your active stage.
                 </div>
               </div>
 
@@ -687,9 +687,21 @@
                   <span class="text-xs font-black" style="color:#F1F5FF;">Screen Shake</span>
                   <button id="shakeToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle screen shake" class="toggle-btn"><span class="knob"></span></button>
                 </div>
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-black" style="color:#F1F5FF;">Aim Guide Line</span>
-                  <button id="guideToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle aim guide line" class="toggle-btn"><span class="knob"></span></button>
+                <div class="flex flex-col gap-1 pt-0.5">
+                  <span class="text-xs font-black" style="color:#F1F5FF;">Drop Line</span>
+                  <div class="grid grid-cols-3 gap-1.5" id="guideModeRow">
+                    <button type="button" data-gmode="animated" class="comic-btn py-1.5 text-xs font-black uppercase">Animated</button>
+                    <button type="button" data-gmode="shadow" class="comic-btn py-1.5 text-xs font-black uppercase">Shadow</button>
+                    <button type="button" data-gmode="off" class="comic-btn py-1.5 text-xs font-black uppercase">Off</button>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1 pt-0.5">
+                  <span class="text-xs font-black" style="color:#F1F5FF;">Landing Spot</span>
+                  <div class="grid grid-cols-3 gap-1.5" id="landingModeRow">
+                    <button type="button" data-lmode="animated" class="comic-btn py-1.5 text-xs font-black uppercase">Animated</button>
+                    <button type="button" data-lmode="shadow" class="comic-btn py-1.5 text-xs font-black uppercase">Shadow</button>
+                    <button type="button" data-lmode="off" class="comic-btn py-1.5 text-xs font-black uppercase">Off</button>
+                  </div>
                 </div>
               </div>
 
@@ -798,19 +810,19 @@
         floaty:  { label: 'Floaty',  gravity: 780,  restitution: 0.28, wallRest: 0.30 },
       };
 
-      // 11 Sport Balls with distinct personalities!
+      // 11 Sport Balls — researched golden Suika radius curve [13..91]
       const TIERS = [
-        { name: 'Ping Pong',  vibe: 'Hyper Rookie',    r: 15, score: 2,    color: '#ff783b', confetti: ['#ff783b','#ffd83d','#fff8eb'] },
-        { name: 'Golf',       vibe: 'Chill Gentleman', r: 20, score: 4,    color: '#f2f7ff', confetti: ['#ffffff','#a5d8ff','#38e2a3'] },
-        { name: 'Tennis',     vibe: 'Fierce Ace',      r: 26, score: 8,    color: '#b8f22e', confetti: ['#b8f22e','#ffffff','#ffd83d'] },
-        { name: 'Baseball',   vibe: 'Cheeky Slugger',  r: 32, score: 16,   color: '#fff4dc', confetti: ['#ff4f4f','#fff4dc','#ffd83d'] },
-        { name: '8-Ball',     vibe: 'Cool Slickster',  r: 38, score: 32,   color: '#1a1c38', confetti: ['#00E5FF','#fff8eb','#FFE600'] },
-        { name: 'Bowling',    vibe: 'Goofy Heavy',     r: 45, score: 64,   color: '#e11d48', confetti: ['#fb7185','#FFE600','#00E5FF'] },
-        { name: 'Volleyball', vibe: 'Sunny Optimist',  r: 52, score: 128,  color: '#38bdf8', confetti: ['#38bdf8','#fde047','#ffffff'] },
-        { name: 'Soccer',     vibe: 'Fierce Captain',  r: 60, score: 256,  color: '#ffffff', confetti: ['#23204a','#38e2a3','#ffffff'] },
-        { name: 'Basketball', vibe: 'Showtime Star',   r: 69, score: 512,  color: '#ff6b2b', confetti: ['#ff6b2b','#ffd83d','#1e1b4b'] },
-        { name: 'Beach Ball', vibe: 'Silly Party',     r: 80, score: 750,  color: '#ff4d8d', confetti: ['#ff4d8d','#ffe042','#2bd9fe','#4ade80'] },
-        { name: 'Gold Cup',   vibe: 'Royal Legend',    r: 92, score: 1000, color: '#ffc928', confetti: ['#ffc928','#fff59d','#ff5ca8','#38e2a3'] },
+        { name: 'Ping Pong',   vibe: 'Hyper Rookie',    r: 13, score: 2,    color: '#f97316', confetti: ['#f97316','#ffd83d','#fff8eb'] },
+        { name: 'Golf',        vibe: 'Chill Gentleman', r: 17, score: 4,    color: '#f2f7ff', confetti: ['#ffffff','#a5d8ff','#38e2a3'] },
+        { name: 'Tennis',      vibe: 'Fierce Ace',      r: 22, score: 8,    color: '#b8f22e', confetti: ['#b8f22e','#ffffff','#ffd83d'] },
+        { name: 'Baseball',    vibe: 'Cheeky Slugger',  r: 27, score: 16,   color: '#fff4dc', confetti: ['#ff4f4f','#fff4dc','#ffd83d'] },
+        { name: '8-Ball',      vibe: 'Cool Slickster',  r: 34, score: 32,   color: '#1a1c38', confetti: ['#00E5FF','#fff8eb','#FFE600'] },
+        { name: 'Bowling',     vibe: 'Goofy Heavy',     r: 41, score: 64,   color: '#e11d48', confetti: ['#fb7185','#FFE600','#00E5FF'] },
+        { name: 'Volleyball',  vibe: 'Sunny Optimist',  r: 49, score: 128,  color: '#38bdf8', confetti: ['#38bdf8','#fde047','#ffffff'] },
+        { name: 'Soccer',      vibe: 'Fierce Captain',  r: 58, score: 256,  color: '#ffffff', confetti: ['#23204a','#38e2a3','#ffffff'] },
+        { name: 'Basketball',  vibe: 'Showtime Star',   r: 68, score: 512,  color: '#ff6b2b', confetti: ['#ff6b2b','#ffd83d','#1e1b4b'] },
+        { name: 'Beach Ball',  vibe: 'Silly Party',     r: 79, score: 750,  color: '#ff4d8d', confetti: ['#ff4d8d','#ffe042','#2bd9fe','#4ade80'] },
+        { name: 'Golden Ball', vibe: 'Trophy Legend',   r: 91, score: 1000, color: '#ffc928', confetti: ['#ffc928','#fff59d','#ff3366','#00E5FF'] },
       ];
       const SPAWN_WEIGHTS = [29, 27, 22, 14, 8];
 
@@ -908,7 +920,9 @@
         ambienceOn: true,
         ambienceVol: 55,
         shake: true,
-        guide: true,
+        guideMode: 'animated',
+        landingMode: 'animated',
+        ballSkins: {},
         mode: 'classic',
       };
 
@@ -920,6 +934,14 @@
           const merged = { ...defaultSave, ...parsed };
           delete merged.musicOn;
           delete merged.musicVol;
+          if (parsed.guide === false && !parsed.guideMode) {
+            merged.guideMode = 'off';
+            merged.landingMode = 'off';
+          }
+          delete merged.guide;
+          if (!['animated', 'shadow', 'off'].includes(merged.guideMode)) merged.guideMode = 'animated';
+          if (!['animated', 'shadow', 'off'].includes(merged.landingMode)) merged.landingMode = 'animated';
+          if (!merged.ballSkins || typeof merged.ballSkins !== 'object') merged.ballSkins = {};
           if (!STAGES.some((s) => s.id === merged.stageId)) merged.stageId = 'soccer';
           return merged;
         } catch (_) {
@@ -973,7 +995,8 @@
       const ambienceVolSlider = document.getElementById('ambienceVolSlider');
       const ambienceVolLabel = document.getElementById('ambienceVolLabel');
       const shakeToggle = document.getElementById('shakeToggle');
-      const guideToggle = document.getElementById('guideToggle');
+      const guideModeRow = document.getElementById('guideModeRow');
+      const landingModeRow = document.getElementById('landingModeRow');
       const physicsModeRow = document.getElementById('physicsModeRow');
       const resetBestBtn = document.getElementById('resetBestBtn');
       const menuBtn = document.getElementById('menuBtn');
@@ -1032,35 +1055,48 @@
 
       // -------------------------------------------------------------
       // REAL-SAMPLE SPORT SFX ENGINE (No background music)
-      // Loads 24 real recorded CC0/royalty-free MP3 samples from ./sfx/
-      // into Web Audio AudioBuffers for zero-latency pitch-shifted mixing
-      // (with HTML5 <audio> fallback while decoding or if WebAudio is paused).
+      // Loads 37 contextual real recorded CC0/royalty-free MP3 samples from ./sfx/
+      // (bounce, power/smash/serve/net, merge, crowd, applause & referee whistle)
+      // into Web Audio AudioBuffers for zero-latency pitch-shifted mixing.
       // -------------------------------------------------------------
       const SFX_FILES = {
         pingpong_bounce:   './sfx/pingpong_bounce.mp3',
         pingpong_merge:    './sfx/pingpong_merge.mp3',
+        pingpong_power:    './sfx/pingpong_power.mp3',
         golf_bounce:       './sfx/golf_bounce.mp3',
         golf_merge:        './sfx/golf_merge.mp3',
+        golf_power:        './sfx/golf_power.mp3',
         tennis_bounce:     './sfx/tennis_bounce.mp3',
         tennis_merge:      './sfx/tennis_merge.mp3',
+        tennis_net:        './sfx/tennis_net.mp3',
+        tennis_power:      './sfx/tennis_power.mp3',
         baseball_bounce:   './sfx/baseball_bounce.mp3',
         baseball_merge:    './sfx/baseball_merge.mp3',
+        baseball_power:    './sfx/baseball_power.mp3',
         billiard_bounce:   './sfx/billiard_bounce.mp3',
         billiard_merge:    './sfx/billiard_merge.mp3',
+        billiard_power:    './sfx/billiard_power.mp3',
         bowling_bounce:    './sfx/bowling_bounce.mp3',
         bowling_merge:     './sfx/bowling_merge.mp3',
+        bowling_power:     './sfx/bowling_power.mp3',
         volleyball_bounce: './sfx/volleyball_bounce.mp3',
         volleyball_merge:  './sfx/volleyball_merge.mp3',
+        volleyball_power:  './sfx/volleyball_power.mp3',
         soccer_bounce:     './sfx/soccer_bounce.mp3',
         soccer_merge:      './sfx/soccer_merge.mp3',
+        soccer_power:      './sfx/soccer_power.mp3',
         basketball_bounce: './sfx/basketball_bounce.mp3',
         basketball_merge:  './sfx/basketball_merge.mp3',
+        basketball_power:  './sfx/basketball_power.mp3',
         beachball_bounce:  './sfx/beachball_bounce.mp3',
         beachball_merge:   './sfx/beachball_merge.mp3',
+        beachball_power:   './sfx/beachball_power.mp3',
         goldcup_bounce:    './sfx/goldcup_bounce.mp3',
         goldcup_merge:     './sfx/goldcup_merge.mp3',
+        goldcup_power:     './sfx/goldcup_power.mp3',
         whistle:           './sfx/whistle.mp3',
         crowd:             './sfx/crowd.mp3',
+        applause:          './sfx/applause.mp3',
       };
       const TIER_SLUG = [
         'pingpong', 'golf', 'tennis', 'baseball', 'billiard',
@@ -1076,8 +1112,10 @@
       const sfxBuffers = {};
       let preloadStarted = false;
       let lastBounceByTier = new Array(TIERS.length).fill(0);
+      let lastPowerByTier = new Array(TIERS.length).fill(0);
       let lastWallBounceAt = 0;
       let lastDangerTickAt = 0;
+      let peakDangerThisScare = 0;
 
       // Looping venue ambience engine (Web Audio gapless loop + HTML5 fallback)
       const ambRawBytes = {};
@@ -1373,35 +1411,71 @@
         playSample(`${slug}_bounce`, 0.20, rate, 0, 2200);
       }
 
-      // Floor / Wall / Ball-vs-Ball real recorded sport impact!
+      // Contextual Floor / Wall / Net / Power-Smash sport impact engine!
       function playBallBounceSfx(tier, intensity, surface = 'floor', tierB = -1) {
         const vol = sfxGainValue();
         if (vol <= 0 || intensity < 0.06) return;
         const nowMs = performance.now();
-        const cooldownMs = (tier === 0 || tier === 1 || tier === 4) ? 35 : 55;
-        if (surface === 'wall') {
-          if (nowMs - lastWallBounceAt < 38) return;
-          lastWallBounceAt = nowMs;
-        } else if (nowMs - lastBounceByTier[tier] < cooldownMs) {
-          return;
-        }
-        lastBounceByTier[tier] = nowMs;
-
-        const slug = TIER_SLUG[Math.max(0, Math.min(TIER_SLUG.length - 1, tier))];
+        const safeTier = Math.max(0, Math.min(TIER_SLUG.length - 1, tier));
+        const slug = TIER_SLUG[safeTier];
         const v = Math.min(1.0, 0.24 + intensity * 0.76);
         const jitter = 0.95 + Math.random() * 0.10;
-        const wallShift = surface === 'wall' ? 1.07 : 1.0;
-        playSample(`${slug}_bounce`, v, jitter * wallShift, 0);
 
-        // When two different sports collide, blend the second ball's real sample!
+        if (surface === 'wall') {
+          if (nowMs - lastWallBounceAt < 42) return;
+          lastWallBounceAt = nowMs;
+          if (safeTier === 2) {
+            playSample('tennis_net', v * 0.92, 0.96 + Math.random() * 0.08, 0);
+          } else if ((safeTier === 7 || safeTier === 8) && intensity >= 0.42 && nowMs - lastPowerByTier[safeTier] >= 160) {
+            lastPowerByTier[safeTier] = nowMs;
+            playSample(`${slug}_power`, v * 0.88, jitter, 0);
+          } else if (intensity >= 0.65 && nowMs - lastPowerByTier[safeTier] >= 160) {
+            lastPowerByTier[safeTier] = nowMs;
+            playSample(`${slug}_power`, v * 0.85, jitter, 0);
+          } else {
+            playSample(`${slug}_bounce`, v, jitter * 1.06, 0);
+          }
+          return;
+        }
+
+        if (surface === 'ball') {
+          const safeB = tierB >= 0 ? Math.max(0, Math.min(TIER_SLUG.length - 1, tierB)) : -1;
+          const hiTier = safeB >= 0 ? Math.max(safeTier, safeB) : safeTier;
+          const loTier = safeB >= 0 ? Math.min(safeTier, safeB) : safeTier;
+          if (safeB >= 0 && (hiTier - loTier >= 2) && intensity >= 0.26 && nowMs - lastPowerByTier[hiTier] >= 160) {
+            lastPowerByTier[hiTier] = nowMs;
+            lastBounceByTier[safeTier] = nowMs;
+            playSample(`${TIER_SLUG[hiTier]}_power`, Math.min(1.0, 0.38 + intensity * 0.65), jitter, 0);
+            playSample(`${TIER_SLUG[loTier]}_bounce`, v * 0.38, 0.96 + Math.random() * 0.08, 0.015);
+            return;
+          }
+          if (intensity >= 0.58 && nowMs - lastPowerByTier[safeTier] >= 160) {
+            lastPowerByTier[safeTier] = nowMs;
+            lastBounceByTier[safeTier] = nowMs;
+            playSample(`${slug}_power`, v * 0.90, jitter, 0);
+            return;
+          }
+        }
+
+        const cooldownMs = (safeTier === 0 || safeTier === 1 || safeTier === 4) ? 35 : 55;
+        if (nowMs - lastBounceByTier[safeTier] < cooldownMs) return;
+        lastBounceByTier[safeTier] = nowMs;
+
+        if (surface === 'floor' && ((safeTier === 2 && intensity >= 0.62) || (intensity >= 0.68 && Math.random() < 0.45)) && nowMs - lastPowerByTier[safeTier] >= 160) {
+          lastPowerByTier[safeTier] = nowMs;
+          playSample(`${slug}_power`, v * 0.88, jitter, 0);
+          return;
+        }
+
+        playSample(`${slug}_bounce`, v, jitter, 0);
         if (surface === 'ball' && tierB >= 0 && tierB !== tier) {
           const slugB = TIER_SLUG[Math.max(0, Math.min(TIER_SLUG.length - 1, tierB))];
-          playSample(`${slugB}_bounce`, v * 0.58, (0.96 + Math.random() * 0.08), 0.008);
+          playSample(`${slugB}_bounce`, v * 0.55, 0.96 + Math.random() * 0.08, 0.008);
         }
       }
 
       function playHardBonkSqueak() {
-        // Intentionally silent: hard impacts already play the real sport ball collision sample.
+        // Intentionally silent: hard impacts already play contextual sport power samples.
       }
 
       function playDangerTick(urgency = 0) {
@@ -1412,19 +1486,25 @@
         playSample('goldcup_bounce', 0.16 + urgency * 0.12, 1.15 + urgency * 0.35, 0);
       }
 
-      // Signature real sport recording for the ball formed by the merge!
+      // Signature real sport recording + crowd/applause/whistle layers for merges!
       function playMergeSfx(tier, comboCount, isJackpot = false) {
         const slug = TIER_SLUG[Math.max(0, Math.min(TIER_SLUG.length - 1, tier))];
         const rate = 1.0 + Math.min(comboCount - 1, 5) * 0.03;
         if (isJackpot) {
           playSample('goldcup_merge', 0.95, 1.0, 0);
-          playSample('goldcup_bounce', 0.68, 1.25, 0.18);
-          playSample('crowd', 0.80, 1.0, 0.08);
+          playSample('goldcup_power', 0.72, 1.12, 0.16);
+          playSample('crowd', 0.82, 1.0, 0.08);
           return;
         }
         playSample(`${slug}_merge`, 0.84, rate, 0);
-        if (comboCount >= 2) {
+        if (tier === 1 || tier === 2) {
+          playSample('applause', 0.32, 0.98 + Math.random() * 0.06, 0.06);
+        }
+        if (comboCount >= 2 || tier >= 7) {
           playSample('crowd', Math.min(0.48, 0.20 + comboCount * 0.07), 1.0, 0.08);
+        }
+        if (comboCount >= 4) {
+          playSample('whistle', 0.28, 1.32, 0.05);
         }
       }
 
@@ -1438,7 +1518,8 @@
       // -------------------------------------------------------------
       // Cel-Shaded Sports Ball Art + 11 Unique Personalities!
       // -------------------------------------------------------------
-      function drawBallBase(c, tier, r) {
+      function drawBallBase(c, tier, r, variant) {
+        const v = variant || (save.ballSkins && save.ballSkins[tier]) || 'A';
         const lineW = Math.max(2, Math.min(3.8, r * 0.09));
         c.save();
         c.beginPath();
@@ -1446,44 +1527,83 @@
         c.clip();
 
         if (tier === 0) {
-          // Ping Pong: crisp matte orange with thin low equatorial seam clear of mouth
-          c.fillStyle = '#ff783b'; c.fillRect(-r, -r, r * 2, r * 2);
-          c.fillStyle = '#ffa066'; c.beginPath(); c.arc(-r * 0.22, -r * 0.28, r * 0.85, 0, Math.PI * 2); c.fill();
-          c.strokeStyle = '#fff5e6'; c.lineWidth = Math.max(1.6, r * 0.09);
-          c.beginPath(); c.moveTo(-r, r * 0.58); c.lineTo(r, r * 0.58); c.stroke();
+          // Ping Pong: Variant A = Matte 3-Star Tournament Orange; B = Pearl White; C = Spin Trainer
+          if (v === 'B') {
+            c.fillStyle = '#dbeafe'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = '#f8fafc'; c.beginPath(); c.arc(-r * 0.2, -r * 0.24, r * 0.88, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#ef4444'; c.fillRect(-r, r * 0.50, r * 2, r * 0.12);
+            c.fillStyle = '#1e3a8a'; c.fillRect(-r, r * 0.65, r * 2, r * 0.10);
+          } else if (v === 'C') {
+            c.fillStyle = '#f8fafc'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = '#f97316'; c.beginPath(); c.arc(0, 0, r * 1.1, Math.PI * 0.15, Math.PI * 1.15); c.closePath(); c.fill();
+            c.strokeStyle = INK; c.lineWidth = r * 0.055;
+            c.beginPath(); c.moveTo(-r, -r * 0.50); c.lineTo(r, r * 0.50); c.stroke();
+          } else {
+            c.fillStyle = '#f97316'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = '#fb923c'; c.beginPath(); c.arc(-r * 0.22, -r * 0.26, r * 0.84, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = 'rgba(124,45,18,0.26)'; c.lineWidth = 1;
+            c.beginPath(); c.moveTo(-r, r * 0.48); c.lineTo(r, r * 0.48); c.stroke();
+            c.fillStyle = '#fff8eb';
+            for (const sx of [-0.24, 0, 0.24]) { drawStar(c, sx * r, r * 0.68, 5, r * 0.085, r * 0.036); c.fill(); }
+          }
         } else if (tier === 1) {
-          // Golf: clean pearl white with soft crescent-shaded dimples framing the outer rim
-          c.fillStyle = '#d4e6ff'; c.fillRect(-r, -r, r * 2, r * 2);
-          c.fillStyle = '#f8fbff'; c.beginPath(); c.arc(-r * 0.18, -r * 0.22, r * 0.9, 0, Math.PI * 2); c.fill();
+          // Golf: A = Pearl dimple rim; B = Tour emerald stripe; C = High-vis gold
           const dimples = [[-0.64,0.12],[-0.52,0.44],[-0.22,0.66],[0.16,0.68],[0.48,0.48],[0.66,0.16],[0.62,-0.22],[0.44,0.22],[0.22,0.46]];
+          if (v === 'B') {
+            c.fillStyle = '#e2e8f0'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = '#ffffff'; c.beginPath(); c.arc(-r * 0.18, -r * 0.22, r * 0.9, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#10b981'; c.fillRect(-r, r * 0.48, r * 2, r * 0.16);
+            c.fillStyle = '#047857'; c.fillRect(-r, r * 0.64, r * 2, r * 0.08);
+          } else if (v === 'C') {
+            c.fillStyle = '#facc15'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = '#fef08a'; c.beginPath(); c.arc(-r * 0.2, -r * 0.24, r * 0.88, 0, Math.PI * 2); c.fill();
+          } else {
+            c.fillStyle = '#d4e6ff'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = '#f8fbff'; c.beginPath(); c.arc(-r * 0.18, -r * 0.22, r * 0.9, 0, Math.PI * 2); c.fill();
+          }
+          const dCol = v === 'C' ? '#eab308' : '#bfd6f2';
           for (const [dx, dy] of dimples) {
-            c.fillStyle = '#bfd6f2';
-            c.beginPath(); c.arc(dx * r, dy * r, r * 0.068, 0, Math.PI * 2); c.fill();
-            c.fillStyle = 'rgba(255,255,255,0.65)';
-            c.beginPath(); c.arc((dx + 0.02) * r, (dy + 0.02) * r, r * 0.042, 0, Math.PI * 2); c.fill();
+            c.fillStyle = dCol; c.beginPath(); c.arc(dx * r, dy * r, r * 0.068, 0, Math.PI * 2); c.fill();
+            c.fillStyle = 'rgba(255,255,255,0.65)'; c.beginPath(); c.arc((dx + 0.02) * r, (dy + 0.02) * r, r * 0.042, 0, Math.PI * 2); c.fill();
           }
         } else if (tier === 2) {
-          c.fillStyle = '#92d910'; c.fillRect(-r, -r, r * 2, r * 2);
-          c.fillStyle = '#c8f739'; c.beginPath(); c.arc(-r * 0.2, -r * 0.22, r * 0.92, 0, Math.PI * 2); c.fill();
-          c.strokeStyle = INK; c.lineWidth = lineW * 1.45;
-          c.beginPath(); c.arc(-r * 0.95, 0, r * 0.72, -0.95, 0.95); c.stroke();
-          c.beginPath(); c.arc(r * 0.95, 0, r * 0.72, Math.PI - 0.95, Math.PI + 0.95); c.stroke();
-          c.strokeStyle = '#fffef2'; c.lineWidth = Math.max(2.2, r * 0.11);
+          if (v === 'B') {
+            c.fillStyle = '#facc15'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = '#ef4444'; c.fillRect(-r, r * 0.08, r * 2, r);
+            c.strokeStyle = '#fffdf7'; c.lineWidth = Math.max(2.2, r * 0.10);
+          } else if (v === 'C') {
+            c.fillStyle = '#15803d'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = '#a3e635'; c.beginPath(); c.arc(-r * 0.2, -r * 0.22, r * 0.92, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = '#00E5FF'; c.lineWidth = Math.max(2.4, r * 0.12);
+          } else {
+            c.fillStyle = '#92d910'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = '#c8f739'; c.beginPath(); c.arc(-r * 0.2, -r * 0.22, r * 0.92, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = INK; c.lineWidth = lineW * 1.45;
+            c.beginPath(); c.arc(-r * 0.95, 0, r * 0.72, -0.95, 0.95); c.stroke();
+            c.beginPath(); c.arc(r * 0.95, 0, r * 0.72, Math.PI - 0.95, Math.PI + 0.95); c.stroke();
+            c.strokeStyle = '#fffef2'; c.lineWidth = Math.max(2.2, r * 0.11);
+          }
           c.beginPath(); c.arc(-r * 0.95, 0, r * 0.72, -0.95, 0.95); c.stroke();
           c.beginPath(); c.arc(r * 0.95, 0, r * 0.72, Math.PI - 0.95, Math.PI + 0.95); c.stroke();
         } else if (tier === 3) {
-          // Baseball: bright cream leather with crisp V-chevron crimson stitches
-          c.fillStyle = '#efe3ce'; c.fillRect(-r, -r, r * 2, r * 2);
-          c.fillStyle = '#fffdf7'; c.beginPath(); c.arc(-r * 0.18, -r * 0.22, r * 0.92, 0, Math.PI * 2); c.fill();
-          c.strokeStyle = '#e11d48'; c.lineWidth = Math.max(1.8, r * 0.068); c.lineCap = 'round'; c.lineJoin = 'round';
+          c.fillStyle = v === 'B' ? '#e7d7b8' : (v === 'C' ? '#dbeafe' : '#efe3ce');
+          c.fillRect(-r, -r, r * 2, r * 2);
+          c.fillStyle = v === 'B' ? '#faf3e0' : (v === 'C' ? '#f8fafc' : '#fffdf7');
+          c.beginPath(); c.arc(-r * 0.18, -r * 0.22, r * 0.92, 0, Math.PI * 2); c.fill();
+          const sA = v === 'B' ? '#1d4ed8' : (v === 'C' ? '#FF3366' : '#e11d48');
+          const sB = v === 'B' ? '#dc2626' : (v === 'C' ? '#f59e0b' : null);
+          c.lineWidth = Math.max(1.8, r * 0.068); c.lineCap = 'round'; c.lineJoin = 'round';
           for (const side of [-1, 1]) {
             const cx = side * r * 1.06, cr = r * 0.76;
+            c.strokeStyle = sA;
             c.beginPath(); c.arc(cx, 0, cr, side === -1 ? -0.95 : Math.PI - 0.95, side === -1 ? 0.95 : Math.PI + 0.95); c.stroke();
+            let k = 0;
             for (let a = -0.76; a <= 0.76; a += 0.30) {
               const ang = side === -1 ? a : Math.PI + a;
               const sx = cx + Math.cos(ang) * cr, sy = Math.sin(ang) * cr;
               const nx = Math.cos(ang), ny = Math.sin(ang);
               const tx = -ny * side, ty = nx * side;
+              c.strokeStyle = (k++ % 2 === 0 || !sB) ? sA : sB;
               c.beginPath();
               c.moveTo(sx - nx * r * 0.105 - tx * r * 0.06, sy - ny * r * 0.105 - ty * r * 0.06);
               c.lineTo(sx + tx * r * 0.04, sy + ty * r * 0.04);
@@ -1492,25 +1612,40 @@
             }
           }
         } else if (tier === 4) {
-          // 8-Ball: deep glossy obsidian-indigo (rolling 2.5D "8" badge drawn upright in drawPersonalityFace!)
-          c.fillStyle = '#101226'; c.fillRect(-r, -r, r * 2, r * 2);
-          c.fillStyle = '#232752'; c.beginPath(); c.arc(-r * 0.22, -r * 0.26, r * 0.88, 0, Math.PI * 2); c.fill();
-          c.strokeStyle = '#3b4284'; c.lineWidth = Math.max(1.8, r * 0.08);
-          c.beginPath(); c.arc(0, 0, r * 0.80, -2.55, -1.65); c.stroke();
-          c.beginPath(); c.arc(0, 0, r * 0.80, 0.35, 1.05); c.stroke();
+          if (v === 'B') {
+            c.fillStyle = '#e2e8f0'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = '#fffdf7'; c.beginPath(); c.arc(-r * 0.18, -r * 0.22, r * 0.92, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#f59e0b'; c.fillRect(-r, r * 0.16, r * 2, r * 0.34);
+          } else {
+            c.fillStyle = v === 'C' ? '#090b1d' : '#101226'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = v === 'C' ? '#1d2247' : '#232752'; c.beginPath(); c.arc(-r * 0.22, -r * 0.26, r * 0.88, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = v === 'C' ? '#00E5FF' : '#3b4284'; c.lineWidth = Math.max(1.8, r * 0.08);
+            c.beginPath(); c.arc(0, 0, r * 0.80, -2.55, -1.65); c.stroke();
+            c.beginPath(); c.arc(0, 0, r * 0.80, 0.35, 1.05); c.stroke();
+          }
         } else if (tier === 5) {
-          // Bowling: vivid ruby-crimson cosmic marble (rolling 2.5D finger holes drawn upright in drawPersonalityFace!)
-          c.fillStyle = '#881337'; c.fillRect(-r, -r, r * 2, r * 2);
-          c.fillStyle = '#e11d48'; c.beginPath(); c.arc(-r * 0.20, -r * 0.22, r * 0.90, 0, Math.PI * 2); c.fill();
-          c.strokeStyle = '#fda4af'; c.lineWidth = r * 0.13; c.lineCap = 'round';
-          c.beginPath(); c.moveTo(-r * 0.95, r * 0.42); c.bezierCurveTo(-r * 0.32, r * 0.18, r * 0.28, r * 0.78, r * 0.98, r * 0.34); c.stroke();
-          c.strokeStyle = '#be123c'; c.lineWidth = r * 0.095;
-          c.beginPath(); c.moveTo(-r * 0.98, r * 0.64); c.bezierCurveTo(-r * 0.28, r * 0.44, r * 0.30, r * 0.96, r * 0.98, r * 0.56); c.stroke();
-          c.fillStyle = 'rgba(255,241,242,0.5)';
-          c.beginPath(); c.arc(-r * 0.48, r * 0.38, r * 0.045, 0, Math.PI * 2); c.arc(r * 0.42, r * 0.56, r * 0.04, 0, Math.PI * 2); c.fill();
+          if (v === 'B') {
+            c.fillStyle = '#312e81'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = '#6d28d9'; c.beginPath(); c.arc(-r * 0.22, -r * 0.22, r * 0.88, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = '#00E5FF'; c.lineWidth = r * 0.14; c.lineCap = 'round';
+            c.beginPath(); c.moveTo(-r, r * 0.45); c.bezierCurveTo(-r * 0.2, r * 0.1, r * 0.3, r * 0.8, r, r * 0.28); c.stroke();
+            c.fillStyle = '#fef08a';
+            for (const [sx, sy] of [[-0.5, 0.3], [0.42, 0.55], [0.65, 0.15]]) { drawStar(c, sx * r, sy * r, 4, r * 0.08, r * 0.03); c.fill(); }
+          } else if (v === 'C') {
+            c.fillStyle = '#991b1b'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = '#dc2626'; c.beginPath(); c.arc(-r * 0.2, -r * 0.24, r * 0.9, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = '#FFE600'; c.lineWidth = r * 0.12;
+            c.beginPath(); c.moveTo(-r, r * 0.52); c.lineTo(r, r * 0.52); c.stroke();
+          } else {
+            c.fillStyle = '#881337'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = '#e11d48'; c.beginPath(); c.arc(-r * 0.20, -r * 0.22, r * 0.90, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = '#fda4af'; c.lineWidth = r * 0.13; c.lineCap = 'round';
+            c.beginPath(); c.moveTo(-r * 0.95, r * 0.42); c.bezierCurveTo(-r * 0.32, r * 0.18, r * 0.28, r * 0.78, r * 0.98, r * 0.34); c.stroke();
+            c.strokeStyle = '#be123c'; c.lineWidth = r * 0.095;
+            c.beginPath(); c.moveTo(-r * 0.98, r * 0.64); c.bezierCurveTo(-r * 0.28, r * 0.44, r * 0.30, r * 0.96, r * 0.98, r * 0.56); c.stroke();
+          }
         } else if (tier === 6) {
-          // Volleyball: curved tri-color swirl framing a soft natural cream center for the face
-          const cols = ['#38bdf8', '#fde047', '#fffdf7'];
+          const cols = v === 'B' ? ['#e2e8f0', '#f8fafc', '#ffffff'] : (v === 'C' ? ['#fb7185', '#fde047', '#fff8eb'] : ['#38bdf8', '#fde047', '#fffdf7']);
           for (let i = 0; i < 3; i++) {
             c.save(); c.rotate((i * Math.PI * 2) / 3 - 0.5);
             c.fillStyle = cols[i]; c.beginPath(); c.moveTo(0, 0);
@@ -1523,10 +1658,11 @@
             c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(r * 0.5, -r * 0.22, r * 1.06, -r * 0.04); c.stroke();
             c.beginPath(); c.arc(r * 0.44, r * 0.44, r * 0.58, Math.PI * 0.8, Math.PI * 1.65); c.stroke(); c.restore();
           }
-          c.fillStyle = 'rgba(255, 253, 247, 0.82)';
-          c.beginPath(); c.arc(0, r * 0.04, r * 0.47, 0, Math.PI * 2); c.fill();
+          if (v !== 'B') {
+            c.fillStyle = 'rgba(255, 253, 247, 0.82)';
+            c.beginPath(); c.arc(0, r * 0.04, r * 0.47, 0, Math.PI * 2); c.fill();
+          }
         } else if (tier === 7) {
-          // Soccer: 6 outer dark-navy pentagons around an open clean white center hexagon!
           c.fillStyle = '#e5eeff'; c.fillRect(-r, -r, r * 2, r * 2);
           c.fillStyle = '#ffffff'; c.beginPath(); c.arc(-r * 0.16, -r * 0.18, r * 0.92, 0, Math.PI * 2); c.fill();
           const poly = (cx, cy, pr, sides, rot) => {
@@ -1538,57 +1674,111 @@
             }
             c.closePath();
           };
-          c.strokeStyle = INK; c.lineWidth = Math.max(2, r * 0.045);
-          poly(0, 0, r * 0.44, 6, -Math.PI / 6); c.stroke();
-          for (let i = 0; i < 6; i++) {
-            const a = -Math.PI / 2 + (i * Math.PI * 2) / 6;
-            const hx = Math.cos(a + Math.PI / 6) * r * 0.44, hy = Math.sin(a + Math.PI / 6) * r * 0.44;
-            const ox = Math.cos(a) * r * 0.88, oy = Math.sin(a) * r * 0.88;
-            c.beginPath(); c.moveTo(hx, hy); c.lineTo(Math.cos(a + Math.PI / 6) * r * 1.02, Math.sin(a + Math.PI / 6) * r * 1.02); c.stroke();
-            c.fillStyle = '#1e1b4b'; poly(ox, oy, r * 0.27, 5, a + Math.PI); c.fill();
+          if (v === 'B') {
+            for (let i = 0; i < 6; i++) {
+              const a = -Math.PI / 2 + (i * Math.PI * 2) / 6;
+              c.fillStyle = i % 2 === 0 ? '#1d4ed8' : '#0ea5e9';
+              c.strokeStyle = '#facc15'; c.lineWidth = 2;
+              drawStar(c, Math.cos(a) * r * 0.82, Math.sin(a) * r * 0.82, 5, r * 0.29, r * 0.14); c.fill(); c.stroke();
+            }
+          } else if (v === 'C') {
+            c.strokeStyle = '#FF3366'; c.lineWidth = r * 0.22;
+            c.beginPath(); c.arc(0, 0, r * 0.86, 0.2, 1.8); c.stroke();
+            c.beginPath(); c.arc(0, 0, r * 0.86, Math.PI + 0.2, Math.PI + 1.8); c.stroke();
+            c.strokeStyle = '#1e1b4b'; c.lineWidth = r * 0.12;
+            c.beginPath(); c.arc(0, 0, r * 0.84, 1.9, 3.1); c.stroke();
+            c.beginPath(); c.arc(0, 0, r * 0.84, -1.2, 0.1); c.stroke();
+          } else {
+            c.strokeStyle = INK; c.lineWidth = Math.max(2, r * 0.045);
+            poly(0, 0, r * 0.44, 6, -Math.PI / 6); c.stroke();
+            for (let i = 0; i < 6; i++) {
+              const a = -Math.PI / 2 + (i * Math.PI * 2) / 6;
+              const hx = Math.cos(a + Math.PI / 6) * r * 0.44, hy = Math.sin(a + Math.PI / 6) * r * 0.44;
+              const ox = Math.cos(a) * r * 0.88, oy = Math.sin(a) * r * 0.88;
+              c.beginPath(); c.moveTo(hx, hy); c.lineTo(Math.cos(a + Math.PI / 6) * r * 1.02, Math.sin(a + Math.PI / 6) * r * 1.02); c.stroke();
+              c.fillStyle = '#1e1b4b'; poly(ox, oy, r * 0.27, 5, a + Math.PI); c.fill();
+            }
           }
         } else if (tier === 8) {
-          // Basketball: curved 3D globe ribs keeping center orange leather clear for the face!
-          c.fillStyle = '#e84c1c'; c.fillRect(-r, -r, r * 2, r * 2);
-          c.fillStyle = '#ff7d3b'; c.beginPath(); c.arc(-r * 0.2, -r * 0.22, r * 0.92, 0, Math.PI * 2); c.fill();
-          c.strokeStyle = INK; c.lineWidth = Math.max(2.6, r * 0.056); c.lineCap = 'round';
-          c.beginPath(); c.moveTo(-r, -r * 0.08); c.quadraticCurveTo(0, r * 0.68, r, -r * 0.08); c.stroke();
-          c.beginPath(); c.moveTo(-r * 0.16, -r); c.quadraticCurveTo(-r * 0.72, 0, -r * 0.16, r); c.stroke();
-          c.beginPath(); c.arc(-r * 1.02, 0, r * 0.64, -1.0, 1.0); c.stroke();
-          c.beginPath(); c.arc(r * 1.02, 0, r * 0.64, Math.PI - 1.0, Math.PI + 1.0); c.stroke();
-        } else if (tier === 9) {
-          // Beach Ball: 6 vibrant slices with offset top-left polar white cap clear of the mouth
-          const slices = ['#ff4d8d', '#fff8eb', '#2bd9fe', '#ffe042', '#fff8eb', '#4ade80'];
-          const px = -r * 0.34, py = -r * 0.48;
-          for (let i = 0; i < 6; i++) {
-            const a0 = (i * Math.PI) / 3, a1 = ((i + 1) * Math.PI) / 3;
-            c.fillStyle = slices[i]; c.beginPath(); c.moveTo(px, py);
-            c.lineTo(px + Math.cos(a0) * r * 1.9, py + Math.sin(a0) * r * 1.9);
-            c.lineTo(px + Math.cos(a1) * r * 1.9, py + Math.sin(a1) * r * 1.9);
-            c.closePath(); c.fill();
-            c.strokeStyle = INK; c.lineWidth = Math.max(1.8, r * 0.032); c.stroke();
+          if (v === 'B') {
+            c.fillStyle = '#1d4ed8'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = '#ef4444'; c.fillRect(-r, -r, r * 2, r * 0.56);
+            c.fillStyle = '#fffdf7'; c.beginPath(); c.ellipse(0, 0, r * 1.15, r * 0.44, -0.1, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = INK; c.lineWidth = Math.max(2, r * 0.048); c.stroke();
+          } else if (v === 'C') {
+            c.fillStyle = '#1e2235'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = '#334155'; c.beginPath(); c.arc(-r * 0.22, -r * 0.24, r * 0.88, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = '#fbbf24'; c.lineWidth = Math.max(2.4, r * 0.056); c.lineCap = 'round';
+            c.beginPath(); c.moveTo(-r, -r * 0.08); c.quadraticCurveTo(0, r * 0.68, r, -r * 0.08); c.stroke();
+            c.beginPath(); c.moveTo(-r * 0.16, -r); c.quadraticCurveTo(-r * 0.72, 0, -r * 0.16, r); c.stroke();
+          } else {
+            c.fillStyle = '#e84c1c'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.fillStyle = '#ff7d3b'; c.beginPath(); c.arc(-r * 0.2, -r * 0.22, r * 0.92, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = INK; c.lineWidth = Math.max(2.6, r * 0.056); c.lineCap = 'round';
+            c.beginPath(); c.moveTo(-r, -r * 0.08); c.quadraticCurveTo(0, r * 0.68, r, -r * 0.08); c.stroke();
+            c.beginPath(); c.moveTo(-r * 0.16, -r); c.quadraticCurveTo(-r * 0.72, 0, -r * 0.16, r); c.stroke();
+            c.beginPath(); c.arc(-r * 1.02, 0, r * 0.64, -1.0, 1.0); c.stroke();
+            c.beginPath(); c.arc(r * 1.02, 0, r * 0.64, Math.PI - 1.0, Math.PI + 1.0); c.stroke();
           }
-          c.fillStyle = '#fff8eb'; c.strokeStyle = INK; c.lineWidth = Math.max(2, r * 0.04);
-          c.beginPath(); c.arc(px, py, r * 0.18, 0, Math.PI * 2); c.fill(); c.stroke();
+        } else if (tier === 9) {
+          if (v === 'B') {
+            c.fillStyle = '#22c55e'; c.fillRect(-r, -r, r * 2, r * 2);
+            c.strokeStyle = '#14532d'; c.lineWidth = r * 0.12;
+            for (const sx of [-0.62, -0.2, 0.2, 0.62]) {
+              c.beginPath(); c.moveTo(sx * r * 0.4, -r); c.quadraticCurveTo(sx * r * 1.15, 0, sx * r * 0.4, r); c.stroke();
+            }
+            c.fillStyle = '#ff4d8d'; c.beginPath(); c.arc(0, r * 0.18, r * 0.62, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = '#fff8eb'; c.lineWidth = r * 0.07; c.stroke();
+          } else {
+            const slices = v === 'C'
+              ? ['#ff5e6c', '#fff7e6', '#00bcd4', '#ffb703', '#fff7e6', '#fb7185']
+              : ['#ff4d8d', '#fff8eb', '#2bd9fe', '#ffe042', '#fff8eb', '#4ade80'];
+            const px = -r * 0.34, py = -r * 0.48;
+            for (let i = 0; i < 6; i++) {
+              const a0 = (i * Math.PI) / 3, a1 = ((i + 1) * Math.PI) / 3;
+              c.fillStyle = slices[i]; c.beginPath(); c.moveTo(px, py);
+              c.lineTo(px + Math.cos(a0) * r * 1.9, py + Math.sin(a0) * r * 1.9);
+              c.lineTo(px + Math.cos(a1) * r * 1.9, py + Math.sin(a1) * r * 1.9);
+              c.closePath(); c.fill();
+              c.strokeStyle = INK; c.lineWidth = Math.max(1.8, r * 0.032); c.stroke();
+            }
+            c.fillStyle = '#fff8eb'; c.strokeStyle = INK; c.lineWidth = Math.max(2, r * 0.04);
+            c.beginPath(); c.arc(px, py, r * 0.18, 0, Math.PI * 2); c.fill(); c.stroke();
+          }
         } else {
-          // Gold Cup: sculpted golden championship handles/laurels + faceted ruby-pink star gem!
+          // Golden Ball (Ballon d'Or Trophy Ball!): A = Laurel + Seams + Star Gem; B = Full Laurel Wreath; C = Royal Sash
           c.fillStyle = '#f59e0b'; c.fillRect(-r, -r, r * 2, r * 2);
           c.fillStyle = '#ffd83d'; c.beginPath(); c.arc(-r * 0.18, -r * 0.22, r * 0.94, 0, Math.PI * 2); c.fill();
-          c.strokeStyle = '#ff9f1c'; c.lineWidth = r * 0.075; c.beginPath(); c.arc(0, 0, r * 0.74, 0, Math.PI * 2); c.stroke();
-          // Sculpted inner trophy handles / laurel arcs
-          c.strokeStyle = '#b45309'; c.lineWidth = Math.max(2.2, r * 0.045); c.lineCap = 'round';
-          for (const side of [-1, 1]) {
-            c.beginPath();
-            c.moveTo(side * r * 0.56, -r * 0.30);
-            c.quadraticCurveTo(side * r * 0.86, 0, side * r * 0.52, r * 0.38);
-            c.stroke();
-            c.strokeStyle = '#fef08a'; c.lineWidth = Math.max(1.6, r * 0.025);
-            c.beginPath(); c.arc(side * r * 0.64, r * 0.04, r * 0.08, 0, Math.PI * 2); c.stroke();
-            c.strokeStyle = '#b45309'; c.lineWidth = Math.max(2.2, r * 0.045);
+          if (v === 'C') {
+            c.fillStyle = '#be123c';
+            c.beginPath(); c.moveTo(-r * 1.1, r * 0.28); c.lineTo(r * 1.1, -r * 0.55); c.lineTo(r * 1.1, -r * 0.12); c.lineTo(-r * 1.1, r * 0.72); c.closePath(); c.fill();
+            c.strokeStyle = '#fff8eb'; c.lineWidth = 2; c.stroke();
+          } else {
+            // Sculpted curved metallic gold trophy-ball panel seams
+            c.strokeStyle = 'rgba(180,83,9,0.45)'; c.lineWidth = Math.max(1.8, r * 0.032);
+            c.beginPath(); c.arc(0, 0, r * 0.76, 0, Math.PI * 2); c.stroke();
+            c.beginPath(); c.moveTo(-r, -r * 0.12); c.quadraticCurveTo(0, r * 0.76, r, -r * 0.12); c.stroke();
+            c.beginPath(); c.moveTo(-r * 0.52, -r); c.quadraticCurveTo(-r * 0.92, 0, -r * 0.44, r); c.stroke();
+            c.beginPath(); c.moveTo(r * 0.52, -r); c.quadraticCurveTo(r * 0.92, 0, r * 0.44, r); c.stroke();
+            // Golden laurel wreath arcs with 3 tiny leaf ellipses per side
+            for (const side of [-1, 1]) {
+              c.strokeStyle = '#b45309'; c.lineWidth = Math.max(1.8, r * 0.035);
+              c.beginPath();
+              c.arc(side * r * 0.06, r * 0.08, r * 0.66, side === -1 ? Math.PI * 0.62 : Math.PI * 0.04, side === -1 ? Math.PI * 0.96 : Math.PI * 0.38);
+              c.stroke();
+              const angles = side === -1 ? [Math.PI * 0.70, Math.PI * 0.80, Math.PI * 0.90] : [Math.PI * 0.10, Math.PI * 0.20, Math.PI * 0.30];
+              for (const la of angles) {
+                const lx = side * r * 0.06 + Math.cos(la) * r * 0.66;
+                const ly = r * 0.08 + Math.sin(la) * r * 0.66;
+                c.fillStyle = '#fef08a'; c.strokeStyle = '#b45309'; c.lineWidth = Math.max(1.1, r * 0.02);
+                c.beginPath(); c.ellipse(lx, ly, r * 0.088, r * 0.042, la + 0.5 * side, 0, Math.PI * 2); c.fill(); c.stroke();
+              }
+            }
+            if (v === 'A') {
+              c.fillStyle = '#ff3366'; c.strokeStyle = INK; c.lineWidth = Math.max(1.8, r * 0.032);
+              drawStar(c, 0, r * 0.52, 4, r * 0.16, r * 0.072); c.fill(); c.stroke();
+            }
           }
-          // Faceted ruby-pink star gem below the face
-          c.fillStyle = '#ff3366'; c.strokeStyle = INK; c.lineWidth = Math.max(1.8, r * 0.032);
-          drawStar(c, 0, r * 0.50, 4, r * 0.17, r * 0.075); c.fill(); c.stroke();
           c.fillStyle = '#ffffff';
           drawStar(c, -r * 0.54, -r * 0.36, 4, r * 0.10, r * 0.04); c.fill();
           drawStar(c, r * 0.54, -r * 0.30, 4, r * 0.12, r * 0.045); c.fill();
@@ -1599,7 +1789,8 @@
       }
 
       // Always drawn upright (post-rotation) so light direction stays fixed from top-left!
-      function drawBallCelLighting(c, r) {
+      // Ping Pong (tier 0) uses a gentle matte celluloid rim instead of wet plastic gloss.
+      function drawBallCelLighting(c, r, tier = -1) {
         const lineW = Math.max(2, Math.min(3.8, r * 0.09));
         c.save();
         c.beginPath();
@@ -1607,9 +1798,14 @@
         c.clip();
         c.fillStyle = 'rgba(30, 27, 75, 0.14)';
         c.beginPath(); c.arc(r * 0.28, r * 0.32, r * 1.0, 0, Math.PI * 2); c.arc(0, 0, r * 1.02, 0, Math.PI * 2, true); c.fill('evenodd');
-        c.fillStyle = 'rgba(255, 255, 255, 0.62)';
-        c.beginPath(); c.ellipse(-r * 0.42, -r * 0.42, r * 0.17, r * 0.085, -0.68, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.arc(-r * 0.22, -r * 0.56, r * 0.052, 0, Math.PI * 2); c.fill();
+        if (tier === 0) {
+          c.fillStyle = 'rgba(255, 255, 255, 0.28)';
+          c.beginPath(); c.ellipse(-r * 0.36, -r * 0.38, r * 0.26, r * 0.15, -0.68, 0, Math.PI * 2); c.fill();
+        } else {
+          c.fillStyle = 'rgba(255, 255, 255, 0.62)';
+          c.beginPath(); c.ellipse(-r * 0.42, -r * 0.42, r * 0.17, r * 0.085, -0.68, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(-r * 0.22, -r * 0.56, r * 0.052, 0, Math.PI * 2); c.fill();
+        }
         c.restore();
       }
 
@@ -1703,8 +1899,8 @@
 
         const eyeY = tier === 5 ? r * 0.04 : -r * 0.02;
         const eyeX = r * 0.255;
-        // Ping pong has huge hyper eyes, Bowling has goofy asymmetric eyes!
-        const baseEyeR = tier === 0 ? Math.max(3.7, r * 0.21) : Math.max(2.6, r * 0.13);
+        // Ping pong has crisp petite eyes clear of its 3-star stamp, Bowling has goofy asymmetric eyes!
+        const baseEyeR = tier === 0 ? Math.max(2.3, r * 0.15) : Math.max(2.6, r * 0.13);
         const needsBack = false;
         const faceInk = inkCol;
         const hasBusyBg = (tier === 8 || tier === 9);
@@ -1873,12 +2069,13 @@
           c.fillStyle = '#ff5ca8'; c.beginPath(); c.arc(0, my - r * 0.04, r * 0.14, 0, Math.PI); c.closePath(); c.fill(); c.stroke();
           c.fillStyle = '#ffffff'; c.fillRect(-r * 0.05, my - r * 0.04, r * 0.08, r * 0.085); c.strokeRect(-r * 0.05, my - r * 0.04, r * 0.08, r * 0.085);
         } else if (mood === 'merge_cheer' || tier === 9 || tier === 10 || tier === 0) {
-          // Joyful open laugh (Ping Pong, Beach Ball, Gold Cup, or cheering!)
+          // Joyful open laugh (Ping Pong, Beach Ball, Golden Ball, or cheering!)
           c.fillStyle = '#ff4f87';
+          const mr = tier === 9 ? 0.19 : (tier === 0 ? 0.105 : 0.14);
           if (hasBusyBg) {
-            c.save(); c.strokeStyle = '#fff8eb'; c.lineWidth = Math.max(3.6, r * 0.11); c.beginPath(); c.arc(0, my - r * 0.05, r * (tier === 9 ? 0.19 : 0.14), 0, Math.PI); c.closePath(); c.stroke(); c.restore();
+            c.save(); c.strokeStyle = '#fff8eb'; c.lineWidth = Math.max(3.6, r * 0.11); c.beginPath(); c.arc(0, my - r * 0.05, r * mr, 0, Math.PI); c.closePath(); c.stroke(); c.restore();
           }
-          c.beginPath(); c.arc(0, my - r * 0.05, r * (tier === 9 ? 0.19 : 0.14), 0, Math.PI); c.closePath(); c.fill(); c.stroke();
+          c.beginPath(); c.arc(0, my - r * 0.05, r * mr, 0, Math.PI); c.closePath(); c.fill(); c.stroke();
         } else if (tier === 8 && mood === 'idle') {
           // Basketball swagger crooked smirk
           drawMouthStroke(() => { c.moveTo(-r * 0.12, my + 2); c.quadraticCurveTo(r * 0.05, my + 5, r * 0.15, my - 5); });
@@ -1963,7 +2160,7 @@
         c.save(); c.translate(w / 2, h / 2);
         const r = Math.min(w, h) * 0.43;
         drawBallBase(c, tier, r);
-        drawBallCelLighting(c, r);
+        drawBallCelLighting(c, r, tier);
         drawPersonalityFace(c, tier, r, { mood: 'idle', lookX: 0.08, lookY: -0.04, bodyAngle: 0 });
         c.restore();
       }
@@ -3442,6 +3639,7 @@
         if (!isDemo) {
           if (anyDanger) {
             dangerTimer += dt;
+            if (dangerTimer > peakDangerThisScare) peakDangerThisScare = dangerTimer;
             const ratio = Math.min(1, dangerTimer / 2.15);
             dangerBar.classList.remove('hidden');
             if (dangerBarFill) dangerBarFill.style.width = `${Math.round(ratio * 100)}%`;
@@ -3457,6 +3655,10 @@
             const ratio = Math.min(1, dangerTimer / 2.15);
             if (dangerBarFill) dangerBarFill.style.width = `${Math.round(ratio * 100)}%`;
             if (dangerTimer < 0.12) {
+              if (peakDangerThisScare >= 1.05 && screen === 'playing') {
+                playSample('applause', 0.42, 1.02, 0);
+              }
+              peakDangerThisScare = 0;
               dangerBar.classList.add('hidden');
               if (dangerCountdown) dangerCountdown.classList.add('hidden');
             }
@@ -3485,6 +3687,163 @@
         return Math.max(DROP_Y, hitY);
       }
 
+      // 11 Bespoke Sport-Themed Top Boundary Lines
+      function drawSportFoulLine(c, st, ratio, nearDanger, nowSec) {
+        const y = DANGER_Y, x0 = WALL, x1 = WORLD_W - WALL, id = st.id;
+        const inWarn = ratio > 0.06;
+        const pulse = 0.55 + 0.45 * Math.sin(nowSec * 14);
+        c.save();
+        c.globalAlpha = inWarn ? 1 : (nearDanger ? 0.94 : 0.62);
+
+        if (inWarn) {
+          c.strokeStyle = `rgba(255,51,102,${(0.32 + pulse * 0.48).toFixed(3)})`;
+          c.lineWidth = 8;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+        }
+
+        let idleLabel = 'FOUL LINE', warnLabel = 'FOUL!';
+        if (id === 'pingpong') {
+          idleLabel = 'NET CORD'; warnLabel = 'LET!';
+          c.strokeStyle = '#0B0D21'; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.strokeStyle = inWarn ? '#FF3366' : '#ffffff'; c.lineWidth = 2.4;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.setLineDash([2, 3]); c.strokeStyle = 'rgba(255,255,255,0.58)'; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(x0 + 4, y + 3.5); c.lineTo(x1 - 4, y + 3.5); c.stroke();
+          c.setLineDash([]);
+          c.fillStyle = '#2563eb'; c.strokeStyle = '#0B0D21'; c.lineWidth = 1.6;
+          c.fillRect(x0, y - 5, 7, 12); c.strokeRect(x0, y - 5, 7, 12);
+          c.fillRect(x1 - 7, y - 5, 7, 12); c.strokeRect(x1 - 7, y - 5, 7, 12);
+        } else if (id === 'golf') {
+          idleLabel = 'OB ROPE'; warnLabel = 'OUT OF BOUNDS!';
+          c.strokeStyle = '#0B0D21'; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.strokeStyle = '#10b981'; c.lineWidth = 2.6; c.setLineDash([8, 8]);
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.strokeStyle = inWarn ? '#FF3366' : '#ffffff'; c.lineDashOffset = 8;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.setLineDash([]); c.lineDashOffset = 0;
+          for (const sx of [x0 + 1, x1 - 7]) {
+            c.fillStyle = '#ffffff'; c.strokeStyle = '#0B0D21'; c.lineWidth = 1.5;
+            c.fillRect(sx, y - 7, 6, 14); c.strokeRect(sx, y - 7, 6, 14);
+            c.fillStyle = '#10b981'; c.fillRect(sx + 1, y - 6, 4, 4);
+          }
+        } else if (id === 'tennis') {
+          idleLabel = 'NET TAPE'; warnLabel = 'FAULT!';
+          c.strokeStyle = '#0B0D21'; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.strokeStyle = inWarn ? '#FF3366' : '#f8fafc'; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.strokeStyle = 'rgba(148,163,184,0.8)'; c.lineWidth = 1; c.setLineDash([3, 3]);
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.setLineDash([]);
+          // Center white strap & brass buckle
+          c.fillStyle = '#f8fafc'; c.strokeStyle = '#0B0D21'; c.lineWidth = 1.3;
+          c.fillRect(WORLD_W / 2 - 4, y - 3, 8, 13); c.strokeRect(WORLD_W / 2 - 4, y - 3, 8, 13);
+          c.fillStyle = '#facc15'; c.fillRect(WORLD_W / 2 - 3, y + 2, 6, 3);
+        } else if (id === 'baseball') {
+          idleLabel = 'HOME RUN LINE'; warnLabel = 'FOUL BALL!';
+          c.strokeStyle = '#0B0D21'; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.strokeStyle = inWarn ? '#FF3366' : '#facc15'; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.fillStyle = '#facc15'; c.strokeStyle = '#0B0D21'; c.lineWidth = 1.4;
+          c.fillRect(x0, y - 8, 5, 16); c.strokeRect(x0, y - 8, 5, 16);
+          c.fillRect(x1 - 5, y - 8, 5, 16); c.strokeRect(x1 - 5, y - 8, 5, 16);
+        } else if (id === 'eightball') {
+          idleLabel = 'HEAD STRING'; warnLabel = 'SCRATCH!';
+          c.strokeStyle = 'rgba(11,13,33,0.6)'; c.lineWidth = 3.5;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.strokeStyle = inWarn ? '#FF3366' : '#fbbf24'; c.lineWidth = 2; c.setLineDash([12, 6]);
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.setLineDash([]);
+          for (const dx of [x0 + 4, x1 - 4]) {
+            c.fillStyle = '#fbbf24'; c.strokeStyle = '#0B0D21'; c.lineWidth = 1.2;
+            c.beginPath(); c.moveTo(dx, y - 5); c.lineTo(dx + 4, y); c.lineTo(dx, y + 5); c.lineTo(dx - 4, y); c.closePath(); c.fill(); c.stroke();
+          }
+        } else if (id === 'bowling') {
+          idleLabel = 'FOUL LASER'; warnLabel = 'FOUL!';
+          const lCol = inWarn ? `rgba(255,51,102,${(0.7 + pulse * 0.3).toFixed(3)})` : 'rgba(0,229,255,0.85)';
+          const gCol = inWarn ? 'rgba(255,51,102,0.42)' : 'rgba(0,229,255,0.28)';
+          c.strokeStyle = gCol; c.lineWidth = 6;
+          c.beginPath(); c.moveTo(x0 + 6, y); c.lineTo(x1 - 6, y); c.stroke();
+          c.strokeStyle = lCol; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(x0 + 6, y); c.lineTo(x1 - 6, y); c.stroke();
+          for (const ex of [x0, x1 - 8]) {
+            c.fillStyle = '#1e224a'; c.strokeStyle = '#0B0D21'; c.lineWidth = 1.4;
+            rrPath(c, ex, y - 5, 8, 10, 2); c.fill(); c.stroke();
+            c.fillStyle = inWarn ? '#FF3366' : '#00E5FF';
+            c.beginPath(); c.arc(ex === x0 ? x0 + 6 : x1 - 6, y, 2, 0, Math.PI * 2); c.fill();
+          }
+        } else if (id === 'volleyball') {
+          idleLabel = 'NET ANTENNA'; warnLabel = 'NET FAULT!';
+          c.strokeStyle = '#0B0D21'; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.strokeStyle = inWarn ? '#FF3366' : '#fde047'; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          for (const ax of [x0 + 1, x1 - 5]) {
+            for (let s = 0; s < 4; s++) {
+              c.fillStyle = s % 2 === 0 ? '#ef4444' : '#ffffff';
+              c.fillRect(ax, y - 8 + s * 3.5, 4, 3.5);
+            }
+          }
+        } else if (id === 'soccer') {
+          idleLabel = 'TOUCHLINE'; warnLabel = 'OUT!';
+          c.strokeStyle = '#0B0D21'; c.lineWidth = 4.6;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.strokeStyle = inWarn ? '#FF3366' : '#ffffff'; c.lineWidth = 2.6;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.setLineDash([5, 5]); c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(x0, y + 3.5); c.lineTo(x1, y + 3.5); c.stroke();
+          c.setLineDash([]);
+        } else if (id === 'basketball') {
+          idleLabel = 'SHOT CLOCK'; warnLabel = '24s VIOLATION!';
+          c.fillStyle = '#0B0D21'; c.fillRect(x0, y - 2.5, x1 - x0, 5);
+          c.strokeStyle = inWarn ? '#FF3366' : '#f59e0b'; c.lineWidth = 2.2; c.setLineDash([8, 4]);
+          c.beginPath(); c.moveTo(x0 + 3, y); c.lineTo(x1 - 3, y); c.stroke();
+          c.setLineDash([]);
+        } else if (id === 'beachball') {
+          idleLabel = 'SWIM ROPE'; warnLabel = 'DEEP END!';
+          c.strokeStyle = '#0B0D21'; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.strokeStyle = inWarn ? '#FF3366' : '#22d3ee'; c.lineWidth = 2.2;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          for (let fx = x0 + 28, i = 0; fx < x1 - 18; fx += 48, i++) {
+            c.fillStyle = i % 2 === 0 ? '#ef4444' : '#ffffff';
+            c.strokeStyle = '#0B0D21'; c.lineWidth = 1.3;
+            c.beginPath(); c.ellipse(fx, y, 5.5, 3.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+          }
+        } else {
+          idleLabel = 'FINISH RIBBON'; warnLabel = 'OVERFLOW!';
+          c.strokeStyle = '#0B0D21'; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.strokeStyle = inWarn ? '#FF3366' : '#dc2626'; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.strokeStyle = '#FFE600'; c.lineWidth = 1.6; c.setLineDash([6, 6]);
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+          c.setLineDash([]);
+          for (const sx of [x0 + 6, x1 - 6]) {
+            c.fillStyle = '#FFE600'; c.strokeStyle = '#0B0D21'; c.lineWidth = 1.2;
+            drawStar(c, sx, y, 5, 5.5, 2.5); c.fill(); c.stroke();
+          }
+        }
+
+        if (nearDanger) {
+          const label = inWarn ? warnLabel : idleLabel;
+          c.font = '900 10px "Archivo","Trebuchet MS",sans-serif';
+          const tw = c.measureText(label).width;
+          const lx = x0 + 8, ly = y - 22;
+          c.fillStyle = inWarn ? '#FF3366' : '#141736';
+          c.strokeStyle = inWarn ? '#0B0D21' : '#00E5FF';
+          c.lineWidth = 1.8;
+          rrPath(c, lx, ly, tw + 12, 16, 4); c.fill(); c.stroke();
+          c.fillStyle = inWarn ? '#FFFFFF' : '#00E5FF';
+          c.textAlign = 'left'; c.textBaseline = 'middle';
+          c.fillText(label, lx + 6, ly + 8.5);
+        }
+        c.restore();
+      }
+
       function render() {
         const st = getCurrentStage(), nowSec = performance.now() / 1000;
         ctx.save();
@@ -3492,53 +3851,78 @@
         drawStageBackground(ctx, st, nowSec);
 
         if (screen === 'playing' || screen === 'paused') {
-          ctx.save();
           const ratio = Math.min(1, dangerTimer / 2.15);
           const nearDanger = ratio > 0.06 || balls.some((b) => (b.hasHit || b.age > 0.8) && (b.y - b.r) < DANGER_Y + 62);
-          ctx.strokeStyle = ratio > 0.06 ? 'rgba(15,12,42,0.88)' : 'rgba(15,12,42,0.62)';
-          ctx.lineWidth = ratio > 0.06 ? 7.5 : 5.8; ctx.setLineDash([9, 7]);
-          ctx.beginPath(); ctx.moveTo(WALL, DANGER_Y); ctx.lineTo(WORLD_W - WALL, DANGER_Y); ctx.stroke();
-          ctx.strokeStyle = ratio > 0.06 ? '#ff2a55' : 'rgba(255,92,126,0.95)';
-          ctx.lineWidth = ratio > 0.06 ? 3.5 : 2.6;
-          ctx.beginPath(); ctx.moveTo(WALL, DANGER_Y); ctx.lineTo(WORLD_W - WALL, DANGER_Y); ctx.stroke();
-          ctx.setLineDash([]);
-          if (nearDanger) {
-            const label = ratio > 0.06 ? 'FOUL!' : 'FOUL LINE';
-            ctx.font = '900 10px "Arial Rounded MT Bold","Trebuchet MS",sans-serif';
-            const tw = ctx.measureText(label).width;
-            const lx = WALL + 8, ly = DANGER_Y - 19;
-            ctx.fillStyle = ratio > 0.06 ? '#ff2a55' : 'rgba(255,250,240,0.9)';
-            ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
-            rrPath(ctx, lx, ly, tw + 12, 16, 8); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = ratio > 0.06 ? '#fff' : '#be123c';
-            ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-            ctx.fillText(label, lx + 6, ly + 8.5);
-          }
-          ctx.restore();
+          drawSportFoulLine(ctx, st, ratio, nearDanger, nowSec);
         }
         if (screen === 'playing' && !modalStack) {
           const x = clampAim(aimX, currentTier), targetY = getAimDropTargetY(x, currentTier), r = TIERS[currentTier].r;
           const cdNorm = Math.max(0, Math.min(1, cooldown / DROP_COOLDOWN));
           const readyRatio = 1 - cdNorm;
-          if (save.guide && !touchCanceled) {
-            ctx.save();
-            ctx.globalAlpha = 0.5 + readyRatio * 0.5;
-            // Double-stroke dashed line readable on BOTH dark and bright arenas
-            ctx.lineCap = 'round';
-            ctx.setLineDash([7, 7]);
-            ctx.strokeStyle = 'rgba(15, 12, 46, 0.72)'; ctx.lineWidth = 5;
-            ctx.beginPath(); ctx.moveTo(x, DROP_Y + r); ctx.lineTo(x, targetY); ctx.stroke();
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)'; ctx.lineWidth = 2.4;
-            ctx.beginPath(); ctx.moveTo(x, DROP_Y + r); ctx.lineTo(x, targetY); ctx.stroke();
-            // Double-ring landing preview
-            ctx.setLineDash([]);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
-            ctx.beginPath(); ctx.arc(x, targetY, r, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = 'rgba(15, 12, 46, 0.76)'; ctx.lineWidth = 5;
-            ctx.beginPath(); ctx.arc(x, targetY, r, 0, Math.PI * 2); ctx.stroke();
-            ctx.strokeStyle = '#ffd83d'; ctx.lineWidth = 2.6;
-            ctx.beginPath(); ctx.arc(x, targetY, r, 0, Math.PI * 2); ctx.stroke();
-            ctx.restore();
+          if (!touchCanceled) {
+            const surfY = Math.min(FLOOR - 2, targetY + r - 1.5);
+            // Contact shadow (shared by Shadow mode on either Drop Line or Landing Spot)
+            if (save.guideMode === 'shadow' || save.landingMode === 'shadow') {
+              ctx.save();
+              ctx.globalAlpha = 0.55 + readyRatio * 0.45;
+              ctx.fillStyle = 'rgba(11,13,33,0.28)';
+              ctx.beginPath(); ctx.ellipse(x, surfY, r * 0.86, Math.max(4, r * 0.22), 0, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = 'rgba(11,13,33,0.52)';
+              ctx.beginPath(); ctx.ellipse(x, surfY, r * 0.58, Math.max(2.6, r * 0.14), 0, 0, Math.PI * 2); ctx.fill();
+              ctx.strokeStyle = `rgba(0,229,255,${(0.35 + 0.2 * Math.sin(nowSec * 5)).toFixed(3)})`;
+              ctx.lineWidth = 1.4;
+              ctx.beginPath(); ctx.ellipse(x, surfY, r * 0.78, Math.max(3.4, r * 0.19), 0, Math.PI * 0.08, Math.PI * 0.92); ctx.stroke();
+              ctx.restore();
+            }
+            // Animated laser energy drop line
+            if (save.guideMode === 'animated') {
+              const yStart = DROP_Y + r + 2, yEnd = Math.max(yStart + 4, targetY - r * 0.25);
+              ctx.save();
+              ctx.globalAlpha = 0.45 + readyRatio * 0.55;
+              ctx.lineCap = 'round';
+              const g = ctx.createLinearGradient(x, yStart, x, yEnd);
+              g.addColorStop(0, 'rgba(0,229,255,0.04)');
+              g.addColorStop(0.5, 'rgba(0,229,255,0.24)');
+              g.addColorStop(1, 'rgba(0,229,255,0.06)');
+              ctx.strokeStyle = g; ctx.lineWidth = 5;
+              ctx.beginPath(); ctx.moveTo(x, yStart); ctx.lineTo(x, yEnd); ctx.stroke();
+              ctx.setLineDash([9, 7]);
+              ctx.lineDashOffset = -nowSec * 48;
+              ctx.strokeStyle = 'rgba(11,13,33,0.45)'; ctx.lineWidth = 3;
+              ctx.beginPath(); ctx.moveTo(x, yStart); ctx.lineTo(x, yEnd); ctx.stroke();
+              ctx.strokeStyle = 'rgba(241,245,255,0.88)'; ctx.lineWidth = 1.8;
+              ctx.beginPath(); ctx.moveTo(x, yStart); ctx.lineTo(x, yEnd); ctx.stroke();
+              ctx.setLineDash([]);
+              // 2 downward gliding energy chevrons
+              ctx.strokeStyle = '#00E5FF'; ctx.lineWidth = 1.7;
+              for (let k = 0; k < 2; k++) {
+                const p = ((nowSec * 1.15 + k * 0.5) % 1);
+                const cy = yStart + (yEnd - yStart) * p;
+                ctx.globalAlpha = (0.35 + readyRatio * 0.65) * Math.sin(p * Math.PI);
+                ctx.beginPath(); ctx.moveTo(x - 4.5, cy - 3); ctx.lineTo(x, cy + 2.5); ctx.lineTo(x + 4.5, cy - 3); ctx.stroke();
+              }
+              ctx.restore();
+            }
+            // Animated 4-arc rotating landing reticle
+            if (save.landingMode === 'animated') {
+              ctx.save();
+              ctx.globalAlpha = 0.50 + readyRatio * 0.50;
+              ctx.fillStyle = `rgba(0,229,255,${(0.06 + 0.04 * Math.sin(nowSec * 4)).toFixed(3)})`;
+              ctx.beginPath(); ctx.arc(x, targetY, r * 0.92, 0, Math.PI * 2); ctx.fill();
+              const rr = r * (0.96 + 0.03 * Math.sin(nowSec * 4));
+              ctx.lineCap = 'round';
+              for (let i = 0; i < 4; i++) {
+                const a0 = nowSec * 1.4 + (i * Math.PI) / 2;
+                const a1 = a0 + Math.PI * 0.34;
+                ctx.strokeStyle = 'rgba(11,13,33,0.68)'; ctx.lineWidth = 3.2;
+                ctx.beginPath(); ctx.arc(x, targetY, rr, a0, a1); ctx.stroke();
+                ctx.strokeStyle = i % 2 === 0 ? '#00E5FF' : '#FFE600'; ctx.lineWidth = 1.8;
+                ctx.beginPath(); ctx.arc(x, targetY, rr, a0, a1); ctx.stroke();
+              }
+              ctx.fillStyle = '#00E5FF';
+              ctx.beginPath(); ctx.arc(x, targetY, 2.2, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+            }
           }
           const sp = spriteCache[currentTier];
           const popScale = 0.56 + 0.44 * (1 - Math.pow(cdNorm, 2));
@@ -3547,7 +3931,7 @@
           ctx.globalAlpha = touchCanceled ? 0.35 : (0.45 + 0.55 * readyRatio);
           ctx.scale(popScale, popScale);
           ctx.drawImage(sp.canvas, -sp.size / 2, -sp.size / 2, sp.size, sp.size);
-          drawBallCelLighting(ctx, r);
+          drawBallCelLighting(ctx, r, currentTier);
           drawPersonalityFace(ctx, currentTier, r, { mood: isDraggingTouch ? 'shock' : 'idle', lookX: 0, lookY: 0.78, blinking: false, nowSec, bodyAngle: 0 });
           ctx.restore();
         }
@@ -3576,7 +3960,7 @@
           const br = Math.sin(b.breathePhase) * 0.015;
           ctx.scale(1 + b.squash + br, Math.max(0.65, 1 - b.squash * 0.85 - br));
           ctx.save(); ctx.rotate(b.angle); ctx.drawImage(sp.canvas, -sp.size / 2, -sp.size / 2, sp.size, sp.size); ctx.restore();
-          drawBallCelLighting(ctx, b.r);
+          drawBallCelLighting(ctx, b.r, b.tier);
           ctx.rotate(b.faceTilt);
           drawPersonalityFace(ctx, b.tier, b.r, { mood: b.mood, lookX: b.lookX, lookY: b.lookY, blinking: b.blinkDur > 0, sweat: b.sweat, nowSec, bodyAngle: b.angle });
           ctx.restore();
@@ -3686,19 +4070,24 @@
         sfxToggle.setAttribute('aria-checked', String(save.sfxOn));
         if (ambienceToggle) ambienceToggle.setAttribute('aria-checked', String(save.ambienceOn));
         shakeToggle.setAttribute('aria-checked', String(save.shake));
-        guideToggle.setAttribute('aria-checked', String(save.guide));
         sfxVolSlider.value = String(save.sfxVol);
         syncSliderVisual(sfxVolSlider, sfxVolLabel);
         if (ambienceVolSlider) {
           ambienceVolSlider.value = String(save.ambienceVol);
           syncSliderVisual(ambienceVolSlider, ambienceVolLabel);
         }
-        Array.from(physicsModeRow.children).forEach((btn) => {
-          const active = btn.dataset.mode === save.mode;
-          btn.style.background = active ? '#00E5FF' : '#141736';
-          btn.style.color = active ? '#0B0D21' : '#A5B4FC';
-          btn.style.borderColor = active ? '#0B0D21' : 'rgba(0,229,255,0.4)';
-        });
+        const styleSeg = (row, val, attr) => {
+          if (!row) return;
+          Array.from(row.children).forEach((btn) => {
+            const active = btn.dataset[attr] === val;
+            btn.style.background = active ? '#00E5FF' : '#141736';
+            btn.style.color = active ? '#0B0D21' : '#A5B4FC';
+            btn.style.borderColor = active ? '#0B0D21' : 'rgba(0,229,255,0.4)';
+          });
+        };
+        styleSeg(physicsModeRow, save.mode, 'mode');
+        styleSeg(guideModeRow, save.guideMode, 'gmode');
+        styleSeg(landingModeRow, save.landingMode, 'lmode');
         modeBadge.classList.toggle('hidden', save.mode === 'classic');
         if (save.mode !== 'classic') modeBadge.textContent = PHYSICS_MODES[save.mode].label;
         updateAudioStatusUI();
@@ -3880,7 +4269,12 @@
         syncAmbience();
       });
       shakeToggle.addEventListener('click', () => { save.shake = !save.shake; persistSave(); syncSettingsUI(); playUiClick(560); });
-      guideToggle.addEventListener('click', () => { save.guide = !save.guide; persistSave(); syncSettingsUI(); playUiClick(560); });
+      if (guideModeRow) Array.from(guideModeRow.children).forEach((btn) => {
+        btn.addEventListener('click', () => { save.guideMode = btn.dataset.gmode; persistSave(); syncSettingsUI(); playUiClick(580); });
+      });
+      if (landingModeRow) Array.from(landingModeRow.children).forEach((btn) => {
+        btn.addEventListener('click', () => { save.landingMode = btn.dataset.lmode; persistSave(); syncSettingsUI(); playUiClick(580); });
+      });
       sfxVolSlider.addEventListener('input', () => { save.sfxVol = Number(sfxVolSlider.value); syncSliderVisual(sfxVolSlider, sfxVolLabel); persistSave(); });
       if (ambienceVolSlider) ambienceVolSlider.addEventListener('input', () => {
         save.ambienceVol = Number(ambienceVolSlider.value);
@@ -3892,8 +4286,10 @@
         unlockAudio();
         if (!save.sfxOn) { save.sfxOn = true; syncSettingsUI(); persistSave(); }
         const st = getCurrentStage();
-        playBallBounceSfx(st.tier, 0.9, 'floor');
-        setTimeout(() => playMergeSfx(st.tier, 1), 190);
+        const slug = TIER_SLUG[Math.max(0, Math.min(TIER_SLUG.length - 1, st.tier))];
+        playSample(`${slug}_bounce`, 0.90, 1.0, 0);
+        setTimeout(() => playSample(`${slug}_power`, 0.90, 1.0, 0), 220);
+        setTimeout(() => playMergeSfx(st.tier, 1), 480);
         setTimeout(updateAudioStatusUI, 120);
       });
 
