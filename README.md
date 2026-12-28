@@ -1,6 +1,6 @@
 # Sports Merge!
 
-A playful, full-screen **Three.js WebGL 3D cel-shaded** Suika/Watermelon-style merge game featuring **11 sports balls with distinct personalities**, **11 real 3D toon-shaded arenas** (including scattering 3D bowling pins, live 3D LED jumbotron, 3D soccer goal net & 3D basketball hoop), a **Seeded 25-Ball Tetris/TGM3-Pool spawn economy**, a **fixed-timestep 2D circle physics engine**, and **38 real recorded contextual sports SFX & ambience samples**.
+A playful, full-screen cel-shaded Suika/Watermelon-style merge game featuring **11 sports balls with distinct personalities**, **11 illustrated anime + cel-shaded stages** (including a live reactive Bowling Alley LED video wall), **11 playable characters with Hype Meter Active Specials + symmetric Stage Passives**, a **playable Single Player 1v1 CPU Rival campaign**, a **Seeded 25-Ball Tetris/TGM3-Pool spawn economy**, a **fixed-timestep 2D circle physics engine**, and **38 real recorded contextual sports SFX & ambience samples**.
 
 **Play Online:** https://10l-crypto.github.io/sports-merge/ *(edge-to-edge full screen on iPhone, Android, iPad & desktop; on Safari tap Share → Add to Home Screen)*
 **Master Design & Dev Reference:** See [`DESIGN_AND_DEV_GUIDE.md`](./DESIGN_AND_DEV_GUIDE.md) for the complete Player Guide, Spawn Economy math, 3-Layer Specials architecture, Cosmetic Catalog, Confirmed vs. Pending Decisions, and App Store Roadmap.
@@ -166,6 +166,12 @@ Background music is removed in favor of **37 trimmed, normalized contextual SFX 
     - Replaced boxed desktop-style chrome with a **true edge-to-edge full-screen mobile layout (`100dvw × 100dvh`)**, frameless floating in-world top HUD (circular Pause/Sound, hero Score + crown Best, floating Next bubble), sleek frosted-glass sheets, `3D Camera` (`Dynamic` / `Subtle` / `Locked`) setting, and removed the bottom helper text caption.
     - Upgraded `pickSpawnTier()` to a **Seeded 25-Ball Tetris/TGM3-Pool Generator** (`mulberry32`, `[7,7,5,4,2]`, hard drought caps `[7,7,9,12,20]`, anti-flood history rerolls, drought-weighted pool replenishment, and shared-seed 1v1 Versus determinism).
     - Added [`DESIGN_AND_DEV_GUIDE.md`](./DESIGN_AND_DEV_GUIDE.md) as the canonical Player & Developer Reference Manual.
+14. **Restored Illustrated Cel-Shaded Stages + 11 Playable Characters, Hype Meter, 3-Layer Specials & Single Player 1v1 CPU Mode**:
+    - Restored all **11 illustrated anime + cel-shaded stages (`stages/*.jpg`)** as the default full-bleed background so stage art matches the cel-shaded balls seamlessly (Three.js prototype remains archived in `arena3d.js`, switched off).
+    - Kept pixel-aligned live reactive **Bowling Alley LED video wall** mapped directly to the `cover`-scaled Tokyo skylight jumbotron.
+    - Implemented all **11 playable characters** (`Mika`, `Arthur`, `Elena`, `Rico`, `Vince`, `Bruno`, `Sora`, `Leo`, `Dante`, `Kai`, `Aurelia`), each with a **universal Passive**, **100% Hype Meter** (`Shift` / `E` or tap bottom-right Hype button), and **board-wide Active Special** (including `Rally Bounce`, `Chip Wedge`, `Power Serve`, `Home Run Swing`, `Cue Break`, `Strike Plow` ghost bowling ball, `Set & Magnet`, `Cross-Wind`, `Meteor Dunk`, `Tidal Wave`, and `Golden Wildcard`).
+    - Added **11 symmetric Stage Passives** toggleable via **`Stage Passives`** in Settings.
+    - Built playable **Single Player · 1v1 Campaign** (`90s` timed match vs. scaling CPU rival on each stage sharing the exact same seeded TGM-Pool RNG, with live **VS Rival Bar**, Pressure events on `×3+` combos & Active Specials, Rival specials/nudges, KO/Time victory detection, persistent `storyWins`, and `Next Rival →` progression).
 
 ---
 

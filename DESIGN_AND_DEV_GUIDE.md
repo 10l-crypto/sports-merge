@@ -1,6 +1,6 @@
 # Sports Merge! — Complete Player & Developer Reference Guide
 
-> **Canonical Reference Manual** covering gameplay, controls, **Three.js WebGL 3D cel-shaded arenas**, the **Seeded 25-Ball Tetris/TGM3 Spawn Economy**, the **3-Layer Specials Architecture**, **Free-to-Play Cosmetic Monetization**, **Confirmed vs. Pending Design Decisions**, and the **App Store Technical Roadmap**.
+> **Canonical Reference Manual** covering gameplay, controls, **11 illustrated anime + cel-shaded stages**, **11 playable characters & Hype Meter specials**, **Single Player 1v1 CPU Rival mode**, the **Seeded 25-Ball Tetris/TGM3 Spawn Economy**, **Free-to-Play Cosmetic Monetization**, **Confirmed vs. Pending Design Decisions**, and the **App Store Technical Roadmap**.
 
 **Live Build:** https://10l-crypto.github.io/sports-merge/
 **Repository:** https://github.com/10l-crypto/sports-merge
@@ -181,7 +181,8 @@ Zero pay-to-win, zero energy timers, zero forced mid-run ads:
 ## Part 5 — Confirmed Design Choices vs. Pending Open Decisions
 
 ### Confirmed Decisions (Locked)
-- **Rendering:** Real **Three.js WebGL 3D cel-shaded arenas** (`arena3d.js` + local MIT `vendor/three.module.min.js`), keeping instant web playtesting + Capacitor App Store path.
+- **Stage Art Direction:** Restored the **11 illustrated anime + cel-shaded stages (`stages/*.jpg`)** as the default full-bleed background so stage art matches the balls cleanly (`arena3d.js` Three.js prototype remains archived in repo, disabled). True layered 3D depth will be built on top of the illustrated art style later rather than replacing it with mismatched primitives.
+- **Playable Modes:** **Single Player · 1v1 Rival Campaign** (90s timed matches across all 11 rivals sharing the exact seeded TGM-Pool RNG) and **Endless Play**, both with **11 playable characters**, **Hype Meter (`0–100%`)**, **11 board-wide Active Specials**, and toggleable **11 symmetric Stage Passives**.
 - **UI/UX:** Full-screen edge-to-edge mobile layout (`100dvw × 100dvh`), frameless floating in-world HUD inside the top sky, sleek frosted-glass sheets, zero bottom hint caption.
 - **Spawn Engine:** Seeded 25-Ball **TGM3-Pool** with anti-flood history rerolls and hard drought caps.
 - **Audio:** Zero background music; **37 real contextual sport SFX + 1 ambience (`38` MP3s)** with per-action triggers (`bounce` / `power` / `merge` / `net` / `whistle` / `crowd` / `applause`).
@@ -231,9 +232,9 @@ sports-merge/
 ```
 
 ### Phased App Store Roadmap
-- **M1 (Done ✅):** Physics audit, 38 real contextual SFX, Three.js 3D cel-shaded arenas, full-screen mobile UI, Seeded TGM-Pool spawn engine, `[13..91]` ball sizes, Golden Ball & matte 3-star Ping Pong.
-- **M2 (Next):** Hype Meter + first 2–3 playable characters (universal Active Specials) + Stage Passive toggle prototype.
-- **M3:** 1v1 Versus vs. CPU AI (shared `runSeed`, rival mini-card on mobile, side-by-side on desktop/tablet).
-- **M4:** Non-round Special Balls (**Hockey Puck** & **American Football** colliders) + Story Mode chapter map.
-- **M5:** ES Module refactor + Blender `.glb` character rigs + Cosmetic Shop UI (unlocking Variants B/C & 3D Arena Skins).
+- **M1 (Done ✅):** Physics audit, 38 real contextual SFX, illustrated cel-shaded stages restored (pixel-aligned live Bowling LED wall), full-screen mobile UI, Seeded TGM-Pool spawn engine, `[13..91]` ball sizes, Golden Ball & matte 3-star Ping Pong.
+- **M2 (Done ✅):** Hype Meter (`0–100%`), all **11 playable characters** (universal Passives + board-wide Active Specials), and **11 toggleable symmetric Stage Passives**.
+- **M3 (Done ✅ — First Playable):** **Single Player · 1v1 CPU Rival campaign** (shared `runSeed`, live VS bar, mutual Pressure events, KO/Time win detection, persistent `storyWins`, `Next Rival →`).
+- **M4 (Next):** Non-round Special Balls (**Hockey Puck** & **American Football** colliders), live mini-rival canvas simulation, and deeper UI/UX polish pass.
+- **M5:** ES Module refactor + layered 3D depth over illustrated stage style / Blender `.glb` character rigs + Cosmetic Shop UI (unlocking Variants B/C & Arena Skins).
 - **M6:** **Capacitor** wrap for iOS & Android + native Haptics + safe-area polish + **StoreKit 2 / Google Play Billing** + App Store submission.

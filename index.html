@@ -47,6 +47,7 @@
     .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
     .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .items-center { align-items: center; }
     .items-start { align-items: flex-start; }
     .justify-between { justify-content: space-between; }
@@ -111,6 +112,7 @@
     .pt-3 { padding-top: 0.75rem; }
     .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
     .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
     .pb-0\.5 { padding-bottom: 0.125rem; }
     .pb-1 { padding-bottom: 0.25rem; }
     .pb-1\.5 { padding-bottom: 0.375rem; }
@@ -236,13 +238,7 @@
     }
 
     canvas#bg3dCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      display: block;
-      pointer-events: none;
+      display: none;
     }
 
     canvas#gameCanvas {
@@ -333,6 +329,90 @@
     .max-w-\[300px\] { max-width: 300px; }
     .max-w-\[380px\] { max-width: 380px; }
     .max-h-\[88\%\] { max-height: 88%; }
+    .hype-dock {
+      position: absolute;
+      bottom: calc(var(--safe-bot) + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      pointer-events: auto;
+    }
+    .hype-dock.hidden { display: none; }
+    .hype-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 8px;
+      border-radius: 999px;
+      background: rgba(12, 16, 34, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
+      transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .hype-btn.ready {
+      background: linear-gradient(135deg, #ff476f 0%, #ffb703 100%);
+      border-color: #fff8eb;
+      box-shadow: 0 0 0 3px rgba(255, 216, 77, 0.38), 0 10px 26px rgba(255, 71, 111, 0.55);
+      animation: hypePulse 1.05s ease-in-out infinite;
+    }
+    .hype-btn:active { transform: scale(0.94); }
+    @keyframes hypePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .hype-bar-track {
+      width: 58px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+    }
+    .hype-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #ffd84d);
+      transition: width 120ms ease;
+    }
+    .rival-hud {
+      position: absolute;
+      top: calc(var(--safe-top) + 60px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 11;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(12, 16, 34, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+    .rival-hud.hidden { display: none; }
+    .char-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 7px 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+    }
+    .char-chip.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: #38bdf8;
+    }
+    .char-chip:active { transform: scale(0.95); }
     .hud-icon-btn {
       pointer-events: auto;
       width: 42px;
@@ -596,6 +676,30 @@
       </div>
     </div>
 
+    <!-- Compact 1v1 Single-Player Rival Bar (shown only in Single Player / Versus) -->
+    <div id="rivalHudBar" class="hidden rival-hud">
+      <span id="matchTimerEl" class="mono-num text-xs font-black px-1.5 py-0.5 rounded-full" style="background:rgba(255,216,77,0.22); color:#ffe26a;">1:30</span>
+      <span class="text-[10px] font-black uppercase" style="color:var(--muted-ink);">VS</span>
+      <span id="rivalEmojiEl" class="text-sm leading-none">🏓</span>
+      <span id="rivalNameEl" class="text-xs font-black">Mika</span>
+      <span id="rivalScoreEl" class="mono-num text-xs font-black" style="color:#ff5d7d;">0</span>
+      <span id="rivalStatusEl" class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full" style="background:rgba(52,211,153,0.24); color:#34d399;">SAFE</span>
+    </div>
+
+    <!-- Tactile Hype Meter & Active Special Trigger -->
+    <div id="hypeDock" class="hidden hype-dock">
+      <button id="hypeBtn" type="button" class="hype-btn" aria-label="Activate special power">
+        <span id="hypeEmojiEl" class="text-lg leading-none">🏓</span>
+        <div class="flex flex-col items-start leading-none">
+          <span id="hypeNameEl" class="text-[10px] font-black uppercase tracking-wide">Rally Bounce</span>
+          <div class="flex items-center gap-1.5 mt-1">
+            <div class="hype-bar-track"><div id="hypeBarFill" class="hype-bar-fill"></div></div>
+            <span id="hypePctEl" class="mono-num text-[10px] font-black">0%</span>
+          </div>
+        </div>
+      </button>
+    </div>
+
     <div id="dangerBar" class="hidden pointer-events-none absolute top-0 left-0 right-0 z-10">
       <div class="w-full" style="height:4px; background:rgba(0,0,0,0.38);">
         <div id="dangerBarFill" class="h-full danger-pulse" style="width:0%; background:linear-gradient(90deg,#ffd84d,#ff3366); transition:width 60ms linear;"></div>
@@ -628,7 +732,7 @@
       <div class="pt-3 animate-float flex flex-col items-center gap-2" style="margin-top:8px;">
         <div class="inline-block px-3 py-1 text-[10px] font-black uppercase tracking-wider rounded-full"
           style="background:rgba(12,16,34,0.58); backdrop-filter:blur(10px); color:#ffe26a; border:1px solid rgba(255,226,106,0.4);">
-          11 3D Sport Worlds
+          11 Sports · 11 Characters
         </div>
         <h1 class="title-sticker text-4xl sm:text-5xl font-black leading-[0.93]">
           SPORTS<br/>MERGE!
@@ -640,22 +744,20 @@
       </div>
 
       <div class="w-full max-w-[300px] flex flex-col gap-2.5" style="padding-bottom:6px;">
-        <button id="endlessBtn" type="button"
+        <button id="storyBtn" type="button"
           class="comic-btn-lg w-full py-3.5 px-6 text-lg font-black tracking-wide uppercase">
-          Play Endless
+          Single Player · 1v1
         </button>
 
-        <button id="storyBtn" type="button"
+        <button id="endlessBtn" type="button"
           class="comic-btn w-full py-3 px-5 text-sm font-black flex items-center justify-center gap-2 uppercase tracking-wide"
-          style="background:rgba(12,16,34,0.58); backdrop-filter:blur(14px); color:#ffffff;">
-          <span>Story Mode</span>
-          <span class="px-2 py-0.5 text-[10px] font-black uppercase rounded-full"
-            style="background:rgba(255,216,77,0.92); color:#0b0d21;">Soon</span>
+          style="background:rgba(12,16,34,0.62); backdrop-filter:blur(14px); color:#ffffff;">
+          Endless Play
         </button>
 
         <button id="startSettingsBtn" type="button"
           class="comic-btn w-full py-2.5 px-4 text-xs font-extrabold flex items-center justify-center gap-1.5 uppercase tracking-wide"
-          style="background:rgba(12,16,34,0.42); backdrop-filter:blur(12px); color:rgba(255,255,255,0.86); border-color:rgba(255,255,255,0.14);">
+          style="background:rgba(12,16,34,0.44); backdrop-filter:blur(12px); color:rgba(255,255,255,0.86); border-color:rgba(255,255,255,0.14);">
           Audio &amp; Settings
         </button>
       </div>
@@ -673,7 +775,7 @@
         </div>
         <button id="resumeBtn" type="button" class="comic-btn-lg w-full py-3 text-sm font-black uppercase tracking-wide">Resume</button>
         <button id="menuRestartBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black uppercase" style="background:rgba(255,216,77,0.92); color:#0b0d21; border-color:transparent;">↻ Restart Run</button>
-        <button id="menuStagesBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-bold">Switch 3D Arena</button>
+        <button id="menuStagesBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-bold">Switch Stage</button>
         <button id="menuSettingsBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-bold">Audio &amp; Settings</button>
         <button id="menuTitleBtn" type="button" class="comic-btn w-full py-2 text-xs font-bold" style="background:transparent; border-color:rgba(255,255,255,0.12); color:var(--muted-ink);">Title Screen</button>
       </div>
@@ -685,11 +787,22 @@
       <div class="animate-pop comic-card w-full max-w-[380px] max-h-[88%] overflow-hidden flex flex-col p-4 gap-3">
         <div class="flex items-center justify-between shrink-0">
           <div>
-            <h2 id="stagesTitleEl" class="text-lg font-black leading-none" style="color:#ffffff;">Pick a 3D Arena</h2>
-            <div id="stagesSubtitleEl" class="text-xs font-bold mt-1" style="color:var(--muted-ink);">Choose one of 11 arenas to start</div>
+            <h2 id="stagesTitleEl" class="text-lg font-black leading-none" style="color:#ffffff;">Pick a Stage</h2>
+            <div id="stagesSubtitleEl" class="text-xs font-bold mt-1" style="color:var(--muted-ink);">Choose one of 11 illustrated arenas</div>
           </div>
           <button id="closeStagesBtn" type="button" aria-label="Close stages"
             class="comic-btn w-9 h-9 rounded-full flex items-center justify-center text-sm font-black shrink-0">✕</button>
+        </div>
+        <div id="endlessCharBar" class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl shrink-0"
+          style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12);">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="stagesCharEmoji" class="text-xl leading-none">🏓</span>
+            <div class="min-w-0">
+              <div id="stagesCharName" class="text-xs font-black truncate">Mika · Rally Bounce</div>
+              <div id="stagesCharPassive" class="text-[10px] font-bold truncate" style="color:var(--muted-ink);">-12% drop cooldown</div>
+            </div>
+          </div>
+          <button id="stagesPickCharBtn" type="button" class="comic-btn py-1 px-2.5 text-[11px] font-black shrink-0" style="background:rgba(56,189,248,0.22); border-color:rgba(56,189,248,0.5);">Change</button>
         </div>
         <div id="stagesList" class="grid grid-cols-1 gap-2 overflow-y-auto flex-1 min-h-0 pr-0.5"></div>
       </div>
@@ -751,14 +864,6 @@
               </div>
             </div>
             <div class="flex flex-col gap-1">
-              <span class="text-xs font-black tracking-wide">3D Camera</span>
-              <div class="grid grid-cols-3 gap-1.5" id="camera3dModeRow">
-                <button type="button" data-cam3d="dynamic" class="comic-btn py-1.5 text-xs font-bold">Dynamic</button>
-                <button type="button" data-cam3d="subtle" class="comic-btn py-1.5 text-xs font-bold">Subtle</button>
-                <button type="button" data-cam3d="locked" class="comic-btn py-1.5 text-xs font-bold">Locked</button>
-              </div>
-            </div>
-            <div class="flex flex-col gap-1">
               <span class="text-xs font-black tracking-wide">Drop Line</span>
               <div class="grid grid-cols-3 gap-1.5" id="guideModeRow">
                 <button type="button" data-gmode="animated" class="comic-btn py-1.5 text-xs font-bold">Animated</button>
@@ -773,6 +878,10 @@
                 <button type="button" data-lmode="shadow" class="comic-btn py-1.5 text-xs font-bold">Shadow</button>
                 <button type="button" data-lmode="off" class="comic-btn py-1.5 text-xs font-bold">Off</button>
               </div>
+            </div>
+            <div class="flex items-center justify-between pt-0.5">
+              <span class="text-xs font-black">Stage Passives</span>
+              <button id="stagePassiveToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle stage passives" class="toggle-btn"><span class="knob"></span></button>
             </div>
             <div class="flex items-center justify-between pt-0.5">
               <span class="text-xs font-black">Screen Shake</span>
@@ -792,42 +901,65 @@
       </div>
     </div>
 
-    <!-- 5. STORY MODE (SOON) OVERLAY -->
+    <!-- 5. SINGLE PLAYER 1v1 CAMPAIGN & CHARACTER PICKER -->
     <div id="storyOverlay" class="hidden overlay-backdrop flex items-center justify-center"
-      style="background:rgba(7,10,24,0.62); backdrop-filter:blur(8px);">
-      <div class="animate-pop comic-card w-full max-w-[300px] p-5 text-center flex flex-col gap-3">
-        <div class="flex items-center justify-between">
-          <span class="px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full" style="background:#ffd84d; color:#0b0d21;">Coming Soon</span>
-          <button id="closeStoryBtn" type="button" aria-label="Close story mode"
-            class="comic-btn w-9 h-9 rounded-full flex items-center justify-center text-sm font-black">✕</button>
+      style="background:rgba(7,10,24,0.68); backdrop-filter:blur(10px);">
+      <div class="animate-pop comic-card w-full max-w-[380px] max-h-[88%] overflow-hidden flex flex-col p-4 gap-3">
+        <div class="flex items-center justify-between shrink-0">
+          <div>
+            <h2 id="storySheetTitle" class="text-lg font-black leading-none">Single Player · 1v1</h2>
+            <div id="storySheetSub" class="text-xs font-bold mt-1" style="color:var(--muted-ink);">Pick your character &amp; challenge a rival</div>
+          </div>
+          <button id="closeStoryBtn" type="button" aria-label="Close single player"
+            class="comic-btn w-9 h-9 rounded-full flex items-center justify-center text-sm font-black shrink-0">✕</button>
         </div>
-        <h2 class="text-2xl font-black tracking-tight">Story &amp; 1v1 Versus</h2>
-        <p class="text-xs font-bold leading-snug" style="color:var(--muted-ink);">
-          Pick your sport rival, charge the Hype Meter, and unleash board-wide specials in upcoming updates.
-        </p>
-        <button id="storyPlayEndlessBtn" type="button" class="comic-btn-lg w-full py-3 px-4 font-black text-sm uppercase">
-          Play Endless
+
+        <div class="overflow-y-auto flex-1 min-h-0 pr-0.5 flex flex-col gap-3">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black uppercase tracking-wide" style="color:#38bdf8;">Your Character</span>
+              <span id="selectedCharTag" class="text-[11px] font-bold" style="color:#ffe26a;">Mika · Rally Bounce</span>
+            </div>
+            <div id="charPickerGrid" class="grid grid-cols-4 gap-1.5"></div>
+            <div id="selectedCharInfo" class="px-2.5 py-2 rounded-xl text-[11px] font-bold leading-snug"
+              style="background:rgba(255,255,255,0.06); color:var(--muted-ink);">
+              Passive + Active details
+            </div>
+          </div>
+
+          <div id="rivalSection" class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black uppercase tracking-wide" style="color:#ff5d7d;">Challenge Rival (11 Stages)</span>
+              <span id="storyProgressTag" class="mono-num text-[11px] font-black" style="color:#34d399;">0 / 11 Wins</span>
+            </div>
+            <div id="rivalList" class="grid grid-cols-1 gap-1.5"></div>
+          </div>
+        </div>
+
+        <button id="storyLaunchBtn" type="button" class="comic-btn-lg w-full py-3 px-4 font-black text-sm uppercase shrink-0">
+          Start 1v1 Match
         </button>
       </div>
     </div>
 
-    <!-- 6. GAME OVER OVERLAY -->
+    <!-- 6. GAME OVER / MATCH RESULT OVERLAY -->
     <div id="gameOverOverlay" class="hidden overlay-backdrop flex items-center justify-center"
-      style="background:rgba(7,10,24,0.66); backdrop-filter:blur(10px);">
-      <div class="animate-pop comic-card w-full max-w-[300px] p-5 text-center">
+      style="background:rgba(7,10,24,0.68); backdrop-filter:blur(10px);">
+      <div class="animate-pop comic-card w-full max-w-[310px] p-5 text-center">
         <div id="newBestBadge" class="hidden inline-block px-3 py-0.5 text-[10px] font-black uppercase tracking-wider mb-1.5 rounded-full"
           style="background:#ffd84d; color:#0b0d21;">★ New Best! ★</div>
         <div id="whistleBadge" class="inline-block px-3 py-0.5 text-[10px] font-black uppercase tracking-wider mb-1.5 rounded-full"
           style="background:#ff3366; color:#FFFFFF;">Whistle!</div>
-        <h2 class="text-2xl font-black tracking-tight">Out of Bounds</h2>
+        <h2 id="gameOverTitleEl" class="text-2xl font-black tracking-tight">Out of Bounds</h2>
+        <p id="matchSummaryEl" class="hidden text-xs font-bold mt-1" style="color:var(--muted-ink);"></p>
 
         <div class="grid grid-cols-2 gap-2.5 my-4">
           <div class="comic-pill p-3">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--muted-ink);">Score</div>
+            <div id="finalScoreLabelEl" class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--muted-ink);">Score</div>
             <div id="finalScoreEl" class="mono-num text-xl font-black" style="color:#ffffff;">0</div>
           </div>
           <div class="comic-pill p-3">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:#ffe26a;">Best</div>
+            <div id="finalBestLabelEl" class="text-[10px] font-extrabold uppercase tracking-wider" style="color:#ffe26a;">Best</div>
             <div id="finalBestEl" class="mono-num text-xl font-black" style="color:#ffe26a;">0</div>
           </div>
         </div>
@@ -839,18 +971,20 @@
           <span id="topBallNameEl" class="font-black" style="color:#ffffff;">Ping Pong</span>
         </div>
 
+        <button id="nextRivalBtn" type="button" class="hidden comic-btn-lg w-full py-3 px-4 font-black text-base mb-2 uppercase"
+          style="background:linear-gradient(180deg,#34d399 0%,#059669 100%); box-shadow:0 5px 0 #065f46;">
+          Next Rival →
+        </button>
         <button id="playAgainBtn" type="button" class="comic-btn-lg w-full py-3 px-4 font-black text-base mb-2.5 uppercase">
           Play Again
         </button>
         <div class="grid grid-cols-2 gap-2">
-          <button id="overStagesBtn" type="button" class="comic-btn py-2 text-xs font-bold">Switch Arena</button>
+          <button id="overStagesBtn" type="button" class="comic-btn py-2 text-xs font-bold">Switch Stage</button>
           <button id="overTitleBtn" type="button" class="comic-btn py-2 text-xs font-bold" style="background:transparent; border-color:rgba(255,255,255,0.12); color:var(--muted-ink);">Title</button>
         </div>
       </div>
     </div>
   </div>
-
-  <script type="module" src="./arena3d.js"></script>
 
   <script>
     (() => {
@@ -981,10 +1115,43 @@
       // -------------------------------------------------------------
       // Save / Load (safe for sandboxed iOS WebViews)
       // -------------------------------------------------------------
+      // 11 Playable Characters (Universal Passive + Board-Wide Active Special)
+      const CHARACTERS = [
+        { id: 'pingpong',   name: 'Mika',    role: 'Ping Pong Ace',   emoji: '🏓', slug: 'pingpong',   tier: 0, passive: '-12% drop cooldown',              activeName: 'Rally Bounce',    activeDesc: 'Bounces every ball upward to break jams & spark combos.' },
+        { id: 'golf',       name: 'Arthur',  role: 'Tour Golfer',     emoji: '⛳', slug: 'golf',       tier: 1, passive: '-25% floor rolling drag',         activeName: 'Chip Wedge',      activeDesc: 'Scoops the 2 highest balls and lobs them cleanly.' },
+        { id: 'tennis',     name: 'Elena',   role: 'Tennis Pro',      emoji: '🎾', slug: 'tennis',     tier: 2, passive: '+0.40s combo chain window',       activeName: 'Power Serve',     activeDesc: 'Diagonal gust sweeps small & mid balls toward pairs.' },
+        { id: 'baseball',   name: 'Rico',    role: 'Slugger',         emoji: '⚾', slug: 'baseball',   tier: 3, passive: '+25% merge knock impulse',        activeName: 'Home Run Swing',  activeDesc: 'Sweeps mid-board, lifting buried balls into open air.' },
+        { id: 'eightball',  name: 'Vince',   role: 'Billiard Hustler',emoji: '🎱', slug: 'billiard',   tier: 4, passive: '+15% wall bounce elasticity',     activeName: 'Cue Break',       activeDesc: 'Next drop fires fast with a shockwave clearing blockers.' },
+        { id: 'bowling',    name: 'Bruno',   role: 'Lane Bowler',     emoji: '🎳', slug: 'bowling',    tier: 5, passive: '+15% Hype on Tier 4+ merges',     activeName: 'Strike Plow',     activeDesc: 'Ghost bowling ball sweeps the floor, reshuffling the pile.' },
+        { id: 'volleyball', name: 'Sora',    role: 'Volley Setter',   emoji: '🏐', slug: 'volleyball', tier: 6, passive: '+0.45s foul-line grace buffer',   activeName: 'Set & Magnet',    activeDesc: '1.6s low-gravity hangtime pulls matching pairs together.' },
+        { id: 'soccer',     name: 'Leo',     role: 'Soccer Captain',  emoji: '⚽', slug: 'soccer',     tier: 7, passive: '+20% Hype on ×2+ combos',         activeName: 'Cross-Wind',      activeDesc: 'Curling gust slides all balls sideways to cluster pairs.' },
+        { id: 'basketball', name: 'Dante',   role: 'Hoops Star',      emoji: '🏀', slug: 'basketball', tier: 8, passive: '+12% combo score bonus',          activeName: 'Meteor Dunk',     activeDesc: 'Next drop slams down & upgrades first smaller ball +1 tier.' },
+        { id: 'beachball',  name: 'Kai',     role: 'Beach Surfer',    emoji: '🏖️', slug: 'beachball',  tier: 9, passive: '-15% small-ball friction',        activeName: 'Tidal Wave',      activeDesc: '2.2s wave buoyancy floats small balls above giants.' },
+        { id: 'goldcup',    name: 'Aurelia', role: 'World Champion',  emoji: '🏆', slug: 'goldcup',    tier: 10,passive: '+18% Hype on foul-line escape',   activeName: 'Golden Wildcard', activeDesc: 'Next drop merges with ANY ball it touches (+1 tier).' },
+      ];
+
+      // 11 Symmetric Stage Passives (equal for Player & CPU when Stage Passives = ON)
+      const STAGE_PASSIVES = {
+        pingpong:   { name: 'Fast Table',     desc: '+12% floor bounce' },
+        golf:       { name: 'Fairway Slope',  desc: 'Gentle roll toward center' },
+        tennis:     { name: 'Net Cushions',   desc: '+15% wall bounce' },
+        baseball:   { name: 'Power Alley',    desc: '+15% Hype on center merges' },
+        eightball:  { name: 'Bank Rails',     desc: '-18% rolling drag' },
+        bowling:    { name: 'Oiled Lane',     desc: 'Slick floor sliding' },
+        volleyball: { name: 'Soft Sand',      desc: '-25% landing bounce' },
+        soccer:     { name: 'Cross Breeze',   desc: 'Gentle alternating wind' },
+        basketball: { name: 'Fast Break',     desc: '+0.30s combo window' },
+        beachball:  { name: 'Lagoon Lift',    desc: '-8% gravity' },
+        goldcup:    { name: 'Finals Bonus',   desc: '+10% combo score' },
+      };
+
       const defaultSave = {
         best: 0,
         bestTier: 0,
         stageId: 'soccer',
+        charId: 'pingpong',
+        stagePassives: true,
+        storyWins: [],
         sfxOn: true,
         sfxVol: 90,
         ambienceOn: true,
@@ -1016,6 +1183,8 @@
           if (!['dynamic', 'subtle', 'locked'].includes(merged.camera3d)) merged.camera3d = 'dynamic';
           if (!merged.arenaSkins || typeof merged.arenaSkins !== 'object') merged.arenaSkins = {};
           if (!merged.ballSkins || typeof merged.ballSkins !== 'object') merged.ballSkins = {};
+          if (!Array.isArray(merged.storyWins)) merged.storyWins = [];
+          if (!CHARACTERS.some((c) => c.id === merged.charId)) merged.charId = 'pingpong';
           if (!STAGES.some((s) => s.id === merged.stageId)) merged.stageId = 'soccer';
           return merged;
         } catch (_) {
@@ -1070,7 +1239,38 @@
       const ambienceVolLabel = document.getElementById('ambienceVolLabel');
       const shakeToggle = document.getElementById('shakeToggle');
       const bg3dCanvas = document.getElementById('bg3dCanvas');
-      const camera3dModeRow = document.getElementById('camera3dModeRow');
+      const stagePassiveToggle = document.getElementById('stagePassiveToggle');
+      const rivalHudBar = document.getElementById('rivalHudBar');
+      const matchTimerEl = document.getElementById('matchTimerEl');
+      const rivalEmojiEl = document.getElementById('rivalEmojiEl');
+      const rivalNameEl = document.getElementById('rivalNameEl');
+      const rivalScoreEl = document.getElementById('rivalScoreEl');
+      const rivalStatusEl = document.getElementById('rivalStatusEl');
+      const hypeDock = document.getElementById('hypeDock');
+      const hypeBtn = document.getElementById('hypeBtn');
+      const hypeEmojiEl = document.getElementById('hypeEmojiEl');
+      const hypeNameEl = document.getElementById('hypeNameEl');
+      const hypeBarFill = document.getElementById('hypeBarFill');
+      const hypePctEl = document.getElementById('hypePctEl');
+      const charPickerGrid = document.getElementById('charPickerGrid');
+      const selectedCharTag = document.getElementById('selectedCharTag');
+      const selectedCharInfo = document.getElementById('selectedCharInfo');
+      const rivalSection = document.getElementById('rivalSection');
+      const rivalList = document.getElementById('rivalList');
+      const storyProgressTag = document.getElementById('storyProgressTag');
+      const storySheetTitle = document.getElementById('storySheetTitle');
+      const storySheetSub = document.getElementById('storySheetSub');
+      const storyLaunchBtn = document.getElementById('storyLaunchBtn');
+      const stagesCharEmoji = document.getElementById('stagesCharEmoji');
+      const stagesCharName = document.getElementById('stagesCharName');
+      const stagesCharPassive = document.getElementById('stagesCharPassive');
+      const stagesPickCharBtn = document.getElementById('stagesPickCharBtn');
+      const gameOverTitleEl = document.getElementById('gameOverTitleEl');
+      const matchSummaryEl = document.getElementById('matchSummaryEl');
+      const finalScoreLabelEl = document.getElementById('finalScoreLabelEl');
+      const finalBestLabelEl = document.getElementById('finalBestLabelEl');
+      const nextRivalBtn = document.getElementById('nextRivalBtn');
+      const camera3dModeRow = null;
       const guideModeRow = document.getElementById('guideModeRow');
       const landingModeRow = document.getElementById('landingModeRow');
       const physicsModeRow = document.getElementById('physicsModeRow');
@@ -1099,14 +1299,14 @@
         const isPortraitPhone = vw <= 560 || (vw / vh) < 0.72;
         let scale, offsetX, offsetY;
         if (isPortraitPhone) {
-          // Edge-to-edge full phone width! Open 3D sky above DROP_Y holds the floating HUD.
-          scale = Math.min(vw / WORLD_W, (vh - 88) / WORLD_H);
+          // Edge-to-edge full phone width; open top sky holds HUD & bottom strip holds Hype button cleanly clear of balls!
+          scale = Math.min(vw / WORLD_W, (vh - 148) / WORLD_H);
           offsetX = (vw - WORLD_W * scale) / 2;
-          offsetY = Math.max(76, vh - 10 - WORLD_H * scale);
+          offsetY = Math.max(82, vh - 60 - WORLD_H * scale);
         } else {
-          scale = Math.min((vw * 0.90) / WORLD_W, (vh - 104) / WORLD_H);
+          scale = Math.min((vw * 0.90) / WORLD_W, (vh - 156) / WORLD_H);
           offsetX = (vw - WORLD_W * scale) / 2;
-          offsetY = Math.max(82, vh - 14 - WORLD_H * scale);
+          offsetY = Math.max(88, vh - 62 - WORLD_H * scale);
         }
         viewLayout.cssW = vw;
         viewLayout.cssH = vh;
@@ -1146,14 +1346,17 @@
         return STAGES.find((s) => s.id === save.stageId) || STAGES[7];
       }
 
+      function getCurrentChar() {
+        return CHARACTERS.find((c) => c.id === save.charId) || CHARACTERS[0];
+      }
+      function getActiveStagePassive() {
+        if (!save.stagePassives) return null;
+        return STAGE_PASSIVES[save.stageId] || null;
+      }
       function applyStagePalette() {
         const st = getCurrentStage();
         document.documentElement.style.setProperty('--bg-a', st.bgA);
         document.documentElement.style.setProperty('--bg-b', st.bgB);
-        if (window.Arena3D) {
-          const skinId = (save.arenaSkins && save.arenaSkins[st.id]) || 'default';
-          window.Arena3D.setStage(st.id, skinId);
-        }
         refreshStageUI();
       }
 
@@ -2269,9 +2472,17 @@
         c.restore();
       }
 
-      // -------------------------------------------------------------
-      // Offscreen Live LED Wall Feed for the 3D Bowling Alley Jumbotron
-      // -------------------------------------------------------------
+      // Preload all 11 illustrated anime + cel-shaded stages (restored default look!)
+      const stageBgImages = {};
+      STAGES.forEach((st) => {
+        if (!st.bgImage) return;
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = st.bgImage;
+        stageBgImages[st.id] = img;
+      });
+
+      // Offscreen Live LED Wall Feed for the Bowling Alley Tokyo Jumbotron
       let crowdExcite = 0;
       const goldSparks = Array.from({ length: 24 }, (_, i) => ({ x: (i * 47) % WORLD_W, y: (i * 71) % WORLD_H, r: 2.5 + (i % 3) * 1.6, spd: 20 + (i % 4) * 8, ph: i }));
 
@@ -2837,10 +3048,39 @@
         c.fillRect(WALL, 0, WORLD_W - WALL * 2, 240);
       }
 
-      // Background is now rendered by the real GPU Three.js 3D WebGL engine (arena3d.js)!
-      function drawStageBackground(_c, st, nowSec) {
-        if (st.id === 'bowling' && window.Arena3D) {
-          drawBowlingLedWall(ledCtx, nowSec);
+      // Draw full-bleed illustrated cel-shaded stage with subtle living drift + Bowling LED wall
+      function drawStageBackground(c, st, nowSec) {
+        const vw = viewLayout.cssW, vh = viewLayout.cssH;
+        const bgImg = stageBgImages[st.id];
+        if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
+          const iw = bgImg.naturalWidth, ih = bgImg.naturalHeight;
+          const imgScale = Math.max(vw / WORLD_W, vh / WORLD_H);
+          const drawW = WORLD_W * imgScale, drawH = WORLD_H * imgScale;
+          const panX = -camX * 10, panY = -camY * 7;
+          const imgX = (vw - drawW) / 2 + panX;
+          const imgY = (vh - drawH) / 2 + panY;
+          c.save();
+          c.drawImage(bgImg, imgX, imgY, drawW, drawH);
+          // Pixel-locked live reactive Bowling Alley LED video wall inside jumbotron frame
+          if (st.id === 'bowling') {
+            c.save();
+            c.translate(imgX + 130.8 * imgScale, imgY + 223.1 * imgScale);
+            c.scale((158.0 * imgScale) / BOWL_LED.w, (57.4 * imgScale) / BOWL_LED.h);
+            drawBowlingLedWall(c, nowSec);
+            c.restore();
+          }
+          // Subtle warm/cool atmospheric sheen reacting to combos
+          if (crowdExcite > 0.04) {
+            c.fillStyle = `rgba(255,232,140,${(crowdExcite * 0.12).toFixed(3)})`;
+            c.fillRect(0, 0, vw, vh);
+          }
+          c.restore();
+        } else {
+          const g = c.createLinearGradient(0, 0, 0, vh);
+          g.addColorStop(0, st.bgA);
+          g.addColorStop(1, st.bgB);
+          c.fillStyle = g;
+          c.fillRect(0, 0, vw, vh);
         }
       }
 
@@ -2858,6 +3098,20 @@
       let discoveryBanner = null;
       let confirmRestart = false, confirmRestartTimer = null;
       let eventFocus = { x: WORLD_W / 2, y: WORLD_H / 2, timer: 0 };
+
+      // Specials, Hype Meter & Single Player 1v1 Rival state
+      let gameMode = 'endless'; // 'endless' | 'versus'
+      let storySheetMode = 'versus'; // 'versus' | 'char_only'
+      let selectedRivalIdx = 0;
+      let hype = 0; // 0..100
+      let nextDropMod = null; // null | 'cue' | 'dunk' | 'wildcard'
+      let tidalTimer = 0, magnetTimer = 0, windVfxTimer = 0, windVfxDir = 1;
+      let ghostBowl = null; // { x, y, r, vx }
+      let specialBanner = null; // { text, sub, color, life, maxLife }
+      let matchTimer = 90;
+      let lastMatchOutcome = null; // { win, reason, rivalName, rivalScore }
+      let rival = { idx: 0, id: 'pingpong', name: 'Mika', emoji: '🏓', score: 0, hype: 0, stackHeight: 16, dangerTimer: 0, dropTimer: 1.2, drops: 0, rng: Math.random };
+      let stageClock = 0;
 
       // Seeded PRNG (mulberry32) + TGM3-Inspired 25-Ball Pool Spawn Economy
       let runSeed = 1, runRng = Math.random;
@@ -3083,33 +3337,335 @@
         }
       }
 
+      function syncHypeUI() {
+        const ch = getCurrentChar();
+        if (hypeEmojiEl) hypeEmojiEl.textContent = ch.emoji;
+        if (hypeNameEl) hypeNameEl.textContent = nextDropMod ? `${nextDropMod.toUpperCase()} READY` : ch.activeName;
+        if (hypeBarFill) hypeBarFill.style.width = `${Math.round(Math.max(0, Math.min(100, hype)))}%`;
+        if (hypePctEl) hypePctEl.textContent = hype >= 100 ? 'GO!' : `${Math.round(hype)}%`;
+        if (hypeBtn) hypeBtn.classList.toggle('ready', hype >= 100 && !nextDropMod);
+      }
+
+      function gainHype(amount) {
+        if (screen !== 'playing') return;
+        hype = Math.min(100, hype + amount);
+        syncHypeUI();
+      }
+
+      function syncRivalUI() {
+        if (!rivalHudBar) return;
+        const show = (gameMode === 'versus') && (screen === 'playing' || screen === 'paused');
+        rivalHudBar.classList.toggle('hidden', !show);
+        if (!show) return;
+        const secs = Math.max(0, Math.ceil(matchTimer));
+        const mm = Math.floor(secs / 60), ss = String(secs % 60).padStart(2, '0');
+        if (matchTimerEl) matchTimerEl.textContent = `${mm}:${ss}`;
+        if (rivalEmojiEl) rivalEmojiEl.textContent = rival.emoji;
+        if (rivalNameEl) rivalNameEl.textContent = rival.name;
+        if (rivalScoreEl) rivalScoreEl.textContent = rival.score.toLocaleString();
+        if (rivalStatusEl) {
+          if (rival.dangerTimer > 0.1 || rival.stackHeight >= 90) {
+            rivalStatusEl.textContent = rival.dangerTimer > 0.1 ? `KO ${Math.max(0.1, 3.0 - rival.dangerTimer).toFixed(1)}s` : 'WARN';
+            rivalStatusEl.style.background = 'rgba(255,47,99,0.34)';
+            rivalStatusEl.style.color = '#ff85a1';
+          } else if (rival.stackHeight >= 68) {
+            rivalStatusEl.textContent = 'HIGH';
+            rivalStatusEl.style.background = 'rgba(255,216,77,0.28)';
+            rivalStatusEl.style.color = '#ffe26a';
+          } else {
+            rivalStatusEl.textContent = 'SAFE';
+            rivalStatusEl.style.background = 'rgba(52,211,153,0.24)';
+            rivalStatusEl.style.color = '#34d399';
+          }
+        }
+      }
+
+      function sendPressureToRival(amount) {
+        if (gameMode !== 'versus' || screen !== 'playing') return;
+        rival.stackHeight = Math.min(100, rival.stackHeight + amount);
+        spawnPopup(WORLD_W / 2, 160, 'PRESSURE SENT!', '#ffe26a', 15, 0.9);
+        syncRivalUI();
+      }
+
+      function activateSpecial() {
+        if (screen !== 'playing' || modalStack || hype < 100) return;
+        const ch = getCurrentChar();
+        hype = 0;
+        syncHypeUI();
+        unlockAudio();
+        playSample(`${ch.slug}_power`, 0.95, 1.0, 0);
+        if (save.shake) { shakeTime = 0.22; shakeMag = 5.5; }
+        crowdExcite = Math.min(1, crowdExcite + 0.8);
+        specialBanner = { text: `${ch.emoji} ${ch.activeName.toUpperCase()}!`, sub: ch.name, color: '#ffe26a', life: 0, maxLife: 1.5 };
+        triggerLedEvent('strike', ch.activeName.toUpperCase(), `${ch.name.toUpperCase()} SPECIAL`, '#00E5FF', 1.9);
+
+        if (ch.id === 'pingpong') {
+          for (const b of balls) {
+            b.vy = Math.min(b.vy, -(260 + Math.random() * 90));
+            b.vx += (Math.random() - 0.5) * 140;
+            setBallMood(b, 'merge_cheer', 0.65);
+            b.squash = 0.22;
+          }
+        } else if (ch.id === 'golf') {
+          const settled = balls.filter((b) => b.hasHit).sort((a, b) => a.y - b.y).slice(0, 2);
+          settled.forEach((b, i) => {
+            b.y = Math.max(DROP_Y + 30, b.y - 40);
+            b.vy = -340;
+            b.vx = (i === 0 ? -1 : 1) * (WORLD_W / 2 - b.x) * 0.9 + (Math.random() - 0.5) * 80;
+            setBallMood(b, 'shock', 0.7);
+          });
+        } else if (ch.id === 'tennis') {
+          windVfxTimer = 0.7; windVfxDir = 1;
+          for (const b of balls) {
+            if (b.tier <= 5) {
+              const target = balls.find((o) => o.id !== b.id && o.tier === b.tier);
+              const dir = target ? Math.sign(target.x - b.x) : 1;
+              b.vx += dir * 240; b.vy -= 140;
+              setBallMood(b, 'anticipate', 0.55);
+            }
+          }
+        } else if (ch.id === 'baseball') {
+          windVfxTimer = 0.55; windVfxDir = -1;
+          for (const b of balls) {
+            if (b.y > 260) {
+              b.vy -= (b.tier <= 3 ? 390 : 210);
+              b.vx += (WORLD_W / 2 - b.x) * 0.5;
+              setBallMood(b, 'dizzy', 0.6);
+            }
+          }
+        } else if (ch.id === 'eightball') {
+          nextDropMod = 'cue';
+        } else if (ch.id === 'bowling') {
+          ghostBowl = { x: WALL - 26, y: FLOOR - 26, r: 26, vx: 620 };
+        } else if (ch.id === 'volleyball') {
+          magnetTimer = 1.65;
+          for (const b of balls) { b.vy -= 95; setBallMood(b, 'curious', 0.9); }
+        } else if (ch.id === 'soccer') {
+          const dir = Math.random() < 0.5 ? 1 : -1;
+          windVfxTimer = 0.75; windVfxDir = dir;
+          for (const b of balls) { b.vx += dir * 280; b.vy -= 85; }
+        } else if (ch.id === 'basketball') {
+          nextDropMod = 'dunk';
+        } else if (ch.id === 'beachball') {
+          tidalTimer = 2.25;
+        } else if (ch.id === 'goldcup') {
+          nextDropMod = 'wildcard';
+        }
+
+        if (gameMode === 'versus') sendPressureToRival(16);
+        syncHypeUI();
+      }
+
+      function initRival(idx, seed) {
+        const clamped = Math.max(0, Math.min(CHARACTERS.length - 1, idx));
+        const ch = CHARACTERS[clamped];
+        rival = {
+          idx: clamped, id: ch.id, name: ch.name, emoji: ch.emoji,
+          score: 0, hype: 0, stackHeight: 14, dangerTimer: 0,
+          dropTimer: 1.1, drops: 0, rng: makeSeededRng((seed ^ 0x51a7f3) >>> 0),
+        };
+        matchTimer = 90;
+        lastMatchOutcome = null;
+        syncRivalUI();
+      }
+
+      function stepRival(dt) {
+        if (gameMode !== 'versus' || screen !== 'playing' || modalStack) return;
+        matchTimer = Math.max(0, matchTimer - dt);
+        const diff = rival.idx / 10; // 0.0 -> 1.0
+        const dropInterval = 1.48 - diff * 0.58; // 1.48s (Mika) -> 0.90s (Aurelia)
+        rival.dropTimer -= dt;
+        if (rival.dropTimer <= 0) {
+          rival.dropTimer = dropInterval;
+          rival.drops++;
+          const rRoll = rival.rng();
+          // Natural stack growth softened by merge probability
+          const mergeProb = 0.34 + diff * 0.24;
+          if (rRoll < mergeProb) {
+            const pts = Math.round((6 + rival.rng() * 18) * (1 + diff * 1.45));
+            rival.score += pts;
+            rival.hype = Math.min(100, rival.hype + 11 + diff * 6);
+            rival.stackHeight = Math.max(12, rival.stackHeight - (5 + diff * 4));
+          } else {
+            rival.stackHeight = Math.min(100, rival.stackHeight + (4.2 + rival.rng() * 2.5));
+          }
+          // CPU uses its special to clear stack & nudge player slightly
+          if (rival.hype >= 100) {
+            rival.hype = 0;
+            rival.stackHeight = Math.max(14, rival.stackHeight - 24);
+            rival.score += Math.round(28 * (1 + diff));
+            spawnPopup(WORLD_W / 2, 136, `${rival.emoji} RIVAL SPECIAL!`, '#ff5d7d', 15, 1.0);
+            if (save.shake) { shakeTime = 0.14; shakeMag = 3.5; }
+            const hzTier = rival.rng() < 0.7 ? 0 : 1;
+            const hzX = WALL + 36 + rival.rng() * (WORLD_W - WALL * 2 - 72);
+            spawnBall(hzTier, hzX, DROP_Y + 6, (rival.rng() - 0.5) * 40, 120, false, false);
+          }
+        }
+        // Subtle calm settling if well below cap
+        if (rival.stackHeight < 86) rival.stackHeight = Math.max(10, rival.stackHeight - dt * 0.35);
+        if (rival.stackHeight >= 96) {
+          rival.dangerTimer += dt;
+          if (rival.dangerTimer >= 3.0) { finishVersusMatch(true, 'KO'); return; }
+        } else {
+          rival.dangerTimer = Math.max(0, rival.dangerTimer - dt * 1.5);
+        }
+        syncRivalUI();
+        if (matchTimer <= 0) {
+          finishVersusMatch(score >= rival.score, 'TIME');
+        }
+      }
+
+      function finishVersusMatch(playerWon, reason) {
+        lastMatchOutcome = { win: playerWon, reason, rivalName: rival.name, rivalScore: rival.score };
+        if (playerWon) {
+          if (!save.storyWins.includes(rival.id)) {
+            save.storyWins.push(rival.id);
+            persistSave();
+          }
+          playSample('applause', 0.85, 1.0, 0);
+          playSample('crowd', 0.75, 1.0, 0);
+        } else {
+          playWhistleGameOverSfx();
+        }
+        triggerGameOver(true);
+      }
+
+      function syncEndlessCharBar() {
+        const ch = getCurrentChar();
+        if (stagesCharEmoji) stagesCharEmoji.textContent = ch.emoji;
+        if (stagesCharName) stagesCharName.textContent = `${ch.name} · ${ch.activeName}`;
+        if (stagesCharPassive) stagesCharPassive.textContent = ch.passive;
+      }
+
+      function buildCharacterPicker() {
+        if (!charPickerGrid) return;
+        charPickerGrid.innerHTML = '';
+        CHARACTERS.forEach((ch) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.char = ch.id;
+          btn.className = `char-chip ${save.charId === ch.id ? 'active' : ''}`;
+          btn.innerHTML = `<span class="text-xl leading-none">${ch.emoji}</span><span class="text-[10px] font-black truncate w-full text-center">${ch.name}</span>`;
+          btn.addEventListener('click', () => {
+            save.charId = ch.id;
+            persistSave();
+            syncCharacterUI();
+            playUiClick(620);
+          });
+          charPickerGrid.appendChild(btn);
+        });
+        syncCharacterUI();
+      }
+
+      function syncCharacterUI() {
+        const ch = getCurrentChar();
+        if (charPickerGrid) {
+          Array.from(charPickerGrid.children).forEach((el) => {
+            el.classList.toggle('active', el.dataset.char === ch.id);
+          });
+        }
+        if (selectedCharTag) selectedCharTag.textContent = `${ch.emoji} ${ch.name}`;
+        if (selectedCharInfo) {
+          selectedCharInfo.innerHTML = `<span style="color:#38bdf8;">Passive:</span> ${ch.passive}<br/><span style="color:#ffe26a;">Active (${ch.activeName}):</span> ${ch.activeDesc}`;
+        }
+        syncEndlessCharBar();
+        syncHypeUI();
+      }
+
+      function buildRivalList() {
+        if (!rivalList) return;
+        rivalList.innerHTML = '';
+        STAGES.forEach((st, idx) => {
+          const ch = CHARACTERS[idx];
+          const won = save.storyWins.includes(ch.id);
+          const stars = idx < 3 ? '★' : (idx < 7 ? '★★' : '★★★');
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.dataset.ridx = String(idx);
+          row.className = 'comic-btn p-2 flex items-center gap-2.5 text-left w-full';
+          row.innerHTML = `
+            <div class="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center text-xl" style="background:${st.swatch}; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.22);">${ch.emoji}</div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-black truncate" style="color:#ffffff;">${idx + 1}. ${ch.name} · ${st.short}</div>
+              <div class="text-[10px] font-bold truncate" style="color:var(--muted-ink);">${ch.activeName} · ${stars}</div>
+            </div>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-full shrink-0" style="background:${won ? 'rgba(52,211,153,0.24)' : 'rgba(255,255,255,0.08)'}; color:${won ? '#34d399' : 'var(--muted-ink)'};">${won ? '✓ WON' : '1v1'}</span>
+          `;
+          row.addEventListener('click', () => {
+            selectedRivalIdx = idx;
+            save.stageId = st.id;
+            persistSave();
+            applyStagePalette();
+            syncRivalListUI();
+            if (storyLaunchBtn && storySheetMode === 'versus') storyLaunchBtn.textContent = `Fight ${CHARACTERS[selectedRivalIdx].name}!`;
+            playUiClick(600);
+          });
+          rivalList.appendChild(row);
+        });
+        syncRivalListUI();
+      }
+
+      function syncRivalListUI() {
+        if (storyProgressTag) storyProgressTag.textContent = `${save.storyWins.length} / 11 Wins`;
+        if (!rivalList) return;
+        Array.from(rivalList.children).forEach((el) => {
+          const active = Number(el.dataset.ridx) === selectedRivalIdx;
+          el.style.background = active ? 'rgba(255,71,111,0.22)' : 'rgba(255,255,255,0.06)';
+          el.style.borderColor = active ? '#ff5d7d' : 'rgba(255,255,255,0.10)';
+        });
+      }
+
+      function openStorySheet(mode = 'versus') {
+        storySheetMode = mode;
+        buildCharacterPicker();
+        buildRivalList();
+        if (rivalSection) rivalSection.classList.toggle('hidden', mode === 'char_only');
+        if (storySheetTitle) storySheetTitle.textContent = mode === 'char_only' ? 'Pick Character' : 'Single Player · 1v1';
+        if (storySheetSub) storySheetSub.textContent = mode === 'char_only' ? 'Active power & passive apply to all balls' : 'Pick your character & challenge a rival';
+        if (storyLaunchBtn) storyLaunchBtn.textContent = mode === 'char_only' ? 'Done · Back to Stages' : `Fight ${CHARACTERS[selectedRivalIdx].name}!`;
+        unlockAudio();
+        modalStack = 'story';
+        syncOverlays();
+        playUiClick(580);
+      }
+
       function resetRunVisuals() {
         confetti = []; rings = []; popups = [];
         combo = 0; comboTimer = 0; dangerTimer = 0; shakeTime = 0; shakeMag = 0;
         dropBufferTimer = 0; touchCanceled = false; isDraggingTouch = false;
         leftHeld = false; rightHeld = false; discoveryBanner = null; ledEvent = null;
+        hype = 0; nextDropMod = null; tidalTimer = 0; magnetTimer = 0; windVfxTimer = 0;
+        ghostBowl = null; specialBanner = null; lastMatchOutcome = null;
         dangerBar.classList.add('hidden');
         if (dangerBarFill) dangerBarFill.style.width = '0%';
         if (dangerCountdown) dangerCountdown.classList.add('hidden');
         if (cancelDropHint) cancelDropHint.classList.add('hidden');
         comboBadge.style.opacity = '0';
         if (comboMeterFill) comboMeterFill.style.transform = 'scaleX(0)';
+        syncHypeUI();
       }
 
       function returnToTitle() {
         playUiClick(460);
-        screen = 'start'; modalStack = null;
+        screen = 'start'; modalStack = null; gameMode = 'endless';
         score = 0; highestThisRun = 0; dropsThisRun = 0;
         resetRunVisuals();
         populateTitleDemoBalls();
-        updateScoreUI(); syncOverlays();
+        updateScoreUI(); syncRivalUI(); syncOverlays();
       }
 
-      function startNewGame(customSeed) {
+      function startNewGame(customSeed, modeOverride) {
         unlockAudio();
         playUiClick(640);
+        if (modeOverride) gameMode = modeOverride;
         initSpawnEconomy(customSeed);
         balls = []; resetRunVisuals();
+        if (gameMode === 'versus') {
+          save.stageId = STAGES[selectedRivalIdx].id;
+          persistSave();
+          applyStagePalette();
+          initRival(selectedRivalIdx, runSeed);
+        }
         score = 0; dropsThisRun = 0;
         cooldown = 0.12; accumulator = 0; newBestThisRun = false; highestThisRun = 0;
         currentTier = pickSpawnTier(0); nextTier = pickSpawnTier(1);
@@ -3117,7 +3673,7 @@
         if (currentTier > highestThisRun) highestThisRun = currentTier;
         aimX = clampAim(WORLD_W / 2, currentTier);
         screen = 'playing'; modalStack = null; syncOverlays();
-        updateScoreUI(); updateNextUI();
+        updateScoreUI(); updateNextUI(); syncHypeUI(); syncRivalUI();
       }
 
       function setBallMood(b, mood, dur) {
@@ -3223,17 +3779,24 @@
         }
         dropBufferTimer = 0;
         unlockAudio();
+        const ch = getCurrentChar();
         const x = clampAim(aimX, currentTier);
-        const nb = spawnBall(currentTier, x, DROP_Y, (Math.random() - 0.5) * 10, 65, false, true);
+        const mod = nextDropMod;
+        nextDropMod = null;
+        const dropVy = (mod === 'cue' || mod === 'dunk') ? 760 : 65;
+        const nb = spawnBall(currentTier, x, DROP_Y, (Math.random() - 0.5) * 10, dropVy, false, true);
         nb.mood = currentTier === 9 ? 'merge_cheer' : 'falling';
+        if (mod) nb.specialMod = mod;
         playDropSfx(currentTier);
         dropsThisRun++;
         currentTier = nextTier;
         nextTier = pickSpawnTier(dropsThisRun + 1);
         if (currentTier > save.bestTier) { save.bestTier = currentTier; persistSave(); }
         if (currentTier > highestThisRun) highestThisRun = currentTier;
-        aimX = clampAim(aimX, currentTier); cooldown = DROP_COOLDOWN;
+        aimX = clampAim(aimX, currentTier);
+        cooldown = DROP_COOLDOWN * (ch.id === 'pingpong' ? 0.88 : 1.0);
         updateNextUI();
+        syncHypeUI();
       }
 
       function spawnPopup(x, y, text, color, size, maxLife) {
@@ -3255,11 +3818,16 @@
       }
 
       function enforceBounds(b, subStepIndex, doImpulse, modeCfg, frameImpacts) {
+        const ch = getCurrentChar();
+        const stId = save.stageId;
+        const wallMult = (ch.id === 'eightball' ? 1.15 : 1.0) * (save.stagePassives && stId === 'tennis' ? 1.15 : 1.0);
+        const floorMult = (save.stagePassives && stId === 'pingpong' ? 1.12 : (save.stagePassives && stId === 'volleyball' ? 0.75 : 1.0));
+        const floorFric = (save.stagePassives && stId === 'bowling') ? 0.992 : (ch.id === 'golf' ? 0.980 : 0.968);
         const left = WALL + b.r, right = WORLD_W - WALL - b.r, bottom = FLOOR - b.r;
         if (b.x < left) {
           const spd = Math.abs(b.vx); b.x = left; b.hasHit = true;
           if (doImpulse && b.vx < 0) {
-            b.vx = spd * (spd > 55 ? modeCfg.wallRest : 0);
+            b.vx = spd * (spd > 55 ? Math.min(0.75, modeCfg.wallRest * wallMult) : 0);
             b.angVel += (b.vy / b.r - b.angVel) * 0.25;
             const minSpd = (b.tier === 0 || b.tier === 1 || b.tier === 4) ? 68 : 88;
             if (spd > minSpd && frameImpacts) frameImpacts.push({ tierA: b.tier, tierB: -1, surface: 'wall', speed: spd });
@@ -3271,7 +3839,7 @@
         } else if (b.x > right) {
           const spd = Math.abs(b.vx); b.x = right; b.hasHit = true;
           if (doImpulse && b.vx > 0) {
-            b.vx = -spd * (spd > 55 ? modeCfg.wallRest : 0);
+            b.vx = -spd * (spd > 55 ? Math.min(0.75, modeCfg.wallRest * wallMult) : 0);
             b.angVel += (-b.vy / b.r - b.angVel) * 0.25;
             const minSpd = (b.tier === 0 || b.tier === 1 || b.tier === 4) ? 68 : 88;
             if (spd > minSpd && frameImpacts) frameImpacts.push({ tierA: b.tier, tierB: -1, surface: 'wall', speed: spd });
@@ -3284,8 +3852,9 @@
         if (b.y > bottom) {
           const spd = Math.abs(b.vy); b.y = bottom; b.hasHit = true;
           if (doImpulse && b.vy > 0) {
-            b.vy = -spd * (spd > 58 ? modeCfg.restitution : 0);
-            b.vx *= 0.968; b.angVel += (b.vx / b.r - b.angVel) * 0.35;
+            b.vy = -spd * (spd > 58 ? Math.min(0.72, modeCfg.restitution * floorMult) : 0);
+            b.vx *= (ch.id === 'beachball' && b.tier <= 3 ? 0.985 : floorFric);
+            b.angVel += (b.vx / b.r - b.angVel) * 0.35;
             const minSpd = (b.tier === 0 || b.tier === 1 || b.tier === 4) ? 65 : 85;
             if (spd > minSpd && frameImpacts) frameImpacts.push({ tierA: b.tier, tierB: -1, surface: 'floor', speed: spd });
             if (spd > 135) {
@@ -3298,6 +3867,30 @@
 
       function stepFixed(dt) {
         const modeCfg = PHYSICS_MODES[save.mode] || PHYSICS_MODES.classic;
+        const ch = getCurrentChar();
+        const stId = save.stageId;
+        const comboWin = COMBO_WINDOW + (ch.id === 'tennis' ? 0.40 : 0) + (save.stagePassives && stId === 'basketball' ? 0.30 : 0);
+        const foulLimit = 2.15 + (ch.id === 'volleyball' ? 0.45 : 0);
+        stageClock += dt;
+        if (tidalTimer > 0) tidalTimer = Math.max(0, tidalTimer - dt);
+        if (magnetTimer > 0) magnetTimer = Math.max(0, magnetTimer - dt);
+        if (windVfxTimer > 0) windVfxTimer = Math.max(0, windVfxTimer - dt);
+        if (specialBanner) {
+          specialBanner.life += dt;
+          if (specialBanner.life >= specialBanner.maxLife) specialBanner = null;
+        }
+        if (ghostBowl) {
+          ghostBowl.x += ghostBowl.vx * dt;
+          for (const b of balls) {
+            const d = Math.hypot(b.x - ghostBowl.x, b.y - ghostBowl.y);
+            if (d < b.r + ghostBowl.r + 10) {
+              b.vy = Math.min(b.vy, -320 - Math.random() * 80);
+              b.vx += 180;
+              setBallMood(b, 'dizzy', 0.6);
+            }
+          }
+          if (ghostBowl.x > WORLD_W + 40) ghostBowl = null;
+        }
         if (cooldown > 0) cooldown = Math.max(0, cooldown - dt);
         if (dropBufferTimer > 0) {
           dropBufferTimer = Math.max(0, dropBufferTimer - dt);
@@ -3306,7 +3899,7 @@
         if (crowdExcite > 0) crowdExcite = Math.max(0, crowdExcite - dt * 0.95);
         if (comboTimer > 0) {
           comboTimer = Math.max(0, comboTimer - dt);
-          if (comboMeterFill) comboMeterFill.style.transform = `scaleX(${Math.max(0, comboTimer / COMBO_WINDOW)})`;
+          if (comboMeterFill) comboMeterFill.style.transform = `scaleX(${Math.max(0, comboTimer / comboWin)})`;
           if (comboTimer === 0) { combo = 0; comboBadge.style.opacity = '0'; }
         }
         if (discoveryBanner) {
@@ -3322,17 +3915,44 @@
         if (moveDir !== 0 && screen === 'playing' && !modalStack) aimX = clampAim(aimX + moveDir * 290 * dt, currentTier);
 
         const isDemo = (screen === 'start'), subDt = dt / SUBSTEPS;
+        const gravScale = (magnetTimer > 0 ? 0.36 : 1.0) * (save.stagePassives && stId === 'beachball' ? 0.92 : 1.0);
+        const effDragBase = (save.stagePassives && stId === 'eightball') ? 0.995 : 0.992;
         const frameImpacts = isDemo ? null : [];
         let hardBonkTriggered = false;
         for (let step = 0; step < SUBSTEPS; step++) {
           for (const b of balls) {
-            b.vy += modeCfg.gravity * subDt;
+            let gEff = modeCfg.gravity * gravScale;
+            if (tidalTimer > 0 && b.y > 280) {
+              gEff = b.tier <= 3 ? -420 : modeCfg.gravity * 0.55;
+            }
+            b.vy += gEff * subDt;
+            if (!isDemo && save.stagePassives) {
+              if (stId === 'golf' && b.y >= FLOOR - b.r - 3 && Math.abs(b.vx) < 60) {
+                b.vx += Math.sign(WORLD_W / 2 - b.x) * 18 * subDt;
+              } else if (stId === 'soccer') {
+                b.vx += Math.sin(stageClock * 0.32) * 28 * subDt;
+              }
+            }
             b.vx = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, b.vx));
             b.vy = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, b.vy));
             b.angVel = Math.max(-MAX_ANG_VEL, Math.min(MAX_ANG_VEL, b.angVel));
             b.x += b.vx * subDt; b.y += b.vy * subDt; b.angle += b.angVel * subDt;
-            const drag = Math.pow(0.992, subDt * 60);
+            const drag = Math.pow(effDragBase, subDt * 60);
             b.vx *= drag; b.vy *= drag; b.angVel *= Math.pow(0.94, subDt * 60);
+          }
+          if (magnetTimer > 0) {
+            for (let i = 0; i < balls.length; i++) {
+              for (let j = i + 1; j < balls.length; j++) {
+                const a = balls[i], b = balls[j];
+                if (a.tier !== b.tier) continue;
+                const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
+                if (d < 210) {
+                  const f = 190 * subDt;
+                  a.vx += (dx / d) * f; a.vy += (dy / d) * f;
+                  b.vx -= (dx / d) * f; b.vy -= (dy / d) * f;
+                }
+              }
+            }
           }
 
           for (let i = 0; i < balls.length; i++) {
@@ -3433,44 +4053,85 @@
           }
         } else {
           const used = new Set(), merges = [];
+          // Handle Cue Break radial blast on first impact
+          for (const a of balls) {
+            if (a.specialMod === 'cue' && a.hasHit) {
+              a.specialMod = null;
+              rings.push({ x: a.x, y: a.y, r: a.r, maxR: 150, color: '#38bdf8', life: 0, maxLife: 0.4 });
+              for (const o of balls) {
+                if (o.id === a.id) continue;
+                const dx = o.x - a.x, dy = o.y - a.y, d = Math.hypot(dx, dy) || 1;
+                if (d < 160) {
+                  const push = (1 - d / 160) * 320;
+                  o.vx += (dx / d) * push; o.vy += (dy / d) * push - 90;
+                }
+              }
+            }
+          }
           for (let i = 0; i < balls.length; i++) {
             const a = balls[i]; if (used.has(a.id)) continue;
             for (let j = i + 1; j < balls.length; j++) {
               const b = balls[j];
-              if (used.has(b.id) || a.tier !== b.tier) continue;
+              if (used.has(b.id)) continue;
+              const isWild = (a.specialMod === 'wildcard' || b.specialMod === 'wildcard');
+              const isDunk = (a.specialMod === 'dunk' && b.tier < a.tier) || (b.specialMod === 'dunk' && a.tier < b.tier);
+              if (a.tier !== b.tier && !isWild && !isDunk) continue;
               const dx = b.x - a.x, dy = b.y - a.y, td = a.r + b.r + 2.2;
-              if (dx * dx + dy * dy <= td * td) { used.add(a.id); used.add(b.id); merges.push([a, b]); break; }
+              if (dx * dx + dy * dy <= td * td) {
+                if (isDunk) {
+                  const target = a.specialMod === 'dunk' ? b : a;
+                  const slammer = a.specialMod === 'dunk' ? a : b;
+                  slammer.specialMod = null;
+                  if (target.tier < TIERS.length - 1) {
+                    const ut = target.tier + 1;
+                    target.tier = ut; target.r = TIERS[ut].r;
+                    target.squash = 0.34;
+                    spawnConfetti(target.x, target.y, TIERS[ut].confetti, 16, 0.9);
+                    spawnPopup(target.x, target.y - 20, 'SLAM +1!', '#ffe26a', 17, 0.9);
+                    playSample('basketball_power', 0.9, 1.0, 0);
+                  }
+                  continue;
+                }
+                used.add(a.id); used.add(b.id); merges.push([a, b, isWild]); break;
+              }
             }
           }
           if (merges.length > 0) {
             balls = balls.filter((b) => !used.has(b.id));
-            for (const [a, b] of merges) {
+            for (const [a, b, isWild] of merges) {
+              const baseTier = isWild ? Math.max(a.tier, b.tier) : a.tier;
               const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-              combo = comboTimer > 0 ? combo + 1 : 1; comboTimer = COMBO_WINDOW;
+              combo = comboTimer > 0 ? combo + 1 : 1; comboTimer = comboWin;
               const mult = Math.min(combo, 5);
+              const scoreMult = mult * (ch.id === 'basketball' && mult > 1 ? 1.12 : 1.0) * (save.stagePassives && stId === 'goldcup' && mult > 1 ? 1.10 : 1.0);
+              const knockUp = ch.id === 'baseball' ? -112 : -88;
               crowdExcite = Math.min(1, crowdExcite + 0.55 + mult * 0.14);
               camZoom = Math.min(0.055, camZoom + 0.022 + mult * 0.008);
               eventFocus = { x: mx, y: my, timer: 1.0 };
-              if (a.tier === TIERS.length - 1) {
-                const pts = 1000 * mult; score += pts;
-                spawnConfetti(mx, my, TIERS[a.tier].confetti, 42, 1.5);
+              let hypeGain = 7 + baseTier * 2.5 + (mult - 1) * 5.2;
+              if (ch.id === 'bowling' && baseTier >= 3) hypeGain *= 1.15;
+              if (ch.id === 'soccer' && mult >= 2) hypeGain *= 1.20;
+              if (save.stagePassives && stId === 'baseball' && Math.abs(mx - WORLD_W / 2) < 95) hypeGain *= 1.15;
+              gainHype(hypeGain);
+              if (gameMode === 'versus' && combo >= 3) sendPressureToRival(10);
+              if (baseTier === TIERS.length - 1) {
+                const pts = Math.round(1000 * scoreMult); score += pts;
+                spawnConfetti(mx, my, TIERS[baseTier].confetti, 42, 1.5);
                 rings.push({ x: mx, y: my, r: a.r * 0.4, maxR: a.r * 2.2, color: '#ffc928', life: 0, maxLife: 0.55 });
                 spawnPopup(mx, my, `JACKPOT! +${pts}`, '#ffd83d', 22, 1.35);
                 if (save.shake) { shakeTime = 0.3; shakeMag = 7; }
                 alertNeighbors(mx, my, 360, 'merge_cheer', 0.9, -1, -1);
-                playMergeSfx(a.tier, combo, true);
+                playMergeSfx(baseTier, combo, true);
                 triggerLedEvent('jackpot', 'JACKPOT!', `+${pts.toLocaleString()} PTS`, '#ffd83d', 2.5);
-                if (window.Arena3D) window.Arena3D.triggerMerge(a.tier, combo, true);
               } else {
-                const nt = a.tier + 1, info = TIERS[nt], pts = info.score * mult; score += pts;
-                const nb = spawnBall(nt, mx, my, (a.vx + b.vx) * 0.2, -88, true, true);
+                const nt = baseTier + 1, info = TIERS[nt], pts = Math.round(info.score * scoreMult); score += pts;
+                const nb = spawnBall(nt, mx, my, (a.vx + b.vx) * 0.2, knockUp, true, true);
                 spawnConfetti(mx, my, info.confetti, 14 + nt, 0.8 + nt * 0.06);
                 rings.push({ x: mx, y: my, r: info.r * 0.5, maxR: info.r * 1.48, color: info.color, life: 0, maxLife: 0.34 });
                 spawnPopup(mx, my - info.r * 0.35, mult > 1 ? `+${pts} ×${mult}!` : `+${pts}`, '#fff8eb', Math.min(20, 14 + Math.floor(nt / 3)), 0.88);
                 if (save.shake) { shakeTime = 0.08 + nt * 0.008; shakeMag = Math.min(5, 1.6 + nt * 0.3); }
                 alertNeighbors(mx, my, 210, 'merge_cheer', 0.65, nb.id, -1);
                 playMergeSfx(nt, combo);
-                if (window.Arena3D) window.Arena3D.triggerMerge(nt, combo, false);
                 if (combo >= 2) {
                   triggerLedEvent('combo', `COMBO ×${mult}!`, `${info.name.toUpperCase()}  +${pts}`, '#38e2ff', 1.85);
                 } else if (nt >= 5) {
@@ -3504,26 +4165,31 @@
         updateBallExpressions(dt);
 
         if (!isDemo) {
+          stepRival(dt);
           if (anyDanger) {
             dangerTimer += dt;
             if (dangerTimer > peakDangerThisScare) peakDangerThisScare = dangerTimer;
-            const ratio = Math.min(1, dangerTimer / 2.15);
+            const ratio = Math.min(1, dangerTimer / foulLimit);
             dangerBar.classList.remove('hidden');
             if (dangerBarFill) dangerBarFill.style.width = `${Math.round(ratio * 100)}%`;
             if (dangerCountdown) {
               const showNum = dangerTimer >= 0.2;
               dangerCountdown.classList.toggle('hidden', !showNum);
-              if (showNum) dangerCountdown.textContent = `FOUL! ${Math.max(0.1, 2.15 - dangerTimer).toFixed(1)}s`;
+              if (showNum) dangerCountdown.textContent = `FOUL! ${Math.max(0.1, foulLimit - dangerTimer).toFixed(1)}s`;
             }
             if (dangerTimer >= 0.35 && screen === 'playing') playDangerTick(ratio);
-            if (dangerTimer >= 2.15 && screen === 'playing') triggerGameOver();
+            if (dangerTimer >= foulLimit && screen === 'playing') {
+              if (gameMode === 'versus') finishVersusMatch(false, 'FOUL');
+              else triggerGameOver();
+            }
           } else {
             dangerTimer = Math.max(0, dangerTimer - dt * 2.5);
-            const ratio = Math.min(1, dangerTimer / 2.15);
+            const ratio = Math.min(1, dangerTimer / foulLimit);
             if (dangerBarFill) dangerBarFill.style.width = `${Math.round(ratio * 100)}%`;
             if (dangerTimer < 0.12) {
               if (peakDangerThisScare >= 1.05 && screen === 'playing') {
                 playSample('applause', 0.42, 1.02, 0);
+                if (ch.id === 'goldcup') gainHype(18);
               }
               peakDangerThisScare = 0;
               dangerBar.classList.add('hidden');
@@ -3536,12 +4202,42 @@
         for (let i = popups.length - 1; i >= 0; i--) { popups[i].life += dt; if (popups[i].life >= popups[i].maxLife) popups.splice(i, 1); else popups[i].y -= 48 * dt; }
       }
 
-      function triggerGameOver() {
+      function triggerGameOver(fromVersus = false) {
         screen = 'gameover'; modalStack = null; dangerBar.classList.add('hidden'); updateScoreUI();
-        finalScoreEl.textContent = score.toLocaleString(); finalBestEl.textContent = save.best.toLocaleString();
-        newBestBadge.classList.toggle('hidden', !newBestThisRun); whistleBadge.classList.toggle('hidden', newBestThisRun);
         renderMiniBall(topBallPreview, highestThisRun); topBallNameEl.textContent = TIERS[highestThisRun].name;
-        syncOverlays(); playWhistleGameOverSfx();
+        if (fromVersus && lastMatchOutcome) {
+          const won = lastMatchOutcome.win;
+          if (gameOverTitleEl) gameOverTitleEl.textContent = won ? 'Victory!' : `${lastMatchOutcome.rivalName} Wins`;
+          if (matchSummaryEl) {
+            matchSummaryEl.classList.remove('hidden');
+            matchSummaryEl.textContent = lastMatchOutcome.reason === 'KO'
+              ? `${lastMatchOutcome.rivalName} fouled out!`
+              : lastMatchOutcome.reason === 'FOUL'
+                ? 'You crossed the foul line.'
+                : 'Time expired — higher score wins!';
+          }
+          if (finalScoreLabelEl) finalScoreLabelEl.textContent = 'You';
+          if (finalBestLabelEl) finalBestLabelEl.textContent = lastMatchOutcome.rivalName;
+          finalScoreEl.textContent = score.toLocaleString();
+          finalBestEl.textContent = lastMatchOutcome.rivalScore.toLocaleString();
+          newBestBadge.classList.toggle('hidden', !won);
+          newBestBadge.textContent = won ? '🏆 Match Winner!' : '★ New Best! ★';
+          whistleBadge.classList.toggle('hidden', won);
+          if (nextRivalBtn) nextRivalBtn.classList.toggle('hidden', !(won && selectedRivalIdx < STAGES.length - 1));
+        } else {
+          if (gameOverTitleEl) gameOverTitleEl.textContent = 'Out of Bounds';
+          if (matchSummaryEl) matchSummaryEl.classList.add('hidden');
+          if (finalScoreLabelEl) finalScoreLabelEl.textContent = 'Score';
+          if (finalBestLabelEl) finalBestLabelEl.textContent = 'Best';
+          finalScoreEl.textContent = score.toLocaleString();
+          finalBestEl.textContent = save.best.toLocaleString();
+          newBestBadge.textContent = '★ New Best! ★';
+          newBestBadge.classList.toggle('hidden', !newBestThisRun);
+          whistleBadge.classList.toggle('hidden', newBestThisRun);
+          if (nextRivalBtn) nextRivalBtn.classList.add('hidden');
+          playWhistleGameOverSfx();
+        }
+        syncOverlays();
       }
 
       function getAimDropTargetY(x, tier) {
@@ -3713,15 +4409,15 @@
 
       function render() {
         const st = getCurrentStage(), nowSec = performance.now() / 1000;
-        drawStageBackground(ctx, st, nowSec);
         ctx.save();
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, viewLayout.cssW, viewLayout.cssH);
+        drawStageBackground(ctx, st, nowSec);
         ctx.translate(viewLayout.offsetX, viewLayout.offsetY);
         ctx.scale(viewLayout.scale, viewLayout.scale);
         if (shakeTime > 0 && save.shake) ctx.translate((Math.random() - 0.5) * shakeMag * 2, (Math.random() - 0.5) * shakeMag * 2);
 
-        // Subtle translucent glass play-boundary tray (lets the full-bleed 3D stadium breathe!)
+        // Subtle translucent glass play-boundary tray (lets the full-bleed illustrated stage shine!)
         if (screen === 'playing' || screen === 'paused') {
           ctx.save();
           const trayGrad = ctx.createLinearGradient(0, DANGER_Y - 12, 0, FLOOR);
@@ -3813,6 +4509,11 @@
           ctx.translate(x, DROP_Y + Math.sin(nowSec * 5) * 2.2);
           ctx.globalAlpha = touchCanceled ? 0.35 : (0.45 + 0.55 * readyRatio);
           ctx.scale(popScale, popScale);
+          if (nextDropMod) {
+            ctx.strokeStyle = nextDropMod === 'wildcard' ? '#ffd84d' : (nextDropMod === 'dunk' ? '#ff5d7d' : '#38bdf8');
+            ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.arc(0, 0, r + 5 + Math.sin(nowSec * 12) * 2, 0, Math.PI * 2); ctx.stroke();
+          }
           ctx.drawImage(sp.canvas, -sp.size / 2, -sp.size / 2, sp.size, sp.size);
           drawBallCelLighting(ctx, r, currentTier);
           drawPersonalityFace(ctx, currentTier, r, { mood: isDraggingTouch ? 'shock' : 'idle', lookX: 0, lookY: 0.78, blinking: false, nowSec, bodyAngle: 0 });
@@ -3840,6 +4541,11 @@
             ctx.lineWidth = 4.5; ctx.beginPath(); ctx.arc(0, 0, b.r + 4, 0, Math.PI * 2); ctx.stroke();
           }
           ctx.fillStyle = 'rgba(11,13,33,0.22)'; ctx.beginPath(); ctx.arc(-camX * 2.8, 4.5, b.r * 0.96, 0, Math.PI * 2); ctx.fill();
+          if (b.specialMod) {
+            ctx.strokeStyle = b.specialMod === 'wildcard' ? '#ffd84d' : (b.specialMod === 'dunk' ? '#ff5d7d' : '#38bdf8');
+            ctx.lineWidth = 3.5;
+            ctx.beginPath(); ctx.arc(0, 0, b.r + 3.5, 0, Math.PI * 2); ctx.stroke();
+          }
           const br = Math.sin(b.breathePhase) * 0.015;
           ctx.scale(1 + b.squash + br, Math.max(0.65, 1 - b.squash * 0.85 - br));
           ctx.save(); ctx.rotate(b.angle); ctx.drawImage(sp.canvas, -sp.size / 2, -sp.size / 2, sp.size, sp.size); ctx.restore();
@@ -3881,6 +4587,70 @@
           ctx.fillText(label, WORLD_W / 2, by + 15.5, tw - 16);
           ctx.restore();
         }
+        // Active Special VFX overlays
+        if (tidalTimer > 0) {
+          const wt = Math.min(1, tidalTimer / 0.4);
+          ctx.save();
+          ctx.fillStyle = `rgba(6,182,212,${(0.24 * wt).toFixed(3)})`;
+          ctx.fillRect(WALL, 290, WORLD_W - WALL * 2, FLOOR - 290);
+          ctx.strokeStyle = `rgba(165,243,252,${(0.75 * wt).toFixed(3)})`;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          for (let wx = WALL; wx <= WORLD_W - WALL; wx += 14) {
+            const wy = 290 + Math.sin(wx * 0.06 + nowSec * 6) * 5;
+            if (wx === WALL) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+        if (magnetTimer > 0) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(56,189,248,0.65)'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
+          for (let i = 0; i < balls.length; i++) {
+            for (let j = i + 1; j < balls.length; j++) {
+              const a = balls[i], b = balls[j];
+              if (a.tier === b.tier && Math.hypot(b.x - a.x, b.y - a.y) < 180) {
+                ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+              }
+            }
+          }
+          ctx.restore();
+        }
+        if (ghostBowl) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(56,189,248,0.82)'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(ghostBowl.x, ghostBowl.y, ghostBowl.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#0b0d21';
+          ctx.beginPath(); ctx.arc(ghostBowl.x + 6, ghostBowl.y - 8, 3.2, 0, Math.PI * 2);
+          ctx.arc(ghostBowl.x + 12, ghostBowl.y - 2, 3.2, 0, Math.PI * 2);
+          ctx.arc(ghostBowl.x + 1, ghostBowl.y - 1, 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+        if (windVfxTimer > 0) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, windVfxTimer * 1.4);
+          ctx.strokeStyle = 'rgba(255,255,255,0.72)'; ctx.lineWidth = 2.5;
+          for (let k = 0; k < 5; k++) {
+            const wy = 190 + k * 65;
+            const wx = ((nowSec * 360 * windVfxDir + k * 90) % WORLD_W + WORLD_W) % WORLD_W;
+            ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + 58 * windVfxDir, wy); ctx.stroke();
+          }
+          ctx.restore();
+        }
+        if (specialBanner && screen === 'playing') {
+          const t = specialBanner.life / specialBanner.maxLife;
+          const a = t < 0.15 ? t / 0.15 : (t > 0.72 ? (1 - t) / 0.28 : 1);
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, a));
+          ctx.font = '900 16px "Archivo","Trebuchet MS",sans-serif';
+          const tw = Math.min(WORLD_W - 48, ctx.measureText(specialBanner.text).width + 36);
+          const bx = (WORLD_W - tw) / 2, by = 166 - (1 - a) * 10;
+          ctx.fillStyle = 'rgba(12,16,34,0.88)'; ctx.strokeStyle = '#ffd84d'; ctx.lineWidth = 2.5;
+          rrPath(ctx, bx, by, tw, 34, 17); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#ffe26a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(specialBanner.text, WORLD_W / 2, by + 17.5, tw - 16);
+          ctx.restore();
+        }
         // Sleek minimal glass boundary rails (no clunky opaque outer frame bars!)
         ctx.save();
         ctx.lineCap = 'round';
@@ -3910,7 +4680,9 @@
       function syncOverlays() {
         const onStart = (screen === 'start');
         if (playHudBar) playHudBar.classList.toggle('hidden', onStart);
+        if (hypeDock) hypeDock.classList.toggle('hidden', onStart || screen === 'gameover');
         if (floatingPlayBadges) floatingPlayBadges.classList.toggle('hidden', onStart);
+        syncRivalUI();
         startOverlay.classList.toggle('hidden', !onStart || modalStack !== null);
         menuOverlay.classList.toggle('hidden', screen !== 'paused' || modalStack !== null);
         gameOverOverlay.classList.toggle('hidden', screen !== 'gameover' || modalStack !== null);
@@ -3946,6 +4718,7 @@
         soundOffIcon.classList.toggle('hidden', !allMuted);
         sfxToggle.setAttribute('aria-checked', String(save.sfxOn));
         if (ambienceToggle) ambienceToggle.setAttribute('aria-checked', String(save.ambienceOn));
+        if (stagePassiveToggle) stagePassiveToggle.setAttribute('aria-checked', String(!!save.stagePassives));
         shakeToggle.setAttribute('aria-checked', String(save.shake));
         sfxVolSlider.value = String(save.sfxVol);
         syncSliderVisual(sfxVolSlider, sfxVolLabel);
@@ -4087,6 +4860,7 @@
         if (screen !== 'playing' || modalStack) return;
         if (e.code === 'ArrowLeft' || e.code === 'KeyA') leftHeld = true;
         else if (e.code === 'ArrowRight' || e.code === 'KeyD') rightHeld = true;
+        else if ((e.code === 'KeyE' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') && !e.repeat) { activateSpecial(); }
         else if ((e.code === 'Space' || e.code === 'ArrowDown' || e.code === 'Enter') && !e.repeat) { e.preventDefault(); dropCurrentBall(); }
       });
       window.addEventListener('keyup', (e) => {
@@ -4103,8 +4877,19 @@
       });
       document.getElementById('muteBtn').addEventListener('click', toggleMuteAll);
 
-      document.getElementById('endlessBtn').addEventListener('click', () => openStagePicker('start'));
-      document.getElementById('storyBtn').addEventListener('click', () => { unlockAudio(); modalStack = 'story'; syncOverlays(); playUiClick(560); });
+      document.getElementById('endlessBtn').addEventListener('click', () => { gameMode = 'endless'; openStagePicker('start'); });
+      document.getElementById('storyBtn').addEventListener('click', () => openStorySheet('versus'));
+      if (stagesPickCharBtn) stagesPickCharBtn.addEventListener('click', () => openStorySheet('char_only'));
+      if (hypeBtn) hypeBtn.addEventListener('click', activateSpecial);
+      if (storyLaunchBtn) storyLaunchBtn.addEventListener('click', () => {
+        if (storySheetMode === 'char_only') { openStagePicker(screen === 'playing' || screen === 'paused' ? 'pause' : 'start'); return; }
+        gameMode = 'versus';
+        startNewGame(undefined, 'versus');
+      });
+      if (nextRivalBtn) nextRivalBtn.addEventListener('click', () => {
+        selectedRivalIdx = Math.min(STAGES.length - 1, selectedRivalIdx + 1);
+        startNewGame(undefined, 'versus');
+      });
       document.getElementById('startSettingsBtn').addEventListener('click', () => { unlockAudio(); modalStack = 'settings'; syncOverlays(); updateAudioStatusUI(); playUiClick(600); });
 
       document.getElementById('closeMenuBtn').addEventListener('click', () => { screen = 'playing'; syncOverlays(); playUiClick(480); });
@@ -4129,7 +4914,6 @@
       document.getElementById('closeStagesBtn').addEventListener('click', closeModals);
       document.getElementById('closeSettingsBtn').addEventListener('click', closeModals);
       document.getElementById('closeStoryBtn').addEventListener('click', closeModals);
-      document.getElementById('storyPlayEndlessBtn').addEventListener('click', () => openStagePicker('start'));
 
       // Click outside modal card to dismiss
       menuOverlay.addEventListener('click', (e) => { if (e.target === menuOverlay) { screen = 'playing'; syncOverlays(); playUiClick(480); } });
@@ -4147,6 +4931,7 @@
         if (save.ambienceOn) unlockAudio();
         syncAmbience();
       });
+      if (stagePassiveToggle) stagePassiveToggle.addEventListener('click', () => { save.stagePassives = !save.stagePassives; persistSave(); syncSettingsUI(); playUiClick(560); });
       shakeToggle.addEventListener('click', () => { save.shake = !save.shake; persistSave(); syncSettingsUI(); playUiClick(560); });
       if (camera3dModeRow) Array.from(camera3dModeRow.children).forEach((btn) => {
         btn.addEventListener('click', () => { save.camera3d = btn.dataset.cam3d; persistSave(); syncSettingsUI(); playUiClick(580); });
@@ -4191,44 +4976,28 @@
         setTimeout(() => { resetBestBtn.textContent = 'Reset Best'; resetBestBtn.style.background = '#FF3366'; resetBestBtn.style.color = '#FFFFFF'; }, 1200);
       });
 
-      function bootArena3D() {
-        if (!window.Arena3D) return;
-        const ok = window.Arena3D.init(bg3dCanvas);
-        if (ok) {
-          window.Arena3D.setLedCanvas(ledCanvas);
-          const st = getCurrentStage();
-          window.Arena3D.setStage(st.id, (save.arenaSkins && save.arenaSkins[st.id]) || 'default');
-        }
-      }
-      window.addEventListener('arena3d-ready', bootArena3D);
-      bootArena3D();
-
       let lastTime = performance.now();
       function loop(now) {
         const frameDt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
-        const nowSec = now / 1000;
         lastTime = now;
-        updateCameraParallax(frameDt, nowSec);
+        updateCameraParallax(frameDt, now / 1000);
         if ((screen === 'start' || screen === 'playing') && !modalStack) {
           accumulator += frameDt; let steps = 0;
           while (accumulator >= FIXED_DT && steps < 4) { stepFixed(FIXED_DT); accumulator -= FIXED_DT; steps++; }
         }
         render();
-        if (window.Arena3D) {
-          window.Arena3D.update(frameDt, nowSec, {
-            camX, camY, camZoom,
-            camera3d: save.camera3d,
-          });
-        }
         requestAnimationFrame(loop);
       }
 
       initSpawnEconomy();
       buildStagePickers();
+      buildCharacterPicker();
+      buildRivalList();
       applyStagePalette();
       syncSettingsUI();
       updateScoreUI();
       updateNextUI();
+      syncHypeUI();
       populateTitleDemoBalls();
       syncOverlays();
       requestAnimationFrame(loop);
