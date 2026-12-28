@@ -1,8 +1,9 @@
 # Sports Merge!
 
-A playful, **Midnight Neon Anime** cel-shaded Suika/Watermelon-style merge game featuring **11 sports balls with distinct personalities**, **11 anime + cel-shaded 3D-parallax stages** (including a reactive Bowling Alley LED video wall and bespoke sport-themed foul boundary lines), a **fixed-timestep 2D circle physics engine**, and **38 real recorded contextual sports SFX & ambience samples**.
+A playful, full-screen **Three.js WebGL 3D cel-shaded** Suika/Watermelon-style merge game featuring **11 sports balls with distinct personalities**, **11 real 3D toon-shaded arenas** (including scattering 3D bowling pins, live 3D LED jumbotron, 3D soccer goal net & 3D basketball hoop), a **Seeded 25-Ball Tetris/TGM3-Pool spawn economy**, a **fixed-timestep 2D circle physics engine**, and **38 real recorded contextual sports SFX & ambience samples**.
 
-**Play Online:** https://10l-crypto.github.io/sports-merge/ *(works on iPhone, Android, iPad & desktop; on Safari tap Share → Add to Home Screen)*
+**Play Online:** https://10l-crypto.github.io/sports-merge/ *(edge-to-edge full screen on iPhone, Android, iPad & desktop; on Safari tap Share → Add to Home Screen)*
+**Master Design & Dev Reference:** See [`DESIGN_AND_DEV_GUIDE.md`](./DESIGN_AND_DEV_GUIDE.md) for the complete Player Guide, Spawn Economy math, 3-Layer Specials architecture, Cosmetic Catalog, Confirmed vs. Pending Decisions, and App Store Roadmap.
 
 ---
 
@@ -160,6 +161,11 @@ Background music is removed in favor of **37 trimmed, normalized contextual SFX 
     - Upgraded aiming visuals with an **animated laser drop line** (2 gliding chevrons) and rotating **4-arc target reticle**, plus **Drop Line** (`Animated` / `Shadow` / `Off`) and **Landing Spot** (`Animated` / `Shadow` / `Off`) controls in Settings.
     - Replaced the generic red top foul line with **11 bespoke sport-themed boundary lines** (`NET CORD`, `OB ROPE`, `NET TAPE`, `HOME RUN LINE`, `HEAD STRING`, `FOUL LASER`, `NET ANTENNA`, `TOUCHLINE`, `SHOT CLOCK`, `SWIM ROPE`, `FINISH RIBBON`).
     - Rebuilt **Ping Pong** as a **matte celluloid 3-star orange ball**, renamed **Gold Cup → Golden Ball** (*Ballon d'Or* laurel trophy sphere), kept **Variant A** default with **Variants B & C** coded in `drawBallBase()` for future cosmetic skins, and rebalanced radii to **`[13, 17, 22, 27, 34, 41, 49, 58, 68, 79, 91]`**.
+13. **Real Three.js WebGL 3D Cel-Shaded Arenas, Full-Screen Mobile UI, Seeded TGM-Pool Economy & Master Guide**:
+    - Vendored MIT **Three.js r170** locally (`vendor/three.module.min.js`) and built [`arena3d.js`](./arena3d.js) with 3-band anime toon shading, inverted-hull cel outlines, real perspective cameras, and **11 full-3D sports worlds** (including 10 scattering 3D bowling pins + live 3D LED jumbotron, billowing 3D soccer goal net, swishing 3D basketball hoop, swinging Edison/Tiffany lamps, waving golf flag, undulating hills & animated ocean waves).
+    - Replaced boxed desktop-style chrome with a **true edge-to-edge full-screen mobile layout (`100dvw × 100dvh`)**, frameless floating in-world top HUD (circular Pause/Sound, hero Score + crown Best, floating Next bubble), sleek frosted-glass sheets, `3D Camera` (`Dynamic` / `Subtle` / `Locked`) setting, and removed the bottom helper text caption.
+    - Upgraded `pickSpawnTier()` to a **Seeded 25-Ball Tetris/TGM3-Pool Generator** (`mulberry32`, `[7,7,5,4,2]`, hard drought caps `[7,7,9,12,20]`, anti-flood history rerolls, drought-weighted pool replenishment, and shared-seed 1v1 Versus determinism).
+    - Added [`DESIGN_AND_DEV_GUIDE.md`](./DESIGN_AND_DEV_GUIDE.md) as the canonical Player & Developer Reference Manual.
 
 ---
 
@@ -167,8 +173,11 @@ Background music is removed in favor of **37 trimmed, normalized contextual SFX 
 
 ```text
 sports-merge/
-├── index.html   # Complete self-contained Sports Merge! game
-├── sfx/         # 37 contextual sport SFX + looping bowling alley ambience (~273 KB)
-├── stages/      # 11 anime + cel-shaded 840×1120 stage backgrounds (~1.48 MB)
-└── README.md    # Documentation, credits & full build history
+├── index.html                  # Full-screen shell, physics, cel balls, TGM-Pool RNG & 38-SFX engine
+├── arena3d.js                  # Real Three.js WebGL 3D cel-shaded arena engine (11 arenas + skins)
+├── vendor/three.module.min.js  # Locally vendored MIT Three.js r170 (offline safe)
+├── sfx/                        # 37 contextual sport SFX + looping bowling alley ambience (~273 KB)
+├── stages/                     # Original concept illustrations (reference assets)
+├── DESIGN_AND_DEV_GUIDE.md     # Canonical player & developer reference guide
+└── README.md                   # Documentation, credits & full build history
 ```

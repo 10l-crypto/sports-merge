@@ -191,40 +191,71 @@
     }
 
     :root {
-      --ink: #0B0D21;
-      --paper: #141736;
-      --paper-2: #1E224A;
-      --paper-3: #272C5C;
-      --cyan: #00E5FF;
-      --coral: #FF3366;
-      --yellow: #FFE600;
-      --mint: #38E2A3;
-      --text-main: #F1F5FF;
+      --ink: #090d1e;
+      --paper: rgba(14, 19, 38, 0.86);
+      --paper-2: rgba(255, 255, 255, 0.08);
+      --paper-3: rgba(255, 255, 255, 0.14);
+      --cyan: #38bdf8;
+      --coral: #ff476f;
+      --yellow: #ffd84d;
+      --mint: #34d399;
+      --text-main: #ffffff;
       --bg-a: #3ec5ff;
       --bg-b: #6fe37c;
-      --muted-ink: #A5B4FC;
-      --shadow-col: #0B0D21;
+      --muted-ink: rgba(226, 232, 255, 0.72);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bot: env(safe-area-inset-bottom, 0px);
     }
 
     html, body {
+      position: fixed;
+      inset: 0;
       margin: 0;
       padding: 0;
-      min-height: 100%;
-      overflow-x: hidden;
-      font-family: "Archivo", "Trebuchet MS", "Arial Rounded MT Bold", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #070917;
+      font-family: "Archivo", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       color: var(--text-main);
+      touch-action: none;
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
-    body {
-      min-height: 100svh;
-      background-color: #0B0D21;
-      background-image:
-        radial-gradient(rgba(0, 229, 255, 0.14) 1.5px, transparent 1.5px),
-        radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--bg-a) 34%, transparent), transparent 48%),
-        radial-gradient(circle at 82% 88%, color-mix(in srgb, var(--bg-b) 28%, transparent), transparent 52%),
-        linear-gradient(155deg, #090b1d 0%, #121536 52%, #090b1d 100%);
-      background-size: 20px 20px, 100% 100%, 100% 100%, 100% 100%;
-      transition: background-image 0.35s ease, background-color 0.35s ease;
+    .app-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      width: 100dvw;
+      height: 100dvh;
+      overflow: hidden;
+      background: #070917;
+    }
+
+    canvas#bg3dCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    canvas#gameCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      cursor: crosshair;
     }
 
     .mono-num {
@@ -232,97 +263,161 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Commercial App Store Frosted Glass Sheets & Tactile Controls */
     .comic-card {
-      background: var(--paper);
-      border: 2.5px solid var(--cyan);
-      border-radius: 14px;
-      box-shadow: 5px 5px 0 var(--coral);
+      background: rgba(13, 18, 36, 0.86);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     .comic-pill {
-      background: var(--paper-2);
-      border: 2px solid var(--cyan);
-      border-radius: 8px;
-      box-shadow: 2.5px 2.5px 0 var(--ink);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
     }
 
     .comic-btn {
-      background: var(--paper-2);
-      color: var(--text-main);
-      border: 2px solid var(--cyan);
-      border-radius: 10px;
-      box-shadow: 3px 3px 0 var(--ink);
-      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.1s ease;
+      background: rgba(255, 255, 255, 0.10);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      transition: transform 0.08s ease, background-color 0.12s ease, filter 0.12s ease;
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
     }
-    .comic-btn:hover { filter: brightness(1.09); }
-    .comic-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .comic-btn:hover { filter: brightness(1.08); }
+    .comic-btn:active { transform: scale(0.97); }
 
     .comic-btn-lg {
-      background: var(--coral);
-      color: #FFFFFF;
-      border: 2.5px solid var(--ink);
-      border-radius: 12px;
-      box-shadow: 4px 4px 0 var(--cyan);
-      transform: skewX(-4deg);
-      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.1s ease;
+      background: linear-gradient(180deg, #ff5d7d 0%, #ff2f63 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 18px;
+      box-shadow: 0 5px 0 #b81542, 0 14px 28px rgba(255, 47, 99, 0.36);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
       cursor: pointer;
     }
-    .comic-btn-lg:hover { filter: brightness(1.07); }
-    .comic-btn-lg:active { transform: skewX(-4deg) translate(2px, 2px); box-shadow: 2px 2px 0 var(--cyan); }
+    .comic-btn-lg:hover { filter: brightness(1.06); }
+    .comic-btn-lg:active { transform: translateY(3px); box-shadow: 0 2px 0 #b81542, 0 8px 16px rgba(255, 47, 99, 0.28); }
 
     .skew-tag {
-      transform: skewX(-8deg);
+      border-radius: 999px;
     }
 
     .title-sticker {
-      color: #F1F5FF;
+      color: #ffffff;
       font-style: italic;
-      transform: skewX(-5deg);
+      letter-spacing: -0.02em;
       text-shadow:
-        -2px -2px 0 #0B0D21,
-         2px -2px 0 #0B0D21,
-        -2px  2px 0 #0B0D21,
-         3px  3px 0 #FF3366,
-         5px  5px 0 #0B0D21;
-      letter-spacing: 0.01em;
+        0 4px 0 rgba(11, 15, 34, 0.92),
+        0 8px 24px rgba(0, 0, 0, 0.55);
     }
 
-    canvas#gameCanvas {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 420 / 560;
-      touch-action: none;
-      -webkit-user-select: none;
-      user-select: none;
-      cursor: crosshair;
-      border-radius: 8px;
+    /* Frameless floating in-world HUD */
+    .inworld-hud {
+      position: absolute;
+      top: calc(var(--safe-top) + 10px);
+      left: 14px;
+      right: 14px;
+      z-index: 12;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      pointer-events: none;
+    }
+    .inworld-hud.hidden, .play-badges.hidden { display: none; }
+    .max-w-\[300px\] { max-width: 300px; }
+    .max-w-\[380px\] { max-width: 380px; }
+    .max-h-\[88\%\] { max-height: 88%; }
+    .hud-icon-btn {
+      pointer-events: auto;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(12, 16, 34, 0.46);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      transition: transform 0.08s ease, background-color 0.12s ease;
+    }
+    .hud-icon-btn:active { transform: scale(0.92); background: rgba(12, 16, 34, 0.68); }
+
+    .hud-score-hero {
+      font-size: clamp(30px, 7.5vw, 38px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(0, 0, 0, 0.65);
+    }
+    .hud-best-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ffe26a;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+      margin-top: 2px;
     }
 
-    .tank-frame {
+    .next-bubble {
       position: relative;
-      width: 100%;
-      border: 2.5px solid var(--cyan);
-      border-radius: 10px;
-      overflow: hidden;
-      background: #0B0D21;
-      box-shadow: inset 0 0 0 1px rgba(11, 13, 33, 0.9), 0 0 18px rgba(0, 229, 255, 0.18);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(12, 16, 34, 0.46);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+    .next-bubble-tag {
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(12, 16, 34, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.9);
+      text-transform: uppercase;
+    }
+
+    .overlay-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      padding: calc(var(--safe-top) + 16px) 16px calc(var(--safe-bot) + 18px);
     }
 
     /* Accessible custom range sliders (WebKit + Firefox separated) */
     input[type="range"].comic-slider {
-      --slider-track-size: 9px;
-      --slider-thumb-size: 22px;
+      --slider-track-size: 8px;
+      --slider-thumb-size: 20px;
       --slider-progress: 80%;
-      --slider-fill-color: #00E5FF;
-      --slider-track-color: #0B0D21;
+      --slider-fill-color: #38bdf8;
+      --slider-track-color: rgba(255, 255, 255, 0.14);
       appearance: none;
       -webkit-appearance: none;
       width: 100%;
-      height: 36px;
+      height: 34px;
       margin: 0;
       padding: 0;
       background: transparent;
@@ -336,7 +431,6 @@
     input[type="range"].comic-slider::-webkit-slider-runnable-track {
       height: var(--slider-track-size);
       border-radius: 999px;
-      border: 1.5px solid var(--cyan);
       background: linear-gradient(to right, var(--slider-fill-color) var(--slider-progress), var(--slider-track-color) var(--slider-progress));
     }
     input[type="range"].comic-slider::-webkit-slider-thumb {
@@ -344,16 +438,15 @@
       appearance: none;
       width: var(--slider-thumb-size);
       height: var(--slider-thumb-size);
-      margin-top: calc((var(--slider-track-size) - 3px - var(--slider-thumb-size)) / 2);
+      margin-top: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
       border-radius: 50%;
-      border: 2px solid #0B0D21;
-      background: #FFE600;
-      box-shadow: 0 0 0 1.5px #00E5FF, 0 2px 0 #0B0D21;
+      border: 0;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
     input[type="range"].comic-slider::-moz-range-track {
       height: var(--slider-track-size);
       border-radius: 999px;
-      border: 1.5px solid var(--cyan);
       background: var(--slider-track-color);
     }
     input[type="range"].comic-slider::-moz-range-progress {
@@ -365,9 +458,9 @@
       width: var(--slider-thumb-size);
       height: var(--slider-thumb-size);
       border-radius: 50%;
-      border: 2px solid #0B0D21;
-      background: #FFE600;
-      box-shadow: 0 0 0 1.5px #00E5FF, 0 2px 0 #0B0D21;
+      border: 0;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
 
     @keyframes popIn {
@@ -419,370 +512,345 @@
       transform-origin: left center;
     }
 
-    .game-shell {
-      max-width: 466px;
-      min-height: 100svh;
-      margin: 0 auto;
-      padding: 8px 8px 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      -webkit-touch-callout: none;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    @media (min-width: 640px) {
-      .game-shell { padding: 14px 16px 20px; }
-    }
-    /* Keep toggle-btn styling intact */
     .toggle-btn {
-      width: 50px;
+      width: 48px;
       height: 28px;
       border-radius: 999px;
-      border: 2px solid var(--cyan);
+      border: 0;
       position: relative;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.16s ease;
       cursor: pointer;
       flex-shrink: 0;
     }
     .toggle-btn .knob {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      background: #F1F5FF;
-      border: 2px solid #0B0D21;
+      background: #ffffff;
       position: absolute;
-      top: 2px;
-      left: 2px;
-      transition: transform 0.15s ease;
+      top: 3px;
+      left: 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease;
     }
-    .toggle-btn[aria-checked="true"] { background: #00E5FF; border-color: #00E5FF; }
-    .toggle-btn[aria-checked="false"] { background: #0B0D21; border-color: #475569; }
-    .toggle-btn[aria-checked="true"] .knob { transform: translateX(22px); }
+    .toggle-btn[aria-checked="true"] { background: #34d399; }
+    .toggle-btn[aria-checked="false"] { background: rgba(255, 255, 255, 0.18); }
+    .toggle-btn[aria-checked="true"] .knob { transform: translateX(20px); }
 
     .play-badges {
       position: absolute;
-      top: 14px;
+      top: calc(var(--safe-top) + 72px);
       left: 16px;
       right: 16px;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       pointer-events: none;
-      z-index: 10;
+      z-index: 11;
     }
   </style>
 </head>
 <body class="antialiased">
-  <div class="game-shell">
-    <section class="comic-card w-full max-w-[446px] mx-auto p-2 sm:p-2.5">
-      <!-- Compact in-card HUD (hidden on Title Screen) -->
-      <div id="playHudBar" class="hidden flex items-center justify-between gap-1.5 pb-2">
-        <div class="flex items-center gap-1 sm:gap-1.5 min-w-0">
-          <button id="menuBtn" type="button" title="Menu / Pause" aria-label="Open menu"
-            class="comic-btn w-11 h-11 flex items-center justify-center shrink-0" style="background:#FFE600; color:#0B0D21; border-color:#0B0D21;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
-              <line x1="4" y1="6" x2="20" y2="6"/>
-              <line x1="4" y1="12" x2="20" y2="12"/>
-              <line x1="4" y1="18" x2="20" y2="18"/>
-            </svg>
-          </button>
-          <div class="comic-pill px-2 py-0.5 text-center min-w-[58px] sm:min-w-[74px]" style="background:#1E224A; border-color:#00E5FF;">
-            <div class="text-[9px] sm:text-[10px] font-extrabold uppercase leading-none tracking-wider" style="color:#A5B4FC;">Score</div>
-            <div id="scoreEl" class="mono-num text-[13px] sm:text-base font-black leading-tight" style="color:#00E5FF;">0</div>
-          </div>
-          <div class="comic-pill px-2 py-0.5 text-center min-w-[58px] sm:min-w-[74px]" style="background:#1E224A; border-color:#FFE600;">
-            <div class="text-[9px] sm:text-[10px] font-extrabold uppercase leading-none tracking-wider" style="color:#FFE600;">Best</div>
-            <div id="bestEl" class="mono-num text-[13px] sm:text-base font-black leading-tight" style="color:#F1F5FF;">0</div>
-          </div>
-        </div>
+  <div id="appRoot" class="app-stage">
+    <!-- Real GPU-accelerated Three.js 3D cel-shaded sports arena (full bleed!) -->
+    <canvas id="bg3dCanvas"></canvas>
+    <!-- Transparent 2D physics & cel-shaded balls layer -->
+    <canvas id="gameCanvas"></canvas>
 
-        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-          <div id="nextPill" class="inline-flex items-center gap-1 px-2 py-1 rounded-full"
-            style="background:#1E224A; border:2px solid #00E5FF; box-shadow:2px 2px 0 #0B0D21;">
-            <span class="text-[10px] font-extrabold uppercase tracking-wide" style="color:#A5B4FC;">Next</span>
-            <canvas id="nextPreview" width="32" height="32" class="w-6 h-6 shrink-0"></canvas>
-          </div>
-          <button id="muteBtn" type="button" title="Toggle sound effects" aria-label="Toggle sound effects"
-            class="comic-btn w-11 h-11 flex items-center justify-center shrink-0" style="background:#1E224A; color:#00E5FF; border-color:#00E5FF;">
-            <svg id="soundOnIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-            </svg>
-            <svg id="soundOffIcon" class="hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-              <line x1="23" y1="9" x2="17" y2="15"/>
-              <line x1="17" y1="9" x2="23" y2="15"/>
-            </svg>
-          </button>
+    <!-- Frameless In-World Top HUD (floats inside the open sky during play) -->
+    <div id="playHudBar" class="hidden inworld-hud">
+      <div class="flex items-center gap-2" style="justify-self:start;">
+        <button id="menuBtn" type="button" title="Pause" aria-label="Pause game" class="hud-icon-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4.5" width="4.2" height="15" rx="1.6"/>
+            <rect x="13.8" y="4.5" width="4.2" height="15" rx="1.6"/>
+          </svg>
+        </button>
+        <button id="muteBtn" type="button" title="Toggle sound" aria-label="Toggle sound" class="hud-icon-btn">
+          <svg id="soundOnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="soundOffIcon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center text-center">
+        <div id="scoreEl" class="mono-num hud-score-hero">0</div>
+        <div class="hud-best-sub">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4L3 18z"/></svg>
+          <span id="bestEl" class="mono-num">0</span>
         </div>
       </div>
 
-      <div class="tank-frame">
-        <canvas id="gameCanvas"></canvas>
-
-        <div id="dangerBar" class="hidden pointer-events-none absolute top-0 left-0 right-0 z-10">
-          <div class="w-full h-2.5" style="background:rgba(11,13,33,0.75); border-bottom:2px solid #0B0D21;">
-            <div id="dangerBarFill" class="h-full danger-pulse" style="width:0%; background:linear-gradient(90deg,#FFE600,#FF3366); transition:width 60ms linear;"></div>
-          </div>
-          <div id="dangerCountdown" class="hidden skew-tag mx-auto mt-1.5 w-fit px-2.5 py-0.5 text-xs font-black mono-num"
-            style="background:#FF3366; color:#FFFFFF; border:2px solid #0B0D21; box-shadow:3px 3px 0 #0B0D21; border-radius:4px;">
-            FOUL! 2.0s
-          </div>
+      <div style="justify-self:end;">
+        <div id="nextPill" class="next-bubble">
+          <span class="next-bubble-tag">Next</span>
+          <canvas id="nextPreview" width="38" height="38" style="width:32px; height:32px; margin-top:2px;"></canvas>
         </div>
+      </div>
+    </div>
 
-        <div id="floatingPlayBadges" class="hidden play-badges">
-          <span id="modeBadge" class="hidden skew-tag px-2 py-0.5 text-[10px] font-black uppercase"
-            style="background:#FFE600; color:#0B0D21; border:2px solid #0B0D21; box-shadow:2.5px 2.5px 0 #0B0D21; border-radius:4px;">Bouncy</span>
-          <span></span>
-          <div id="comboBadge" class="skew-tag opacity-0 transition-opacity duration-150 px-2.5 py-0.5 text-xs font-black mono-num min-w-[48px] text-center"
-            style="background:#FF3366; color:#FFFFFF; border:2px solid #0B0D21; box-shadow:3px 3px 0 #00E5FF; border-radius:4px;">
-            <span id="comboText">×2!</span>
-            <span class="combo-meter"><span id="comboMeterFill" class="combo-meter-fill" style="background:#FFE600;"></span></span>
-          </div>
+    <div id="dangerBar" class="hidden pointer-events-none absolute top-0 left-0 right-0 z-10">
+      <div class="w-full" style="height:4px; background:rgba(0,0,0,0.38);">
+        <div id="dangerBarFill" class="h-full danger-pulse" style="width:0%; background:linear-gradient(90deg,#ffd84d,#ff3366); transition:width 60ms linear;"></div>
+      </div>
+      <div id="dangerCountdown" class="hidden mx-auto w-fit px-3 py-0.5 text-xs font-black mono-num rounded-full"
+        style="margin-top:calc(var(--safe-top) + 68px); background:rgba(255,47,99,0.92); color:#FFFFFF; box-shadow:0 6px 18px rgba(255,47,99,0.4);">
+        FOUL · 2.0s
+      </div>
+    </div>
+
+    <div id="floatingPlayBadges" class="hidden play-badges">
+      <span id="modeBadge" class="hidden px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full"
+        style="background:rgba(255,216,77,0.92); color:#0b0d21; box-shadow:0 4px 12px rgba(0,0,0,0.3);">Bouncy</span>
+      <span></span>
+      <div id="comboBadge" class="opacity-0 transition-opacity duration-150 px-3 py-1 text-xs font-black mono-num min-w-[48px] text-center rounded-full"
+        style="background:linear-gradient(180deg,#ff5d7d,#ff2f63); color:#FFFFFF; box-shadow:0 6px 16px rgba(255,47,99,0.42);">
+        <span id="comboText">×2!</span>
+        <span class="combo-meter"><span id="comboMeterFill" class="combo-meter-fill" style="background:#ffe26a;"></span></span>
+      </div>
+    </div>
+
+    <div id="cancelDropHint" class="hidden pointer-events-none absolute left-1/2 -translate-x-1/2 z-10 px-3 py-1 text-xs font-extrabold rounded-full"
+      style="top:calc(var(--safe-top) + 74px); background:rgba(12,16,34,0.82); color:#38bdf8; backdrop-filter:blur(10px); border:1px solid rgba(56,189,248,0.45);">
+      Release to cancel
+    </div>
+
+    <!-- 1. TITLE SCREEN (Full-bleed live 3D arena behind clean hero title & thumb CTAs) -->
+    <div id="startOverlay" class="overlay-backdrop flex flex-col items-center justify-between text-center"
+      style="background: linear-gradient(180deg, rgba(7,10,24,0.42) 0%, rgba(7,10,24,0.04) 44%, rgba(7,10,24,0.58) 100%);">
+      <div class="pt-3 animate-float flex flex-col items-center gap-2" style="margin-top:8px;">
+        <div class="inline-block px-3 py-1 text-[10px] font-black uppercase tracking-wider rounded-full"
+          style="background:rgba(12,16,34,0.58); backdrop-filter:blur(10px); color:#ffe26a; border:1px solid rgba(255,226,106,0.4);">
+          11 3D Sport Worlds
         </div>
-
-        <div id="cancelDropHint" class="hidden skew-tag pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 z-10 px-2.5 py-0.5 text-xs font-black"
-          style="background:#0B0D21; color:#00E5FF; border:2px solid #00E5FF; box-shadow:2px 2px 0 #FF3366; border-radius:4px;">
-          Release to cancel
-        </div>
-
-        <!-- 1. START SCREEN -->
-        <div id="startOverlay" class="absolute inset-0 flex flex-col items-center justify-between p-4 text-center"
-          style="background: linear-gradient(180deg, rgba(11,13,33,0.42) 0%, rgba(11,13,33,0.08) 48%, rgba(11,13,33,0.62) 100%);">
-          <div class="pt-3 animate-float flex flex-col items-center gap-2">
-            <div class="skew-tag inline-block px-3 py-0.5 text-[11px] font-black uppercase tracking-wider"
-              style="background:#FFE600; color:#0B0D21; border:2px solid #0B0D21; box-shadow:3px 3px 0 #00E5FF; border-radius:4px;">
-              11 Sport Worlds!
-            </div>
-            <h1 class="title-sticker text-4xl sm:text-5xl font-black leading-[0.93]">
-              SPORTS<br/>MERGE!
-            </h1>
-            <div id="startBestPill" class="hidden skew-tag mono-num px-3 py-0.5 text-xs font-black"
-              style="background:#141736; color:#00E5FF; border:2px solid #00E5FF; box-shadow:3px 3px 0 #0B0D21; border-radius:4px;">
-              🏆 Best: 0
-            </div>
-          </div>
-
-          <div class="w-full max-w-[295px] flex flex-col gap-2.5 pb-1">
-            <button id="endlessBtn" type="button"
-              class="comic-btn-lg w-full py-3 px-6 text-xl font-black tracking-wide uppercase">
-              ♾️ Endless Play
-            </button>
-
-            <button id="storyBtn" type="button"
-              class="comic-btn w-full py-2.5 px-5 text-sm font-black flex items-center justify-center gap-2 uppercase tracking-wide"
-              style="background:#141736; color:#F1F5FF; border-color:#00E5FF;">
-              <span>📖 Story Mode</span>
-              <span class="skew-tag px-2 py-0.5 text-[10px] font-black uppercase"
-                style="background:#FFE600; color:#0B0D21; border:1.5px solid #0B0D21; border-radius:3px;">TBD</span>
-            </button>
-
-            <button id="startSettingsBtn" type="button"
-              class="comic-btn w-full py-2.5 px-4 text-xs font-black flex items-center justify-center gap-1.5 uppercase tracking-wide"
-              style="background:#1E224A; color:#A5B4FC; border-color:#3b4280;">
-              🔊 Audio &amp; Settings
-            </button>
-          </div>
-        </div>
-
-        <!-- 2. PAUSE MENU -->
-        <div id="menuOverlay" class="hidden absolute inset-0 flex items-center justify-center p-4 z-20"
-          style="background:rgba(11,13,33,0.72); backdrop-filter:blur(5px);">
-          <div class="animate-pop comic-card w-full max-w-[290px] p-4 text-center flex flex-col gap-2" style="background:var(--paper);">
-            <div class="flex items-center justify-between mb-1 pb-1" style="border-bottom:2px solid rgba(0,229,255,0.28);">
-              <h2 class="text-xl font-black uppercase tracking-wide" style="font-style:italic; color:#00E5FF;">Paused</h2>
-              <button id="closeMenuBtn" type="button" aria-label="Resume game"
-                class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black"
-                style="background:#FF3366; color:#FFFFFF; border-color:#0B0D21;">✕</button>
-            </div>
-            <button id="resumeBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black uppercase" style="background:#00E5FF; color:#0B0D21; border-color:#0B0D21;">▶ Resume</button>
-            <button id="menuRestartBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black uppercase" style="background:#FFE600; color:#0B0D21; border-color:#0B0D21;">↻ Restart Run</button>
-            <button id="menuStagesBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black uppercase" style="background:#1E224A; color:#F1F5FF;">🏟️ Switch Stage</button>
-            <button id="menuSettingsBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black uppercase" style="background:#1E224A; color:#F1F5FF;">🔊 Audio &amp; Settings</button>
-            <button id="menuTitleBtn" type="button" class="comic-btn w-full py-2 text-xs font-black uppercase" style="background:#0B0D21; color:#A5B4FC; border-color:#3b4280;">🏠 Title Screen</button>
-          </div>
-        </div>
-
-        <!-- 3. STAGE SELECT OVERLAY (Endless Play & Switch Stage) -->
-        <div id="stagesOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2.5 z-20"
-          style="background:rgba(11,13,33,0.78); backdrop-filter:blur(5px);">
-          <div class="animate-pop comic-card w-full max-w-[356px] max-h-[94%] overflow-hidden flex flex-col p-3 gap-2" style="background:var(--paper);">
-            <div class="flex items-center justify-between shrink-0 pb-1.5" style="border-bottom:2px solid rgba(0,229,255,0.28);">
-              <div>
-                <h2 id="stagesTitleEl" class="text-lg font-black leading-none uppercase" style="font-style:italic; color:#00E5FF;">Endless Play</h2>
-                <div id="stagesSubtitleEl" class="text-xs font-bold mt-0.5" style="color:var(--muted-ink);">Choose one of 11 arenas to start</div>
-              </div>
-              <button id="closeStagesBtn" type="button" aria-label="Close stages"
-                class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black shrink-0"
-                style="background:#FF3366; color:#FFFFFF; border-color:#0B0D21;">✕</button>
-            </div>
-            <div id="stagesList" class="grid grid-cols-1 gap-1.5 overflow-y-auto flex-1 min-h-0 pr-0.5"></div>
-          </div>
-        </div>
-
-        <!-- 4. SETTINGS & AUDIO OVERLAY -->
-        <div id="settingsOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2.5 z-20"
-          style="background:rgba(11,13,33,0.78); backdrop-filter:blur(5px);">
-          <div class="animate-pop comic-card w-full max-w-[356px] max-h-[94%] overflow-hidden flex flex-col p-3 gap-2" style="background:var(--paper);">
-            <div class="flex items-center justify-between shrink-0 pb-1.5" style="border-bottom:2px solid rgba(0,229,255,0.28);">
-              <h2 class="text-lg font-black leading-none uppercase" style="font-style:italic; color:#00E5FF;">Audio &amp; Settings</h2>
-              <button id="closeSettingsBtn" type="button" aria-label="Close settings"
-                class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black shrink-0"
-                style="background:#FF3366; color:#FFFFFF; border-color:#0B0D21;">✕</button>
-            </div>
-
-            <div class="overflow-y-auto flex-1 min-h-0 pr-0.5 pb-1 flex flex-col gap-2">
-              <!-- Live Audio Status Banner -->
-              <div class="px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 text-xs font-bold"
-                style="background:#0B0D21; border:1.5px solid #00E5FF; color:#F1F5FF;">
-                <span id="audioStatusEl" class="truncate">Audio: tap Test below</span>
-                <span id="audioModeEl" class="skew-tag px-2 py-0.5 text-[10px] font-black shrink-0" style="background:#FFE600; color:#0B0D21; border:1.5px solid #0B0D21; border-radius:3px;">ON</span>
-              </div>
-
-              <!-- SFX Controls -->
-              <div class="p-2.5 rounded-xl flex flex-col gap-1.5" style="background:var(--paper-2); border:1.5px solid rgba(0,229,255,0.45);">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-black uppercase tracking-wide" style="color:#F1F5FF;">Sport Sound Effects</span>
-                  <div class="flex items-center gap-2">
-                    <button id="testSoundBtn" type="button" class="comic-btn py-0.5 px-2.5 text-xs font-black" style="background:#FFE600; color:#0B0D21; border-color:#0B0D21;">🔊 Test</button>
-                    <button id="sfxToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle sound effects" class="toggle-btn"><span class="knob"></span></button>
-                  </div>
-                </div>
-                <div class="flex items-center gap-2">
-                  <input id="sfxVolSlider" type="range" min="0" max="100" value="90" aria-label="Sound effects volume" class="comic-slider flex-1" />
-                  <span id="sfxVolLabel" class="mono-num text-xs font-black w-9 text-right" style="color:#00E5FF;">90%</span>
-                </div>
-                <div class="text-[11px] font-bold leading-snug" style="color:var(--muted-ink);">
-                  Tests bounce, power action &amp; merge audio for your active stage.
-                </div>
-              </div>
-
-              <!-- Stage Ambience Controls -->
-              <div class="p-2.5 rounded-xl flex flex-col gap-1.5" style="background:var(--paper-2); border:1.5px solid rgba(0,229,255,0.45);">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-black uppercase tracking-wide" style="color:#F1F5FF;">Stage Ambience</span>
-                  <button id="ambienceToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle stage ambience" class="toggle-btn"><span class="knob"></span></button>
-                </div>
-                <div class="flex items-center gap-2">
-                  <input id="ambienceVolSlider" type="range" min="0" max="100" value="55" aria-label="Stage ambience volume" class="comic-slider flex-1" />
-                  <span id="ambienceVolLabel" class="mono-num text-xs font-black w-9 text-right" style="color:#00E5FF;">55%</span>
-                </div>
-                <div class="text-[11px] font-bold leading-snug" style="color:var(--muted-ink);">
-                  Background venue audio on supported stages (Bowling Alley).
-                </div>
-              </div>
-
-              <!-- Gameplay Feel -->
-              <div class="p-2.5 rounded-xl flex flex-col gap-1.5" style="background:var(--paper-2); border:1.5px solid rgba(0,229,255,0.45);">
-                <div class="text-xs font-black uppercase tracking-wide" style="color:#F1F5FF;">Physics Feel</div>
-                <div class="grid grid-cols-3 gap-1.5" id="physicsModeRow">
-                  <button type="button" data-mode="classic" class="comic-btn py-1.5 text-xs font-black uppercase">Classic</button>
-                  <button type="button" data-mode="bouncy" class="comic-btn py-1.5 text-xs font-black uppercase">Bouncy</button>
-                  <button type="button" data-mode="floaty" class="comic-btn py-1.5 text-xs font-black uppercase">Floaty</button>
-                </div>
-                <div class="flex items-center justify-between pt-0.5">
-                  <span class="text-xs font-black" style="color:#F1F5FF;">Screen Shake</span>
-                  <button id="shakeToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle screen shake" class="toggle-btn"><span class="knob"></span></button>
-                </div>
-                <div class="flex flex-col gap-1 pt-0.5">
-                  <span class="text-xs font-black" style="color:#F1F5FF;">Drop Line</span>
-                  <div class="grid grid-cols-3 gap-1.5" id="guideModeRow">
-                    <button type="button" data-gmode="animated" class="comic-btn py-1.5 text-xs font-black uppercase">Animated</button>
-                    <button type="button" data-gmode="shadow" class="comic-btn py-1.5 text-xs font-black uppercase">Shadow</button>
-                    <button type="button" data-gmode="off" class="comic-btn py-1.5 text-xs font-black uppercase">Off</button>
-                  </div>
-                </div>
-                <div class="flex flex-col gap-1 pt-0.5">
-                  <span class="text-xs font-black" style="color:#F1F5FF;">Landing Spot</span>
-                  <div class="grid grid-cols-3 gap-1.5" id="landingModeRow">
-                    <button type="button" data-lmode="animated" class="comic-btn py-1.5 text-xs font-black uppercase">Animated</button>
-                    <button type="button" data-lmode="shadow" class="comic-btn py-1.5 text-xs font-black uppercase">Shadow</button>
-                    <button type="button" data-lmode="off" class="comic-btn py-1.5 text-xs font-black uppercase">Off</button>
-                  </div>
-                </div>
-              </div>
-
-              <div id="iphoneTip" class="hidden text-xs font-bold leading-snug px-1" style="color:var(--muted-ink);">
-                iPhone tip: flip off the Silent switch &amp; turn up Media volume if audio stays quiet in the app preview.
-              </div>
-
-              <div class="flex items-center justify-between pt-1.5" style="border-top:2px dashed rgba(0,229,255,0.28);">
-                <span class="text-xs font-bold" style="color:var(--muted-ink);">Saved best score</span>
-                <button id="resetBestBtn" type="button" class="comic-btn py-1.5 px-3 text-xs font-black uppercase" style="background:#FF3366; color:#FFFFFF; border-color:#0B0D21;">Reset Best</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. STORY MODE (TBD) OVERLAY -->
-        <div id="storyOverlay" class="hidden absolute inset-0 flex items-center justify-center p-4 z-20"
-          style="background:rgba(11,13,33,0.78); backdrop-filter:blur(5px);">
-          <div class="animate-pop comic-card w-full max-w-[295px] p-5 text-center flex flex-col gap-2.5" style="background:var(--paper);">
-            <div class="flex items-center justify-between">
-              <span class="skew-tag px-2.5 py-0.5 text-xs font-black uppercase"
-                style="background:#FFE600; color:#0B0D21; border:2px solid #0B0D21; border-radius:3px;">TBD</span>
-              <button id="closeStoryBtn" type="button" aria-label="Close story mode"
-                class="comic-btn w-9 h-9 flex items-center justify-center text-sm font-black"
-                style="background:#FF3366; color:#FFFFFF; border-color:#0B0D21;">✕</button>
-            </div>
-            <div class="text-4xl leading-none">📖</div>
-            <h2 class="text-2xl font-black tracking-tight uppercase" style="font-style:italic; color:#00E5FF;">Story Mode</h2>
-            <p class="text-xs font-bold leading-snug" style="color:var(--muted-ink);">
-              A sport-by-sport campaign with fun challenges is coming soon! Jump into Endless Play in the meantime.
-            </p>
-            <button id="storyPlayEndlessBtn" type="button" class="comic-btn-lg w-full py-2.5 px-4 font-black text-base uppercase">
-              ♾️ Play Endless
-            </button>
-          </div>
-        </div>
-
-        <!-- 6. GAME OVER OVERLAY -->
-        <div id="gameOverOverlay" class="hidden absolute inset-0 flex items-center justify-center p-4 z-20"
-          style="background:rgba(11,13,33,0.78); backdrop-filter:blur(5px);">
-          <div class="animate-pop comic-card w-full max-w-[295px] p-5 text-center" style="background:var(--paper);">
-            <div id="newBestBadge" class="hidden skew-tag inline-block px-2.5 py-0.5 text-xs font-black uppercase tracking-wider mb-1"
-              style="background:#FFE600; color:#0B0D21; border:2px solid #0B0D21; border-radius:4px;">★ New Best! ★</div>
-            <div id="whistleBadge" class="skew-tag inline-block px-2.5 py-0.5 text-xs font-black uppercase tracking-wider mb-1"
-              style="background:#FF3366; color:#FFFFFF; border:2px solid #0B0D21; border-radius:4px;">Whistle!</div>
-            <h2 class="text-2xl font-black tracking-tight uppercase" style="font-style:italic; color:#F1F5FF;">Out of Bounds!</h2>
-
-            <div class="grid grid-cols-2 gap-2.5 my-3.5">
-              <div class="comic-pill p-2.5" style="background:#1E224A; border-color:#00E5FF;">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:#A5B4FC;">Score</div>
-                <div id="finalScoreEl" class="mono-num text-xl font-black" style="color:#00E5FF;">0</div>
-              </div>
-              <div class="comic-pill p-2.5" style="background:#1E224A; border-color:#FFE600;">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:#FFE600;">Best</div>
-                <div id="finalBestEl" class="mono-num text-xl font-black" style="color:#F1F5FF;">0</div>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-center gap-2 text-xs font-bold mb-3.5 px-3 py-2 rounded-xl"
-              style="background:#0B0D21; border:1.5px solid rgba(0,229,255,0.45); color:#A5B4FC;">
-              <span>Top ball:</span>
-              <canvas id="topBallPreview" width="32" height="32" class="w-6 h-6 shrink-0"></canvas>
-              <span id="topBallNameEl" class="font-black" style="color:#F1F5FF;">Ping Pong</span>
-            </div>
-
-            <button id="playAgainBtn" type="button" class="comic-btn-lg w-full py-2.5 px-4 font-black text-base mb-2 uppercase">
-              Play Again!
-            </button>
-            <div class="grid grid-cols-2 gap-2">
-              <button id="overStagesBtn" type="button" class="comic-btn py-2 text-xs font-black uppercase" style="background:#1E224A; color:#00E5FF;">🏟️ Stages</button>
-              <button id="overTitleBtn" type="button" class="comic-btn py-2 text-xs font-black uppercase" style="background:#0B0D21; color:#A5B4FC; border-color:#3b4280;">🏠 Title</button>
-            </div>
-          </div>
+        <h1 class="title-sticker text-4xl sm:text-5xl font-black leading-[0.93]">
+          SPORTS<br/>MERGE!
+        </h1>
+        <div id="startBestPill" class="hidden mono-num px-3 py-1 text-xs font-black rounded-full"
+          style="background:rgba(12,16,34,0.62); backdrop-filter:blur(10px); color:#ffe26a; border:1px solid rgba(255,255,255,0.18);">
+          👑 Best: 0
         </div>
       </div>
 
-      <p id="controlsHint" class="hidden text-xs font-bold text-center mt-1.5 px-1" style="color:var(--muted-ink);">
-        Drag to aim · Release to drop · Drag up to cancel
-      </p>
-    </section>
+      <div class="w-full max-w-[300px] flex flex-col gap-2.5" style="padding-bottom:6px;">
+        <button id="endlessBtn" type="button"
+          class="comic-btn-lg w-full py-3.5 px-6 text-lg font-black tracking-wide uppercase">
+          Play Endless
+        </button>
+
+        <button id="storyBtn" type="button"
+          class="comic-btn w-full py-3 px-5 text-sm font-black flex items-center justify-center gap-2 uppercase tracking-wide"
+          style="background:rgba(12,16,34,0.58); backdrop-filter:blur(14px); color:#ffffff;">
+          <span>Story Mode</span>
+          <span class="px-2 py-0.5 text-[10px] font-black uppercase rounded-full"
+            style="background:rgba(255,216,77,0.92); color:#0b0d21;">Soon</span>
+        </button>
+
+        <button id="startSettingsBtn" type="button"
+          class="comic-btn w-full py-2.5 px-4 text-xs font-extrabold flex items-center justify-center gap-1.5 uppercase tracking-wide"
+          style="background:rgba(12,16,34,0.42); backdrop-filter:blur(12px); color:rgba(255,255,255,0.86); border-color:rgba(255,255,255,0.14);">
+          Audio &amp; Settings
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. PAUSE MENU -->
+    <div id="menuOverlay" class="hidden overlay-backdrop flex items-center justify-center"
+      style="background:rgba(7,10,24,0.58); backdrop-filter:blur(8px);">
+      <div class="animate-pop comic-card w-full max-w-[300px] p-5 text-center flex flex-col gap-2.5">
+        <div class="flex items-center justify-between mb-1">
+          <h2 class="text-xl font-black tracking-tight" style="color:#ffffff;">Paused</h2>
+          <button id="closeMenuBtn" type="button" aria-label="Resume game"
+            class="comic-btn w-9 h-9 rounded-full flex items-center justify-center text-sm font-black"
+            style="background:rgba(255,255,255,0.12);">✕</button>
+        </div>
+        <button id="resumeBtn" type="button" class="comic-btn-lg w-full py-3 text-sm font-black uppercase tracking-wide">Resume</button>
+        <button id="menuRestartBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-black uppercase" style="background:rgba(255,216,77,0.92); color:#0b0d21; border-color:transparent;">↻ Restart Run</button>
+        <button id="menuStagesBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-bold">Switch 3D Arena</button>
+        <button id="menuSettingsBtn" type="button" class="comic-btn w-full py-2.5 text-sm font-bold">Audio &amp; Settings</button>
+        <button id="menuTitleBtn" type="button" class="comic-btn w-full py-2 text-xs font-bold" style="background:transparent; border-color:rgba(255,255,255,0.12); color:var(--muted-ink);">Title Screen</button>
+      </div>
+    </div>
+
+    <!-- 3. STAGE SELECT OVERLAY -->
+    <div id="stagesOverlay" class="hidden overlay-backdrop flex items-center justify-center"
+      style="background:rgba(7,10,24,0.62); backdrop-filter:blur(8px);">
+      <div class="animate-pop comic-card w-full max-w-[380px] max-h-[88%] overflow-hidden flex flex-col p-4 gap-3">
+        <div class="flex items-center justify-between shrink-0">
+          <div>
+            <h2 id="stagesTitleEl" class="text-lg font-black leading-none" style="color:#ffffff;">Pick a 3D Arena</h2>
+            <div id="stagesSubtitleEl" class="text-xs font-bold mt-1" style="color:var(--muted-ink);">Choose one of 11 arenas to start</div>
+          </div>
+          <button id="closeStagesBtn" type="button" aria-label="Close stages"
+            class="comic-btn w-9 h-9 rounded-full flex items-center justify-center text-sm font-black shrink-0">✕</button>
+        </div>
+        <div id="stagesList" class="grid grid-cols-1 gap-2 overflow-y-auto flex-1 min-h-0 pr-0.5"></div>
+      </div>
+    </div>
+
+    <!-- 4. SETTINGS & AUDIO OVERLAY -->
+    <div id="settingsOverlay" class="hidden overlay-backdrop flex items-center justify-center"
+      style="background:rgba(7,10,24,0.62); backdrop-filter:blur(8px);">
+      <div class="animate-pop comic-card w-full max-w-[380px] max-h-[88%] overflow-hidden flex flex-col p-4 gap-3">
+        <div class="flex items-center justify-between shrink-0">
+          <h2 class="text-lg font-black leading-none" style="color:#ffffff;">Audio &amp; Settings</h2>
+          <button id="closeSettingsBtn" type="button" aria-label="Close settings"
+            class="comic-btn w-9 h-9 rounded-full flex items-center justify-center text-sm font-black shrink-0">✕</button>
+        </div>
+
+        <div class="overflow-y-auto flex-1 min-h-0 pr-0.5 pb-1 flex flex-col gap-2.5">
+          <!-- Live Audio Status Banner -->
+          <div class="px-3 py-2 rounded-xl flex items-center justify-between gap-2 text-xs font-bold"
+            style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.10);">
+            <span id="audioStatusEl" class="truncate">Audio: tap Test below</span>
+            <span id="audioModeEl" class="px-2 py-0.5 text-[10px] font-black rounded-full shrink-0" style="background:#34d399; color:#0b0d21;">ON</span>
+          </div>
+
+          <!-- SFX Controls -->
+          <div class="p-3 rounded-xl flex flex-col gap-1.5" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.10);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-black tracking-wide">Sport Sound Effects</span>
+              <div class="flex items-center gap-2">
+                <button id="testSoundBtn" type="button" class="comic-btn py-1 px-2.5 text-xs font-black rounded-full" style="background:#ffd84d; color:#0b0d21; border-color:transparent;">Test</button>
+                <button id="sfxToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle sound effects" class="toggle-btn"><span class="knob"></span></button>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="sfxVolSlider" type="range" min="0" max="100" value="90" aria-label="Sound effects volume" class="comic-slider flex-1" />
+              <span id="sfxVolLabel" class="mono-num text-xs font-bold w-9 text-right" style="color:var(--muted-ink);">90%</span>
+            </div>
+          </div>
+
+          <!-- Stage Ambience Controls -->
+          <div class="p-3 rounded-xl flex flex-col gap-1.5" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.10);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-black tracking-wide">Stage Ambience</span>
+              <button id="ambienceToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle stage ambience" class="toggle-btn"><span class="knob"></span></button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="ambienceVolSlider" type="range" min="0" max="100" value="55" aria-label="Stage ambience volume" class="comic-slider flex-1" />
+              <span id="ambienceVolLabel" class="mono-num text-xs font-bold w-9 text-right" style="color:var(--muted-ink);">55%</span>
+            </div>
+          </div>
+
+          <!-- Visuals & Gameplay Feel -->
+          <div class="p-3 rounded-xl flex flex-col gap-2" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.10);">
+            <div class="flex flex-col gap-1">
+              <span class="text-xs font-black tracking-wide">Physics Feel</span>
+              <div class="grid grid-cols-3 gap-1.5" id="physicsModeRow">
+                <button type="button" data-mode="classic" class="comic-btn py-1.5 text-xs font-bold">Classic</button>
+                <button type="button" data-mode="bouncy" class="comic-btn py-1.5 text-xs font-bold">Bouncy</button>
+                <button type="button" data-mode="floaty" class="comic-btn py-1.5 text-xs font-bold">Floaty</button>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-xs font-black tracking-wide">3D Camera</span>
+              <div class="grid grid-cols-3 gap-1.5" id="camera3dModeRow">
+                <button type="button" data-cam3d="dynamic" class="comic-btn py-1.5 text-xs font-bold">Dynamic</button>
+                <button type="button" data-cam3d="subtle" class="comic-btn py-1.5 text-xs font-bold">Subtle</button>
+                <button type="button" data-cam3d="locked" class="comic-btn py-1.5 text-xs font-bold">Locked</button>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-xs font-black tracking-wide">Drop Line</span>
+              <div class="grid grid-cols-3 gap-1.5" id="guideModeRow">
+                <button type="button" data-gmode="animated" class="comic-btn py-1.5 text-xs font-bold">Animated</button>
+                <button type="button" data-gmode="shadow" class="comic-btn py-1.5 text-xs font-bold">Shadow</button>
+                <button type="button" data-gmode="off" class="comic-btn py-1.5 text-xs font-bold">Off</button>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-xs font-black tracking-wide">Landing Spot</span>
+              <div class="grid grid-cols-3 gap-1.5" id="landingModeRow">
+                <button type="button" data-lmode="animated" class="comic-btn py-1.5 text-xs font-bold">Animated</button>
+                <button type="button" data-lmode="shadow" class="comic-btn py-1.5 text-xs font-bold">Shadow</button>
+                <button type="button" data-lmode="off" class="comic-btn py-1.5 text-xs font-bold">Off</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-0.5">
+              <span class="text-xs font-black">Screen Shake</span>
+              <button id="shakeToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle screen shake" class="toggle-btn"><span class="knob"></span></button>
+            </div>
+          </div>
+
+          <div id="iphoneTip" class="hidden text-xs font-bold leading-snug px-1" style="color:var(--muted-ink);">
+            iPhone tip: flip off the Silent switch &amp; turn up Media volume if audio stays quiet.
+          </div>
+
+          <div class="flex items-center justify-between pt-2" style="border-top:1px solid rgba(255,255,255,0.12);">
+            <span class="text-xs font-bold" style="color:var(--muted-ink);">Saved best score</span>
+            <button id="resetBestBtn" type="button" class="comic-btn py-1.5 px-3 text-xs font-black" style="background:rgba(255,47,99,0.9); border-color:transparent;">Reset Best</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. STORY MODE (SOON) OVERLAY -->
+    <div id="storyOverlay" class="hidden overlay-backdrop flex items-center justify-center"
+      style="background:rgba(7,10,24,0.62); backdrop-filter:blur(8px);">
+      <div class="animate-pop comic-card w-full max-w-[300px] p-5 text-center flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full" style="background:#ffd84d; color:#0b0d21;">Coming Soon</span>
+          <button id="closeStoryBtn" type="button" aria-label="Close story mode"
+            class="comic-btn w-9 h-9 rounded-full flex items-center justify-center text-sm font-black">✕</button>
+        </div>
+        <h2 class="text-2xl font-black tracking-tight">Story &amp; 1v1 Versus</h2>
+        <p class="text-xs font-bold leading-snug" style="color:var(--muted-ink);">
+          Pick your sport rival, charge the Hype Meter, and unleash board-wide specials in upcoming updates.
+        </p>
+        <button id="storyPlayEndlessBtn" type="button" class="comic-btn-lg w-full py-3 px-4 font-black text-sm uppercase">
+          Play Endless
+        </button>
+      </div>
+    </div>
+
+    <!-- 6. GAME OVER OVERLAY -->
+    <div id="gameOverOverlay" class="hidden overlay-backdrop flex items-center justify-center"
+      style="background:rgba(7,10,24,0.66); backdrop-filter:blur(10px);">
+      <div class="animate-pop comic-card w-full max-w-[300px] p-5 text-center">
+        <div id="newBestBadge" class="hidden inline-block px-3 py-0.5 text-[10px] font-black uppercase tracking-wider mb-1.5 rounded-full"
+          style="background:#ffd84d; color:#0b0d21;">★ New Best! ★</div>
+        <div id="whistleBadge" class="inline-block px-3 py-0.5 text-[10px] font-black uppercase tracking-wider mb-1.5 rounded-full"
+          style="background:#ff3366; color:#FFFFFF;">Whistle!</div>
+        <h2 class="text-2xl font-black tracking-tight">Out of Bounds</h2>
+
+        <div class="grid grid-cols-2 gap-2.5 my-4">
+          <div class="comic-pill p-3">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--muted-ink);">Score</div>
+            <div id="finalScoreEl" class="mono-num text-xl font-black" style="color:#ffffff;">0</div>
+          </div>
+          <div class="comic-pill p-3">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:#ffe26a;">Best</div>
+            <div id="finalBestEl" class="mono-num text-xl font-black" style="color:#ffe26a;">0</div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-2 text-xs font-bold mb-4 px-3 py-2 rounded-xl"
+          style="background:rgba(255,255,255,0.06); color:var(--muted-ink);">
+          <span>Top ball:</span>
+          <canvas id="topBallPreview" width="32" height="32" class="w-6 h-6 shrink-0"></canvas>
+          <span id="topBallNameEl" class="font-black" style="color:#ffffff;">Ping Pong</span>
+        </div>
+
+        <button id="playAgainBtn" type="button" class="comic-btn-lg w-full py-3 px-4 font-black text-base mb-2.5 uppercase">
+          Play Again
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="overStagesBtn" type="button" class="comic-btn py-2 text-xs font-bold">Switch Arena</button>
+          <button id="overTitleBtn" type="button" class="comic-btn py-2 text-xs font-bold" style="background:transparent; border-color:rgba(255,255,255,0.12); color:var(--muted-ink);">Title</button>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <script type="module" src="./arena3d.js"></script>
 
   <script>
     (() => {
@@ -824,7 +892,9 @@
         { name: 'Beach Ball',  vibe: 'Silly Party',     r: 79, score: 750,  color: '#ff4d8d', confetti: ['#ff4d8d','#ffe042','#2bd9fe','#4ade80'] },
         { name: 'Golden Ball', vibe: 'Trophy Legend',   r: 91, score: 1000, color: '#ffc928', confetti: ['#ffc928','#fff59d','#ff3366','#00E5FF'] },
       ];
-      const SPAWN_WEIGHTS = [29, 27, 22, 14, 8];
+      // Seeded 25-Ball Tetris/TGM3-Pool Spawn Economy (fair, anti-flood, anti-drought, Versus-ready!)
+      const BASE_POOL_COUNTS = [7, 7, 5, 4, 2]; // 28% / 28% / 20% / 16% / 8% (3.92 PPE/drop)
+      const DROUGHT_CAPS = [7, 7, 9, 12, 20];
 
       // 11 Custom Stages — one dedicated anime + cel-shaded arena for every ball!
       const STAGES = [
@@ -922,6 +992,8 @@
         shake: true,
         guideMode: 'animated',
         landingMode: 'animated',
+        camera3d: 'dynamic',
+        arenaSkins: {},
         ballSkins: {},
         mode: 'classic',
       };
@@ -941,6 +1013,8 @@
           delete merged.guide;
           if (!['animated', 'shadow', 'off'].includes(merged.guideMode)) merged.guideMode = 'animated';
           if (!['animated', 'shadow', 'off'].includes(merged.landingMode)) merged.landingMode = 'animated';
+          if (!['dynamic', 'subtle', 'locked'].includes(merged.camera3d)) merged.camera3d = 'dynamic';
+          if (!merged.arenaSkins || typeof merged.arenaSkins !== 'object') merged.arenaSkins = {};
           if (!merged.ballSkins || typeof merged.ballSkins !== 'object') merged.ballSkins = {};
           if (!STAGES.some((s) => s.id === merged.stageId)) merged.stageId = 'soccer';
           return merged;
@@ -995,13 +1069,14 @@
       const ambienceVolSlider = document.getElementById('ambienceVolSlider');
       const ambienceVolLabel = document.getElementById('ambienceVolLabel');
       const shakeToggle = document.getElementById('shakeToggle');
+      const bg3dCanvas = document.getElementById('bg3dCanvas');
+      const camera3dModeRow = document.getElementById('camera3dModeRow');
       const guideModeRow = document.getElementById('guideModeRow');
       const landingModeRow = document.getElementById('landingModeRow');
       const physicsModeRow = document.getElementById('physicsModeRow');
       const resetBestBtn = document.getElementById('resetBestBtn');
       const menuBtn = document.getElementById('menuBtn');
       const playHudBar = document.getElementById('playHudBar');
-      const controlsHint = document.getElementById('controlsHint');
       const comboText = document.getElementById('comboText');
       const comboMeterFill = document.getElementById('comboMeterFill');
       const dangerBarFill = document.getElementById('dangerBarFill');
@@ -1015,9 +1090,36 @@
       if (iphoneTip && isIOSLike) iphoneTip.classList.remove('hidden');
 
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = WORLD_W * dpr;
-      canvas.height = WORLD_H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const viewLayout = { cssW: 420, cssH: 740, scale: 1, offsetX: 0, offsetY: 84 };
+
+      function computeViewLayout() {
+        const vw = Math.max(240, window.innerWidth || document.documentElement.clientWidth || 420);
+        const vh = Math.max(360, window.innerHeight || document.documentElement.clientHeight || 740);
+        const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+        const isPortraitPhone = vw <= 560 || (vw / vh) < 0.72;
+        let scale, offsetX, offsetY;
+        if (isPortraitPhone) {
+          // Edge-to-edge full phone width! Open 3D sky above DROP_Y holds the floating HUD.
+          scale = Math.min(vw / WORLD_W, (vh - 88) / WORLD_H);
+          offsetX = (vw - WORLD_W * scale) / 2;
+          offsetY = Math.max(76, vh - 10 - WORLD_H * scale);
+        } else {
+          scale = Math.min((vw * 0.90) / WORLD_W, (vh - 104) / WORLD_H);
+          offsetX = (vw - WORLD_W * scale) / 2;
+          offsetY = Math.max(82, vh - 14 - WORLD_H * scale);
+        }
+        viewLayout.cssW = vw;
+        viewLayout.cssH = vh;
+        viewLayout.scale = scale;
+        viewLayout.offsetX = offsetX;
+        viewLayout.offsetY = offsetY;
+        dpr = nextDpr;
+        canvas.width = Math.round(vw * dpr);
+        canvas.height = Math.round(vh * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (window.Arena3D) window.Arena3D.resize(vw, vh);
+      }
+      computeViewLayout();
 
       function rrPath(c, x, y, w, h, r) {
         const rad = Math.min(r, w / 2, h / 2);
@@ -1048,8 +1150,10 @@
         const st = getCurrentStage();
         document.documentElement.style.setProperty('--bg-a', st.bgA);
         document.documentElement.style.setProperty('--bg-b', st.bgB);
-        const frame = document.querySelector('.tank-frame');
-        if (frame) frame.style.background = st.tankBg;
+        if (window.Arena3D) {
+          const skinId = (save.arenaSkins && save.arenaSkins[st.id]) || 'default';
+          window.Arena3D.setStage(st.id, skinId);
+        }
         refreshStageUI();
       }
 
@@ -2142,16 +2246,16 @@
       }
       rebuildSpriteCache();
       window.addEventListener('resize', () => {
-        const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
-        if (nextDpr !== dpr) {
-          dpr = nextDpr;
-          canvas.width = WORLD_W * dpr;
-          canvas.height = WORLD_H * dpr;
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const prevDpr = dpr;
+        computeViewLayout();
+        if (dpr !== prevDpr) {
           rebuildSpriteCache();
           updateNextUI();
         }
       });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', computeViewLayout);
+      }
 
       function renderMiniBall(targetCanvas, tier) {
         const c = targetCanvas.getContext('2d');
@@ -2166,22 +2270,17 @@
       }
 
       // -------------------------------------------------------------
-      // 11 Bespoke Sport-Themed Animated Stage Backgrounds!
+      // Offscreen Live LED Wall Feed for the 3D Bowling Alley Jumbotron
       // -------------------------------------------------------------
       let crowdExcite = 0;
-      const stageBgImages = {};
-      STAGES.forEach((st) => {
-        if (!st.bgImage) return;
-        const img = new Image();
-        img.decoding = 'async';
-        img.src = st.bgImage;
-        stageBgImages[st.id] = img;
-      });
-      const clouds = [{ x: 40, y: 74, s: 1.0, spd: 8 }, { x: 250, y: 54, s: 0.85, spd: 11 }, { x: 360, y: 118, s: 0.7, spd: 6 }];
       const goldSparks = Array.from({ length: 24 }, (_, i) => ({ x: (i * 47) % WORLD_W, y: (i * 71) % WORLD_H, r: 2.5 + (i % 3) * 1.6, spd: 20 + (i % 4) * 8, ph: i }));
 
-      // Live Bowling Alley LED video wall state (measured inner black screen in 420x560 world)
-      const BOWL_LED = { x: 130.8, y: 223.1, w: 158.0, h: 57.4 };
+      // Live Bowling Alley LED video wall state (rendered into 3D jumbotron CanvasTexture!)
+      const BOWL_LED = { x: 0, y: 0, w: 320, h: 114 };
+      const ledCanvas = document.createElement('canvas');
+      ledCanvas.width = BOWL_LED.w;
+      ledCanvas.height = BOWL_LED.h;
+      const ledCtx = ledCanvas.getContext('2d');
       let ledEvent = null; // { kind, title, sub, color, life, maxLife }
       let ledMatrixPattern = null;
       let lastBowlLedColor = '#ff6347';
@@ -2738,326 +2837,10 @@
         c.fillRect(WALL, 0, WORLD_W - WALL * 2, 240);
       }
 
-      function drawStageBackground(c, st, nowSec) {
-        const bgImg = stageBgImages[st.id];
-        if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
-          c.save();
-          // Plane 0: Overscanned 3D perspective camera transform (keeps LED wall & lights pixel-locked!)
-          const scale = 1.14 + camZoom;
-          const cx = WORLD_W / 2, cy = WORLD_H / 2;
-          const tx = -camX * 17, ty = -camY * 12;
-          const skewX = camX * 0.015, skewY = camY * 0.006;
-          c.translate(cx + tx, cy + ty);
-          c.transform(scale, skewY * scale, skewX * scale, scale, 0, 0);
-          c.translate(-cx, -cy);
-          c.drawImage(bgImg, 0, 0, WORLD_W, WORLD_H);
-          drawIllustratedOverlays(c, st, nowSec);
-          c.restore();
-
-          // Plane 1: Recessed 3D room ambient occlusion & glass sheen
-          draw3DRoomDepth(c);
-          // Plane 2: Near-camera parallax bokeh motes moving opposite the far wall
-          drawForegroundDepthMotes(c, st, nowSec);
-          return;
-        }
-        const id = st.id;
-
-        if (id === 'pingpong') {
-          // Warm bright indoor rec-room wall + huge blue ping-pong table!
-          const g = c.createLinearGradient(0, 0, 0, 310);
-          g.addColorStop(0, '#fff2d9'); g.addColorStop(1, '#ffd9a8');
-          c.fillStyle = g; c.fillRect(0, 0, WORLD_W, WORLD_H);
-          // Warm overhead gym pendant lamps
-          for (const lx of [105, 210, 315]) {
-            c.fillStyle = 'rgba(255, 240, 160, 0.35)';
-            c.beginPath(); c.moveTo(lx - 18, 38); c.lineTo(lx - 68, 280); c.lineTo(lx + 68, 280); c.lineTo(lx + 18, 38); c.closePath(); c.fill();
-            c.fillStyle = '#334155'; c.fillRect(lx - 2, 0, 4, 24);
-            c.fillStyle = '#ff783b'; c.beginPath(); c.arc(lx, 36, 20, Math.PI, Math.PI * 2); c.closePath(); c.fill();
-          }
-          // Cute crossed paddles mounted on wall!
-          for (const [px, py, ang, col] of [[104, 178, -0.5, '#ef4444'], [316, 178, 0.5, '#1e293b']]) {
-            c.save(); c.translate(px, py); c.rotate(ang + Math.sin(nowSec * 2) * 0.04);
-            c.fillStyle = '#c88c4b'; c.fillRect(-7, 16, 14, 42);
-            c.fillStyle = col; c.strokeStyle = INK; c.lineWidth = 3;
-            c.beginPath(); c.ellipse(0, 0, 26, 30, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-            c.restore();
-          }
-          // Crisp blue table tennis table!
-          c.fillStyle = '#2563eb'; c.fillRect(0, 308, WORLD_W, WORLD_H - 308);
-          c.fillStyle = '#1d4ed8'; c.fillRect(0, 308, WORLD_W, 18);
-          c.strokeStyle = '#ffffff'; c.lineWidth = 6;
-          c.beginPath(); c.moveTo(WORLD_W / 2, 308); c.lineTo(WORLD_W / 2, WORLD_H); c.stroke();
-          c.lineWidth = 4; c.strokeRect(18, 314, WORLD_W - 36, WORLD_H - 332);
-          // White mesh net strip across horizon
-          c.fillStyle = 'rgba(255,255,255,0.65)'; c.fillRect(0, 286, WORLD_W, 24);
-          c.strokeStyle = '#93c5fd'; c.lineWidth = 1.5;
-          for (let x = 0; x < WORLD_W; x += 14) { c.beginPath(); c.moveTo(x, 286); c.lineTo(x, 310); c.stroke(); }
-
-        } else if (id === 'golf') {
-          // Sunny rolling golf course + waving red flag!
-          const sky = c.createLinearGradient(0, 0, 0, 300);
-          sky.addColorStop(0, '#38bdf8'); sky.addColorStop(1, '#d9f6ff');
-          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
-          c.fillStyle = '#ffe042'; c.beginPath(); c.arc(82, 76, 28, 0, Math.PI * 2); c.fill();
-          for (const cl of clouds) drawCloud(c, ((cl.x + nowSec * cl.spd) % (WORLD_W + 90)) - 45, cl.y, cl.s, 'rgba(255,255,255,0.92)');
-          // Rolling hills
-          c.fillStyle = '#4ade80'; c.beginPath(); c.moveTo(0, 310); c.quadraticCurveTo(110, 210, 230, 285); c.quadraticCurveTo(330, 225, WORLD_W, 290); c.lineTo(WORLD_W, WORLD_H); c.lineTo(0, WORLD_H); c.closePath(); c.fill();
-          // Sand bunker
-          c.fillStyle = '#fde68a'; c.beginPath(); c.ellipse(92, 342, 62, 22, -0.08, 0, Math.PI * 2); c.fill();
-          // Manicured striped green
-          c.fillStyle = '#22c55e'; c.fillRect(0, 346, WORLD_W, WORLD_H - 346);
-          c.fillStyle = '#34d399';
-          for (let y = 346; y < WORLD_H; y += 34) c.fillRect(0, y, WORLD_W, 17);
-          // Putting hole & waving flag!
-          c.fillStyle = '#14532d'; c.beginPath(); c.ellipse(308, 368, 16, 6, 0, 0, Math.PI * 2); c.fill();
-          c.fillStyle = '#fff8eb'; c.fillRect(306, 214, 4, 155);
-          const wave = Math.sin(nowSec * (4 + crowdExcite * 7)) * 6;
-          c.fillStyle = '#ef4444'; c.strokeStyle = INK; c.lineWidth = 2;
-          c.beginPath(); c.moveTo(310, 214); c.lineTo(362, 232 + wave); c.lineTo(310, 252); c.closePath(); c.fill(); c.stroke();
-          c.fillStyle = '#fff'; c.font = '900 13px "Trebuchet MS",sans-serif'; c.fillText('18', 316, 238);
-
-        } else if (id === 'tennis') {
-          // Grand Slam Center Court (sky, crowd, crisp net, royal blue court + clay apron!)
-          const sky = c.createLinearGradient(0, 0, 0, 220);
-          sky.addColorStop(0, '#0ea5e9'); sky.addColorStop(1, '#bae6fd');
-          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
-          c.fillStyle = '#e2e8f0'; c.fillRect(0, 172, WORLD_W, 92);
-          drawCrowdRow(c, 192, 3, nowSec);
-          // Clay outer apron
-          c.fillStyle = '#c2410c'; c.fillRect(0, 268, WORLD_W, WORLD_H - 268);
-          // Electric blue inner court
-          c.fillStyle = '#2563eb'; c.fillRect(42, 304, WORLD_W - 84, WORLD_H - 304);
-          c.strokeStyle = '#ffffff'; c.lineWidth = 4;
-          c.strokeRect(42, 304, WORLD_W - 84, WORLD_H - 304);
-          c.beginPath(); c.moveTo(42, 412); c.lineTo(WORLD_W - 42, 412); c.moveTo(WORLD_W / 2, 304); c.lineTo(WORLD_W / 2, 412); c.stroke();
-          // Net across horizon
-          c.fillStyle = 'rgba(255,255,255,0.42)'; c.fillRect(0, 248, WORLD_W, 38);
-          c.fillStyle = '#ffffff'; c.fillRect(0, 244, WORLD_W, 8);
-          c.strokeStyle = 'rgba(255,255,255,0.65)'; c.lineWidth = 1.5;
-          for (let x = 0; x < WORLD_W; x += 16) { c.beginPath(); c.moveTo(x, 248); c.lineTo(x, 286); c.stroke(); }
-
-        } else if (id === 'baseball') {
-          // Ballpark Diamond!
-          const sky = c.createLinearGradient(0, 0, 0, 230);
-          sky.addColorStop(0, '#38bdf8'); sky.addColorStop(1, '#e0f2fe');
-          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
-          for (const cl of clouds) drawCloud(c, ((cl.x + nowSec * cl.spd) % (WORLD_W + 90)) - 45, cl.y - 10, cl.s * 0.9, 'rgba(255,255,255,0.9)');
-          // Classic green outfield fence + scoreboard
-          c.fillStyle = '#15803d'; c.fillRect(0, 212, WORLD_W, 86);
-          c.fillStyle = '#fde047'; c.fillRect(0, 210, WORLD_W, 7);
-          // Retro green scoreboard
-          c.fillStyle = '#14532d'; c.strokeStyle = '#fef3c7'; c.lineWidth = 3;
-          rrPath(c, 136, 136, 148, 72, 8); c.fill(); c.stroke();
-          c.fillStyle = '#fde047'; c.font = '900 13px "Trebuchet MS",sans-serif'; c.textAlign = 'center';
-          c.fillText('HOME  0  -  0  AWAY', 210, 160);
-          c.fillStyle = '#fff8eb'; c.font = '900 18px "Trebuchet MS",sans-serif';
-          c.fillText('PLAY BALL!', 210, 188);
-          c.fillStyle = '#fef3c7'; c.font = '900 14px "Trebuchet MS",sans-serif'; c.fillText('325', 46, 240); c.fillText('325', 374, 240);
-          // Grass outfield
-          c.fillStyle = '#22c55e'; c.fillRect(0, 298, WORLD_W, WORLD_H - 298);
-          // Infield warm clay diamond
-          c.fillStyle = '#d98a4a';
-          c.beginPath(); c.moveTo(WORLD_W / 2, 314); c.lineTo(WORLD_W + 40, 480); c.lineTo(WORLD_W / 2, 580); c.lineTo(-40, 480); c.closePath(); c.fill();
-          // Foul lines + white bases
-          c.strokeStyle = '#fff8eb'; c.lineWidth = 4;
-          c.beginPath(); c.moveTo(WORLD_W / 2, 535); c.lineTo(14, 300); c.moveTo(WORLD_W / 2, 535); c.lineTo(WORLD_W - 14, 300); c.stroke();
-          c.fillStyle = '#ffffff';
-          for (const [bx, by] of [[WORLD_W/2, 344],[78, 434],[WORLD_W-78, 434]]) {
-            c.save(); c.translate(bx, by); c.rotate(Math.PI / 4); c.fillRect(-9, -9, 18, 18); c.restore();
-          }
-
-        } else if (id === 'eightball') {
-          // Classic Billiard Lounge — warm lamp pools + emerald baize!
-          const wall = c.createLinearGradient(0, 0, 0, 300);
-          wall.addColorStop(0, '#2e1d16'); wall.addColorStop(1, '#4a2f22');
-          c.fillStyle = wall; c.fillRect(0, 0, WORLD_W, WORLD_H);
-          // Twin glowing brass overhead pool-table lamps
-          for (const lx of [125, 295]) {
-            c.fillStyle = 'rgba(255, 240, 150, 0.22)';
-            c.beginPath(); c.moveTo(lx - 26, 62); c.lineTo(lx - 110, 310); c.lineTo(lx + 110, 310); c.lineTo(lx + 26, 62); c.closePath(); c.fill();
-            c.fillStyle = '#ca8a04'; c.fillRect(lx - 2, 0, 4, 38);
-            c.fillStyle = '#15803d'; c.strokeStyle = '#facc15'; c.lineWidth = 2.5;
-            c.beginPath(); c.moveTo(lx - 42, 64); c.quadraticCurveTo(lx, 24, lx + 42, 64); c.closePath(); c.fill(); c.stroke();
-          }
-          // Classic emerald felt table surface
-          c.fillStyle = '#0f7a55'; c.fillRect(0, 290, WORLD_W, WORLD_H - 290);
-          c.fillStyle = '#139367'; c.beginPath(); c.ellipse(WORLD_W / 2, 410, 190, 130, 0, 0, Math.PI * 2); c.fill();
-          c.strokeStyle = 'rgba(255,255,255,0.22)'; c.lineWidth = 3;
-          c.beginPath(); c.moveTo(WALL, 355); c.lineTo(WORLD_W - WALL, 355); c.stroke();
-          // Brass pocket arcs
-          c.fillStyle = '#0b1912';
-          for (const [px, py] of [[18, 298],[WORLD_W-18, 298],[18, FLOOR-8],[WORLD_W-18, FLOOR-8]]) {
-            c.beginPath(); c.arc(px, py, 16, 0, Math.PI * 2); c.fill();
-          }
-
-        } else if (id === 'bowling') {
-          // Retro Neon Bowling Alley!
-          const sky = c.createLinearGradient(0, 0, 0, 270);
-          sky.addColorStop(0, '#4c1d95'); sky.addColorStop(1, '#9333ea');
-          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
-          // Funky retro neon triangles
-          c.strokeStyle = '#38e2ff'; c.lineWidth = 4; c.strokeRect(42, 46, WORLD_W - 84, 92);
-          c.strokeStyle = '#ff5ca8'; c.lineWidth = 3; c.strokeRect(52, 56, WORLD_W - 104, 72);
-          c.fillStyle = '#fde047'; c.font = '900 28px "Trebuchet MS",sans-serif'; c.textAlign = 'center';
-          c.fillText('STRIKE!', WORLD_W / 2, 102 + Math.sin(nowSec * 3) * 2);
-          // 10 crisp white bowling pins lined up across back deck!
-          c.fillStyle = '#1e1b4b'; c.fillRect(0, 210, WORLD_W, 88);
-          for (let i = 0; i < 6; i++) {
-            const px = 72 + i * 55;
-            const py = 278 - Math.abs(Math.sin(nowSec * 5 + i)) * (crowdExcite * 8);
-            c.fillStyle = '#ffffff'; c.strokeStyle = INK; c.lineWidth = 2;
-            c.beginPath(); c.ellipse(px, py - 12, 11, 20, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-            c.beginPath(); c.arc(px, py - 36, 7.5, 0, Math.PI * 2); c.fill(); c.stroke();
-            c.fillStyle = '#ef4444'; c.fillRect(px - 6, py - 28, 12, 4);
-          }
-          // Glowing pink neon gutters + warm honey maple lane planks
-          c.fillStyle = '#ff5ca8'; c.fillRect(0, 294, 42, WORLD_H - 294); c.fillRect(WORLD_W - 42, 294, 42, WORLD_H - 294);
-          c.fillStyle = '#fbbf24'; c.fillRect(42, 294, WORLD_W - 84, WORLD_H - 294);
-          c.fillStyle = '#f59e0b';
-          for (let x = 42; x < WORLD_W - 42; x += 28) c.fillRect(x, 294, 14, WORLD_H - 294);
-          // Lane targeting arrows
-          c.fillStyle = '#78350f';
-          for (let i = -2; i <= 2; i++) {
-            const ax = WORLD_W / 2 + i * 44, ay = 368 + Math.abs(i) * 14;
-            c.beginPath(); c.moveTo(ax, ay - 16); c.lineTo(ax - 7, ay + 6); c.lineTo(ax + 7, ay + 6); c.closePath(); c.fill();
-          }
-
-        } else if (id === 'volleyball') {
-          // Sandy Beach Volley court + net + ocean waves!
-          const sky = c.createLinearGradient(0, 0, 0, 250);
-          sky.addColorStop(0, '#0ea5e9'); sky.addColorStop(1, '#bae6fd');
-          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
-          c.fillStyle = '#fde047'; c.beginPath(); c.arc(340, 74, 30, 0, Math.PI * 2); c.fill();
-          for (const cl of clouds) drawCloud(c, ((cl.x + nowSec * cl.spd) % (WORLD_W + 90)) - 45, cl.y, cl.s * 0.85, 'rgba(255,255,255,0.9)');
-          // Ocean wave band
-          c.fillStyle = '#06b6d4'; c.fillRect(0, 232, WORLD_W, 66);
-          const wy = 248 + Math.sin(nowSec * 2.2) * (4 + crowdExcite * 5);
-          c.fillStyle = '#22d3ee'; c.beginPath(); c.moveTo(0, WORLD_H);
-          for (let x = 0; x <= WORLD_W; x += 24) c.lineTo(x, wy + Math.sin(x * 0.04 + nowSec * 2.6) * 5);
-          c.lineTo(WORLD_W, WORLD_H); c.closePath(); c.fill();
-          // Golden beach sand
-          c.fillStyle = '#fcd34d'; c.fillRect(0, 292, WORLD_W, WORLD_H - 292);
-          c.strokeStyle = '#ffffff'; c.lineWidth = 4; c.strokeRect(36, 314, WORLD_W - 72, WORLD_H - 332);
-          // Classic yellow-taped beach volleyball net!
-          c.fillStyle = 'rgba(255,255,255,0.45)'; c.fillRect(0, 224, WORLD_W, 56);
-          c.fillStyle = '#facc15'; c.strokeStyle = INK; c.lineWidth = 2; c.fillRect(0, 220, WORLD_W, 11); c.strokeRect(0, 220, WORLD_W, 11);
-          c.fillStyle = '#facc15'; c.fillRect(0, 278, WORLD_W, 8);
-          c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 1.5;
-          for (let x = 0; x < WORLD_W; x += 18) { c.beginPath(); c.moveTo(x, 230); c.lineTo(x, 278); c.stroke(); }
-
-        } else if (id === 'soccer') {
-          // Packed Soccer Pitch with goal net + bouncing crowd + striped grass!
-          const sky = c.createLinearGradient(0, 0, 0, 220);
-          sky.addColorStop(0, '#36b9ff'); sky.addColorStop(1, '#dcf8ff');
-          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
-          c.fillStyle = '#ffd83d'; c.beginPath(); c.arc(348, 66, 26, 0, Math.PI * 2); c.fill();
-          for (const cl of clouds) drawCloud(c, ((cl.x + nowSec * cl.spd) % (WORLD_W + 90)) - 45, cl.y, cl.s * 0.9, 'rgba(255,255,255,0.9)');
-          c.fillStyle = '#e2e8f0'; c.fillRect(0, 178, WORLD_W, 92);
-          drawCrowdRow(c, 198, 3, nowSec);
-          c.fillStyle = '#1e3a8a'; c.fillRect(0, 268, WORLD_W, 16);
-          // Vibrant emerald turf stripes
-          c.fillStyle = '#22c55e'; c.fillRect(0, 284, WORLD_W, WORLD_H - 284);
-          c.fillStyle = '#4ade80';
-          for (let y = 284; y < WORLD_H; y += 36) c.fillRect(0, y, WORLD_W, 18);
-          // White Goal Frame + Net behind!
-          c.fillStyle = 'rgba(255,255,255,0.28)'; c.fillRect(88, 224, WORLD_W - 176, 86);
-          c.strokeStyle = 'rgba(255,255,255,0.68)'; c.lineWidth = 1.5;
-          for (let x = 88; x <= WORLD_W - 88; x += 18) { c.beginPath(); c.moveTo(x, 224); c.lineTo(x, 310); c.stroke(); }
-          for (let y = 224; y <= 310; y += 17) { c.beginPath(); c.moveTo(88, y); c.lineTo(WORLD_W - 88, y); c.stroke(); }
-          c.strokeStyle = '#ffffff'; c.lineWidth = 6; c.strokeRect(88, 224, WORLD_W - 176, 86);
-          // Penalty box + center circle
-          c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,0.72)';
-          c.strokeRect(62, 310, WORLD_W - 124, 92);
-          c.beginPath(); c.arc(WORLD_W / 2, 464, 62, 0, Math.PI * 2); c.stroke();
-
-        } else if (id === 'basketball') {
-          // Arena Hardwood Court + Glass Backboard + Orange Rim & Net!
-          const sky = c.createLinearGradient(0, 0, 0, 270);
-          sky.addColorStop(0, '#3b245c'); sky.addColorStop(1, '#7c3f6e');
-          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
-          // Overhead spotlights
-          for (const lx of [90, 210, 330]) {
-            c.fillStyle = 'rgba(255, 232, 160, 0.20)';
-            c.beginPath(); c.moveTo(lx - 14, 0); c.lineTo(lx - 82, 300); c.lineTo(lx + 82, 300); c.lineTo(lx + 14, 0); c.closePath(); c.fill();
-          }
-          // Polished hardwood planks
-          c.fillStyle = '#f59e0b'; c.fillRect(0, 294, WORLD_W, WORLD_H - 294);
-          c.fillStyle = '#ea8a0a';
-          for (let y = 294; y < WORLD_H; y += 26) c.fillRect(0, y, WORLD_W, 13);
-          // Painted blue key & 3-point arc!
-          c.fillStyle = '#1d4ed8'; c.fillRect(142, 326, 136, WORLD_H - 326);
-          c.strokeStyle = '#ffffff'; c.lineWidth = 4; c.strokeRect(142, 326, 136, WORLD_H - 326);
-          c.beginPath(); c.arc(WORLD_W / 2, 326, 168, 0, Math.PI); c.stroke();
-          // Glass Backboard + Orange Hoop + Net!
-          c.fillStyle = 'rgba(255,255,255,0.85)'; c.strokeStyle = '#dc2626'; c.lineWidth = 5;
-          rrPath(c, 132, 146, 156, 98, 8); c.fill(); c.stroke();
-          c.strokeRect(178, 188, 64, 44);
-          // Net
-          c.strokeStyle = '#ffffff'; c.lineWidth = 2.5;
-          for (let i = 0; i <= 5; i++) {
-            c.beginPath(); c.moveTo(182 + i * 11, 232); c.lineTo(192 + i * 7.2, 282); c.stroke();
-          }
-          // Orange Rim
-          c.strokeStyle = '#ff5a1f'; c.lineWidth = 7; c.beginPath(); c.moveTo(176, 232); c.lineTo(244, 232); c.stroke();
-
-        } else if (id === 'beachball') {
-          // Festive Summer Boardwalk & Tropical Lagoon!
-          const sky = c.createLinearGradient(0, 0, 0, 250);
-          sky.addColorStop(0, '#00c6ff'); sky.addColorStop(1, '#ffe4a3');
-          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
-          c.fillStyle = '#ffe042'; c.beginPath(); c.arc(100, 82, 34, 0, Math.PI * 2); c.fill();
-          // Colorful festival bunting
-          const bCols = ['#ff4d8d', '#ffe042', '#2bd9fe', '#4ade80'];
-          c.strokeStyle = INK; c.lineWidth = 2;
-          c.beginPath(); c.moveTo(WALL, 22); c.quadraticCurveTo(WORLD_W / 2, 54, WORLD_W - WALL, 22); c.stroke();
-          for (let i = 1; i <= 8; i++) {
-            const t = i / 9, bx = WALL + (WORLD_W - WALL * 2) * t, by = 22 + Math.sin(t * Math.PI) * 16;
-            c.fillStyle = bCols[i % bCols.length]; c.beginPath(); c.moveTo(bx - 10, by); c.lineTo(bx + 10, by); c.lineTo(bx + Math.sin(nowSec * 3 + i) * 3, by + 18); c.closePath(); c.fill(); c.stroke();
-          }
-          // Shimmering lagoon + golden sand + umbrella
-          c.fillStyle = '#06b6d4'; c.fillRect(0, 232, WORLD_W, 88);
-          c.fillStyle = '#fde68a'; c.fillRect(0, 304, WORLD_W, WORLD_H - 304);
-          // Pink starfish & umbrella
-          c.fillStyle = '#ff4d8d'; drawStar(c, 336, 412, 5, 16, 7); c.fill();
-          c.fillStyle = '#2bd9fe'; drawStar(c, 84, 466, 5, 13, 6); c.fill();
-          c.save(); c.translate(64, 332); c.rotate(-0.14);
-          c.fillStyle = '#92400e'; c.fillRect(-3, -44, 6, 84);
-          for (let i = 0; i < 5; i++) {
-            c.fillStyle = i % 2 === 0 ? '#ff4d8d' : '#fff8eb';
-            c.beginPath(); c.moveTo(0, -56); c.lineTo(-54 + i * 21.5, -22); c.lineTo(-32.5 + i * 21.5, -22); c.closePath(); c.fill();
-          }
-          c.restore();
-
-        } else {
-          // Tier 10: Gold Cup Champion Arena!
-          const sky = c.createLinearGradient(0, 0, 0, WORLD_H);
-          sky.addColorStop(0, '#1e1b6e'); sky.addColorStop(0.55, '#4338ca'); sky.addColorStop(1, '#7c3aed');
-          c.fillStyle = sky; c.fillRect(0, 0, WORLD_W, WORLD_H);
-          // Sweeping golden spotlights!
-          for (const [bx, dir] of [[80, 1], [340, -1]]) {
-            const ang = dir * (0.28 + Math.sin(nowSec * 1.4) * 0.14);
-            c.save(); c.translate(bx, 0); c.rotate(ang);
-            c.fillStyle = 'rgba(254, 240, 138, 0.22)';
-            c.beginPath(); c.moveTo(-16, 0); c.lineTo(-76, 520); c.lineTo(76, 520); c.lineTo(16, 0); c.closePath(); c.fill(); c.restore();
-          }
-          // Marble golden pillars
-          c.fillStyle = '#fef3c7';
-          for (const px of [34, WORLD_W - 62]) {
-            c.fillRect(px, 90, 28, 224);
-            c.fillStyle = '#f59e0b'; c.fillRect(px - 6, 84, 40, 14); c.fillRect(px - 6, 304, 40, 14);
-            c.fillStyle = '#fef3c7';
-          }
-          // Velvet royal red carpet aisle + gold trim!
-          c.fillStyle = '#991b1b'; c.fillRect(0, 316, WORLD_W, WORLD_H - 316);
-          c.fillStyle = '#dc2626'; c.fillRect(96, 316, WORLD_W - 192, WORLD_H - 316);
-          c.strokeStyle = '#facc15'; c.lineWidth = 6;
-          c.beginPath(); c.moveTo(96, 316); c.lineTo(96, WORLD_H); c.moveTo(WORLD_W - 96, 316); c.lineTo(WORLD_W - 96, WORLD_H); c.stroke();
-          // Floating golden trophy shimmer sparkles!
-          for (const sp of goldSparks) {
-            const sy = (sp.y + nowSec * sp.spd) % WORLD_H;
-            c.fillStyle = sp.ph % 2 === 0 ? '#fde047' : '#ffffff';
-            drawStar(c, sp.x + Math.sin(nowSec * 2 + sp.ph) * 8, sy, 4, sp.r * 1.4, sp.r * 0.5); c.fill();
-          }
+      // Background is now rendered by the real GPU Three.js 3D WebGL engine (arena3d.js)!
+      function drawStageBackground(_c, st, nowSec) {
+        if (st.id === 'bowling' && window.Arena3D) {
+          drawBowlingLedWall(ledCtx, nowSec);
         }
       }
 
@@ -3076,16 +2859,98 @@
       let confirmRestart = false, confirmRestartTimer = null;
       let eventFocus = { x: WORLD_W / 2, y: WORLD_H / 2, timer: 0 };
 
+      // Seeded PRNG (mulberry32) + TGM3-Inspired 25-Ball Pool Spawn Economy
+      let runSeed = 1, runRng = Math.random;
+      let spawnPool = [], spawnHistory = [], spawnDrought = [0, 0, 0, 0, 0];
+
+      function makeSeededRng(seed) {
+        let s = seed >>> 0;
+        return function () {
+          s = (s + 0x6d2b79f5) | 0;
+          let t = Math.imul(s ^ (s >>> 15), 1 | s);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function initSpawnEconomy(seed) {
+        runSeed = (seed !== undefined ? seed : (Date.now() ^ ((Math.random() * 0xFFFFFFFF) >>> 0))) >>> 0;
+        runRng = makeSeededRng(runSeed);
+        spawnPool = [];
+        for (let tier = 0; tier < BASE_POOL_COUNTS.length; tier++) {
+          for (let c = 0; c < BASE_POOL_COUNTS[tier]; c++) spawnPool.push(tier);
+        }
+        for (let i = spawnPool.length - 1; i > 0; i--) {
+          const j = Math.floor(runRng() * (i + 1));
+          const tmp = spawnPool[i]; spawnPool[i] = spawnPool[j]; spawnPool[j] = tmp;
+        }
+        spawnHistory = [];
+        spawnDrought = [0, 0, 0, 0, 0];
+      }
+
       function pickSpawnTier(drops = dropsThisRun) {
-        const weights = drops < 5
-          ? [42, 34, 24]
-          : drops < 10
-            ? [34, 30, 22, 14]
-            : SPAWN_WEIGHTS;
-        const total = weights.reduce((a, b) => a + b, 0);
-        let r = Math.random() * total;
-        for (let i = 0; i < weights.length; i++) { r -= weights[i]; if (r <= 0) return i; }
-        return 0;
+        if (spawnPool.length === 0) initSpawnEconomy(runSeed);
+        const maxAllowed = drops < 4 ? 2 : (drops < 8 ? 3 : 4);
+        const isThreeInRow = (t) => spawnHistory.length >= 2 && spawnHistory[0] === t && spawnHistory[1] === t;
+        const isHeavyCluster = (t) => t >= 3 && spawnHistory.slice(0, 3).filter((h) => h >= 3).length >= 2;
+        const isValidHard = (t) => t <= maxAllowed && !isThreeInRow(t) && !(drops === 1 && spawnHistory[0] === t) && !(t === 4 && spawnHistory[0] === 4);
+
+        let chosen = -1;
+        let drawnIdx = -1;
+
+        // 1. Hard Drought Rescue (Tetris/TGM3-style anti-drought guarantee!)
+        let worstOver = -1;
+        for (let t = 0; t <= maxAllowed; t++) {
+          if (spawnDrought[t] >= DROUGHT_CAPS[t] && isValidHard(t)) {
+            const over = spawnDrought[t] - DROUGHT_CAPS[t];
+            if (over > worstOver) { worstOver = over; chosen = t; }
+          }
+        }
+        if (chosen >= 0) {
+          drawnIdx = spawnPool.indexOf(chosen);
+          if (drawnIdx < 0) drawnIdx = Math.floor(runRng() * spawnPool.length);
+        } else {
+          // 2. TGM History Reroll (up to 6 draws from the 25-ball pool)
+          let candIdx = 0, cand = 0;
+          for (let roll = 0; roll < 6; roll++) {
+            candIdx = Math.floor(runRng() * spawnPool.length);
+            cand = spawnPool[candIdx];
+            if (isValidHard(cand) && !isHeavyCluster(cand)) {
+              chosen = cand; drawnIdx = candIdx; break;
+            }
+          }
+          // 3. Safe deterministic fallback favoring longest-starved valid tier
+          if (chosen < 0) {
+            let bestRatio = -1;
+            for (let t = 0; t <= maxAllowed; t++) {
+              if (!isValidHard(t)) continue;
+              const ratio = spawnDrought[t] / DROUGHT_CAPS[t];
+              if (ratio > bestRatio) { bestRatio = ratio; chosen = t; }
+            }
+            if (chosen < 0) chosen = 0;
+            drawnIdx = spawnPool.indexOf(chosen);
+            if (drawnIdx < 0) drawnIdx = Math.floor(runRng() * spawnPool.length);
+          }
+        }
+
+        // Update history & drought counters
+        for (let t = 0; t < 5; t++) spawnDrought[t]++;
+        spawnDrought[chosen] = 0;
+        spawnHistory.unshift(chosen);
+        if (spawnHistory.length > 4) spawnHistory.length = 4;
+
+        // Deficit-based pool replenishment keeps pool ratios strictly anchored to [7,7,5,4,2]
+        const counts = [0, 0, 0, 0, 0];
+        for (let i = 0; i < spawnPool.length; i++) {
+          if (i !== drawnIdx) counts[spawnPool[i]]++;
+        }
+        let refill = 0, bestScore = -999;
+        for (let t = 0; t < 5; t++) {
+          const scoreW = (BASE_POOL_COUNTS[t] - counts[t]) * 10 + (spawnDrought[t] / DROUGHT_CAPS[t]);
+          if (scoreW > bestScore) { bestScore = scoreW; refill = t; }
+        }
+        spawnPool[drawnIdx] = refill;
+        return chosen;
       }
       function clampAim(x, tier) {
         const r = TIERS[tier].r;
@@ -3097,7 +2962,7 @@
         bestEl.textContent = save.best.toLocaleString();
         if (startBestPill) {
           startBestPill.classList.toggle('hidden', save.best <= 0);
-          startBestPill.textContent = `🏆 Best: ${save.best.toLocaleString()}`;
+          startBestPill.textContent = `👑 Best: ${save.best.toLocaleString()}`;
         }
       }
       function updateNextUI() {
@@ -3133,15 +2998,14 @@
         STAGES.forEach((st) => {
           const row = document.createElement('button');
           row.type = 'button'; row.dataset.stage = st.id;
-          row.className = 'comic-btn p-2 flex items-center gap-2.5 text-left w-full';
-          row.style.background = 'var(--paper-2)';
+          row.className = 'comic-btn p-2.5 flex items-center gap-3 text-left w-full';
           row.innerHTML = `
-            <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center text-2xl" style="background:${st.swatch}; border:2px solid #0B0D21; box-shadow:0 0 0 1px rgba(0,229,255,0.4);">${st.emoji}</div>
+            <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center text-2xl" style="background:${st.swatch}; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.22);">${st.emoji}</div>
             <div class="min-w-0 flex-1">
-              <div class="text-xs font-black truncate" style="color:#F1F5FF;">${st.name}</div>
+              <div class="text-sm font-black truncate" style="color:#ffffff;">${st.name}</div>
               <div class="text-xs font-bold leading-snug" style="color:var(--muted-ink);">${st.desc}</div>
             </div>
-            <span class="stage-check skew-tag text-[10px] font-black px-2 py-0.5 hidden shrink-0" style="background:#00E5FF; color:#0B0D21; border:1.5px solid #0B0D21; border-radius:3px;">${stagePickerMode === 'pause' ? 'ON' : 'LAST'}</span>
+            <span class="stage-check text-[10px] font-black px-2.5 py-0.5 hidden shrink-0 rounded-full" style="background:#38bdf8; color:#070917;">${stagePickerMode === 'pause' ? 'ACTIVE' : 'LAST'}</span>
           `;
           row.addEventListener('click', () => {
             selectStage(st.id);
@@ -3160,12 +3024,12 @@
           const active = el.dataset.stage === save.stageId;
           const badge = el.querySelector('.stage-check');
           if (badge) {
-            badge.textContent = stagePickerMode === 'pause' ? 'ON' : 'LAST';
+            badge.textContent = stagePickerMode === 'pause' ? 'ACTIVE' : 'LAST';
             badge.classList.toggle('hidden', !active);
           }
-          el.style.background = active ? '#272C5C' : '#1E224A';
-          el.style.borderColor = active ? '#00E5FF' : 'rgba(165,180,252,0.28)';
-          el.style.boxShadow = active ? '0 0 0 1px #00E5FF, 3px 3px 0 #FF3366' : '2.5px 2.5px 0 #0B0D21';
+          el.style.background = active ? 'rgba(56,189,248,0.18)' : 'rgba(255,255,255,0.06)';
+          el.style.borderColor = active ? 'rgba(56,189,248,0.65)' : 'rgba(255,255,255,0.10)';
+          el.style.boxShadow = 'none';
         });
       }
       function selectStage(id) {
@@ -3241,9 +3105,10 @@
         updateScoreUI(); syncOverlays();
       }
 
-      function startNewGame() {
+      function startNewGame(customSeed) {
         unlockAudio();
         playUiClick(640);
+        initSpawnEconomy(customSeed);
         balls = []; resetRunVisuals();
         score = 0; dropsThisRun = 0;
         cooldown = 0.12; accumulator = 0; newBestThisRun = false; highestThisRun = 0;
@@ -3595,6 +3460,7 @@
                 alertNeighbors(mx, my, 360, 'merge_cheer', 0.9, -1, -1);
                 playMergeSfx(a.tier, combo, true);
                 triggerLedEvent('jackpot', 'JACKPOT!', `+${pts.toLocaleString()} PTS`, '#ffd83d', 2.5);
+                if (window.Arena3D) window.Arena3D.triggerMerge(a.tier, combo, true);
               } else {
                 const nt = a.tier + 1, info = TIERS[nt], pts = info.score * mult; score += pts;
                 const nb = spawnBall(nt, mx, my, (a.vx + b.vx) * 0.2, -88, true, true);
@@ -3604,6 +3470,7 @@
                 if (save.shake) { shakeTime = 0.08 + nt * 0.008; shakeMag = Math.min(5, 1.6 + nt * 0.3); }
                 alertNeighbors(mx, my, 210, 'merge_cheer', 0.65, nb.id, -1);
                 playMergeSfx(nt, combo);
+                if (window.Arena3D) window.Arena3D.triggerMerge(nt, combo, false);
                 if (combo >= 2) {
                   triggerLedEvent('combo', `COMBO ×${mult}!`, `${info.name.toUpperCase()}  +${pts}`, '#38e2ff', 1.85);
                 } else if (nt >= 5) {
@@ -3846,9 +3713,25 @@
 
       function render() {
         const st = getCurrentStage(), nowSec = performance.now() / 1000;
-        ctx.save();
-        if (shakeTime > 0 && save.shake) ctx.translate((Math.random() - 0.5) * shakeMag * 2, (Math.random() - 0.5) * shakeMag * 2);
         drawStageBackground(ctx, st, nowSec);
+        ctx.save();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, viewLayout.cssW, viewLayout.cssH);
+        ctx.translate(viewLayout.offsetX, viewLayout.offsetY);
+        ctx.scale(viewLayout.scale, viewLayout.scale);
+        if (shakeTime > 0 && save.shake) ctx.translate((Math.random() - 0.5) * shakeMag * 2, (Math.random() - 0.5) * shakeMag * 2);
+
+        // Subtle translucent glass play-boundary tray (lets the full-bleed 3D stadium breathe!)
+        if (screen === 'playing' || screen === 'paused') {
+          ctx.save();
+          const trayGrad = ctx.createLinearGradient(0, DANGER_Y - 12, 0, FLOOR);
+          trayGrad.addColorStop(0, 'rgba(9, 13, 30, 0.02)');
+          trayGrad.addColorStop(0.65, 'rgba(9, 13, 30, 0.14)');
+          trayGrad.addColorStop(1, 'rgba(9, 13, 30, 0.28)');
+          ctx.fillStyle = trayGrad;
+          ctx.fillRect(WALL, DANGER_Y - 12, WORLD_W - WALL * 2, FLOOR - (DANGER_Y - 12));
+          ctx.restore();
+        }
 
         if (screen === 'playing' || screen === 'paused') {
           const ratio = Math.min(1, dangerTimer / 2.15);
@@ -3998,21 +3881,16 @@
           ctx.fillText(label, WORLD_W / 2, by + 15.5, tw - 16);
           ctx.restore();
         }
-        // Stage-themed bumper walls & neon accents
-        ctx.fillStyle = st.wall; ctx.fillRect(0, 0, WALL, WORLD_H); ctx.fillRect(WORLD_W - WALL, 0, WALL, WORLD_H); ctx.fillRect(0, FLOOR, WORLD_W, WORLD_H - FLOOR);
-        ctx.fillStyle = st.wallTrim; ctx.fillRect(WALL - 4, 0, 4, FLOOR); ctx.fillRect(WORLD_W - WALL, 0, 4, FLOOR); ctx.fillRect(WALL, FLOOR, WORLD_W - WALL * 2, 4);
-        if (st.id === 'bowling' || st.id === 'goldcup') {
-          for (let y = 32; y < FLOOR; y += 54) {
-            const on = (Math.floor(nowSec * 3.5 + y) % 2 === 0) || crowdExcite > 0.25;
-            ctx.fillStyle = st.id === 'bowling'
-              ? (on ? '#ff7d6b' : '#38e2ff')
-              : (on ? '#fef08a' : '#f59e0b');
-            ctx.beginPath(); ctx.arc(WALL / 2, y, 2.8, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.arc(WORLD_W - WALL / 2, y, 2.8, 0, Math.PI * 2); ctx.fill();
-          }
-        }
-        ctx.strokeStyle = INK; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.moveTo(WALL, 0); ctx.lineTo(WALL, FLOOR); ctx.lineTo(WORLD_W - WALL, FLOOR); ctx.lineTo(WORLD_W - WALL, 0); ctx.stroke();
+        // Sleek minimal glass boundary rails (no clunky opaque outer frame bars!)
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(WALL, DANGER_Y); ctx.lineTo(WALL, FLOOR); ctx.lineTo(WORLD_W - WALL, FLOOR); ctx.lineTo(WORLD_W - WALL, DANGER_Y); ctx.stroke();
+        ctx.strokeStyle = hexToRgba(st.wallTrim || '#38bdf8', 0.55);
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(WALL, FLOOR); ctx.lineTo(WORLD_W - WALL, FLOOR); ctx.stroke();
+        ctx.restore();
         ctx.restore();
       }
 
@@ -4033,7 +3911,6 @@
         const onStart = (screen === 'start');
         if (playHudBar) playHudBar.classList.toggle('hidden', onStart);
         if (floatingPlayBadges) floatingPlayBadges.classList.toggle('hidden', onStart);
-        if (controlsHint) controlsHint.classList.toggle('hidden', onStart);
         startOverlay.classList.toggle('hidden', !onStart || modalStack !== null);
         menuOverlay.classList.toggle('hidden', screen !== 'paused' || modalStack !== null);
         gameOverOverlay.classList.toggle('hidden', screen !== 'gameover' || modalStack !== null);
@@ -4080,12 +3957,13 @@
           if (!row) return;
           Array.from(row.children).forEach((btn) => {
             const active = btn.dataset[attr] === val;
-            btn.style.background = active ? '#00E5FF' : '#141736';
-            btn.style.color = active ? '#0B0D21' : '#A5B4FC';
-            btn.style.borderColor = active ? '#0B0D21' : 'rgba(0,229,255,0.4)';
+            btn.style.background = active ? '#38bdf8' : 'rgba(255,255,255,0.08)';
+            btn.style.color = active ? '#070917' : 'rgba(255,255,255,0.82)';
+            btn.style.borderColor = active ? 'transparent' : 'rgba(255,255,255,0.14)';
           });
         };
         styleSeg(physicsModeRow, save.mode, 'mode');
+        styleSeg(camera3dModeRow, save.camera3d, 'cam3d');
         styleSeg(guideModeRow, save.guideMode, 'gmode');
         styleSeg(landingModeRow, save.landingMode, 'lmode');
         modeBadge.classList.toggle('hidden', save.mode === 'classic');
@@ -4095,7 +3973,7 @@
 
       function pointerToWorldX(clientX) {
         const rect = canvas.getBoundingClientRect();
-        return rect.width ? ((clientX - rect.left) / rect.width) * WORLD_W : WORLD_W / 2;
+        return ((clientX - rect.left) - viewLayout.offsetX) / viewLayout.scale;
       }
 
       function updateCamPointer(clientX, clientY) {
@@ -4108,7 +3986,8 @@
 
       function isTouchCancelZone(clientY) {
         const rect = canvas.getBoundingClientRect();
-        return clientY < rect.top - 18;
+        const worldY = ((clientY - rect.top) - viewLayout.offsetY) / viewLayout.scale;
+        return worldY < 16;
       }
 
       canvas.addEventListener('pointermove', (e) => {
@@ -4269,6 +4148,9 @@
         syncAmbience();
       });
       shakeToggle.addEventListener('click', () => { save.shake = !save.shake; persistSave(); syncSettingsUI(); playUiClick(560); });
+      if (camera3dModeRow) Array.from(camera3dModeRow.children).forEach((btn) => {
+        btn.addEventListener('click', () => { save.camera3d = btn.dataset.cam3d; persistSave(); syncSettingsUI(); playUiClick(580); });
+      });
       if (guideModeRow) Array.from(guideModeRow.children).forEach((btn) => {
         btn.addEventListener('click', () => { save.guideMode = btn.dataset.gmode; persistSave(); syncSettingsUI(); playUiClick(580); });
       });
@@ -4309,19 +4191,39 @@
         setTimeout(() => { resetBestBtn.textContent = 'Reset Best'; resetBestBtn.style.background = '#FF3366'; resetBestBtn.style.color = '#FFFFFF'; }, 1200);
       });
 
+      function bootArena3D() {
+        if (!window.Arena3D) return;
+        const ok = window.Arena3D.init(bg3dCanvas);
+        if (ok) {
+          window.Arena3D.setLedCanvas(ledCanvas);
+          const st = getCurrentStage();
+          window.Arena3D.setStage(st.id, (save.arenaSkins && save.arenaSkins[st.id]) || 'default');
+        }
+      }
+      window.addEventListener('arena3d-ready', bootArena3D);
+      bootArena3D();
+
       let lastTime = performance.now();
       function loop(now) {
         const frameDt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+        const nowSec = now / 1000;
         lastTime = now;
-        updateCameraParallax(frameDt, now / 1000);
+        updateCameraParallax(frameDt, nowSec);
         if ((screen === 'start' || screen === 'playing') && !modalStack) {
           accumulator += frameDt; let steps = 0;
           while (accumulator >= FIXED_DT && steps < 4) { stepFixed(FIXED_DT); accumulator -= FIXED_DT; steps++; }
         }
         render();
+        if (window.Arena3D) {
+          window.Arena3D.update(frameDt, nowSec, {
+            camX, camY, camZoom,
+            camera3d: save.camera3d,
+          });
+        }
         requestAnimationFrame(loop);
       }
 
+      initSpawnEconomy();
       buildStagePickers();
       applyStagePalette();
       syncSettingsUI();
